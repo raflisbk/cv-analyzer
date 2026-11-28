@@ -13,6 +13,7 @@ const STOP_AT = "how";
 
 const installProbes = () => {
   window.__loaf = [];
+  window.__tasks = [];
   window.__t0 = performance.now();
   new PerformanceObserver((list) => {
     for (const entry of list.getEntries()) {
@@ -26,7 +27,15 @@ const installProbes = () => {
         })),
       });
     }
-  }).observe({ type: "long-animation-frame" });
+  }).observe({ type: "long-animation-frame", buffered: true });
+  new PerformanceObserver((list) => {
+    for (const entry of list.getEntries()) {
+      window.__tasks.push({
+        at: Math.round(entry.startTime - window.__t0),
+        duration: Math.round(entry.duration),
+      });
+    }
+  }).observe({ type: "longtask", buffered: true });
 };
 
 const { browser, page, errors } = await openLanding({
@@ -57,6 +66,7 @@ const frames = await page.evaluate(
   (limit) => window.__loaf.filter((frame) => frame.duration > limit),
   LONG_FRAME_MS,
 );
+const tasks = await page.evaluate(() => window.__tasks);
 const chunks = await page.evaluate(() =>
   performance
     .getEntriesByType("resource")
@@ -68,21 +78,23 @@ const chunks = await page.evaluate(() =>
     }))
     .filter((entry) => entry.start > 0),
 );
-const longest = (id) => {
+const longest = (items, id) => {
   const bounds = entered.findIndex((item) => item.section === id);
   if (bounds < 0) return null;
   const from = entered[bounds].at;
   const to = entered[bounds + 1]?.at ?? Infinity;
-  const inside = frames.filter((frame) => frame.at >= from && frame.at < to);
-  return Math.max(0, ...inside.map((frame) => frame.duration));
+  const inside = items.filter((item) => item.at >= from && item.at < to);
+  return Math.max(0, ...inside.map((item) => item.duration));
 };
+const bySection = (items) =>
+  Object.fromEntries(SECTION_IDS.map((id) => [id, longest(items, id)]));
 console.log(
   JSON.stringify(
     {
       entered,
-      longestFrameBySection: Object.fromEntries(
-        SECTION_IDS.map((id) => [id, longest(id)]),
-      ),
+      longestScriptFrameBySection: bySection(frames),
+      longestTaskBySection: bySection(tasks),
+      tasksOver100: tasks.filter((task) => task.duration > 100),
       frames,
       chunks,
       errors,
