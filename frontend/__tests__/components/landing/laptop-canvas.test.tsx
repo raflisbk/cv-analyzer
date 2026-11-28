@@ -45,6 +45,7 @@ async function nearViewport() {
 beforeEach(() => {
   stubNavBrowser();
   Object.values(stub).forEach((fn) => fn.mockClear());
+  preloadThree.mockReset();
   loadThree.mockReset().mockResolvedValue({});
   createLaptopRenderer.mockReset().mockReturnValue(stub);
 });
@@ -99,6 +100,31 @@ describe("laptop canvas lifecycle", () => {
     const view = mountSection();
     await nearViewport();
     expect(view.container.querySelector("[data-laptop-poster]")).not.toBeNull();
+  });
+
+  it("preloads three once the intro is complete, not while it plays", () => {
+    document.body.insertAdjacentHTML(
+      "beforeend",
+      "<div data-landing-loader></div>",
+    );
+    mountSection();
+    expect(preloadThree).not.toHaveBeenCalled();
+    window.dispatchEvent(new Event("landing-intro-complete"));
+    expect(preloadThree).toHaveBeenCalledOnce();
+    window.dispatchEvent(new Event("landing-intro-complete"));
+    expect(preloadThree).toHaveBeenCalledOnce();
+    document.querySelector("[data-landing-loader]")?.remove();
+  });
+
+  it("preloads three right away when the intro was already skipped", () => {
+    mountSection();
+    expect(preloadThree).toHaveBeenCalledOnce();
+  });
+
+  it("does not preload three under reduced motion", () => {
+    stubNavBrowser(true);
+    mountSection();
+    expect(preloadThree).not.toHaveBeenCalled();
   });
 
   it("shows the poster without loading three under reduced motion", () => {
