@@ -10,9 +10,29 @@ from app.services.ats.checker import check_ats_compatibility
 from app.services.ats.hidden_text_check import hidden_text_check
 from app.services.grammar.checker import check_grammar
 from app.services.nlp.section_detector import CvSection, detect_sections
+from app.services.progress.scores_event import SCORES_READY_MESSAGE, summary_scores
 from app.services.progress.stages import stage_percentage
+from app.services.scoring.grammar_adjustment import adjust_scores_for_grammar
 from app.tasks.celery_app import celery_app
 from app.tasks.document_processing import ProgressTask, mark_job_failed
+
+
+async def _save_grammar_results(
+    job_id: str, grammar_issues: list, ats_checks: list
+) -> dict | None:
+    async with async_session_maker() as session:
+        result = await session.execute(select(Job).where(Job.id == job_id))
+        job = result.scalar_one_or_none()
+        if not job:
+            return None
+        job.grammar_issues = grammar_issues
+        job.ats_checks = ats_checks
+        job.status = JobStatus.ANALYZING
+        adjusted = adjust_scores_for_grammar(job.scores, len(grammar_issues))
+        if adjusted is not job.scores:
+            job.scores = adjusted
+        await session.commit()
+        return adjusted
 
 
 @celery_app.task(
@@ -71,16 +91,17 @@ def grammar_check_task(self: Task, job_id: str) -> dict:
         if hidden_check:
             ats_checks.append(hidden_check)
 
-        # Save results
-        async with async_session_maker() as session:
-            stmt = select(Job).where(Job.id == job_id)
-            result = await session.execute(stmt)
-            job = result.scalar_one_or_none()
-            if job:
-                job.grammar_issues = grammar_issues
-                job.ats_checks = ats_checks
-                job.status = JobStatus.ANALYZING
-                await session.commit()
+        adjusted_scores = await _save_grammar_results(
+            job_id, grammar_issues, ats_checks
+        )
+        if adjusted_scores:
+            self.update_progress(
+                job_id,
+                "scores_ready",
+                stage_percentage("scores_ready"),
+                SCORES_READY_MESSAGE,
+                extra={"scores": summary_scores(adjusted_scores)},
+            )
 
         logger.info(
             "grammar_ats_done",
