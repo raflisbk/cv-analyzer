@@ -8,3 +8,4 @@ export const PAGE_STEP_RATIO = 0.875;
 export const ARROW_STEP_PX = 60;
 export const LINE_HEIGHT_PX = 16;
 export const HASH_SETTLE_MS = 3000;
+export const ENTRANCE_PIN_MAX_VIEWPORTS = 1.5;
