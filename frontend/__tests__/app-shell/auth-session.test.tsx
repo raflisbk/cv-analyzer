@@ -2,13 +2,17 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, waitFor } from "@testing-library/react";
 import { useAuthRefresh } from "@/hooks/use-auth-refresh";
 import { getMe } from "@/lib/auth";
+import { RefreshFailure } from "@/lib/auth-refresh";
 
 const { refresh, replace, params } = vi.hoisted(() => ({
   refresh: vi.fn(() => Promise.resolve({ id: "1" })),
   replace: vi.fn(),
   params: new URLSearchParams("next=/app/cvs&attempt=1"),
 }));
-vi.mock("@/lib/auth-refresh", () => ({ refreshSession: refresh }));
+vi.mock("@/lib/auth-refresh", async (importActual) => ({
+  ...(await importActual<typeof import("@/lib/auth-refresh")>()),
+  refreshSession: refresh,
+}));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace }),
   useSearchParams: () => params,
@@ -77,7 +81,7 @@ describe("auth session", () => {
   });
 
   it("routes to login when refresh fails", async () => {
-    refresh.mockRejectedValueOnce(new Error("expired"));
+    refresh.mockRejectedValueOnce(new RefreshFailure("expired", 401));
     const { useAuthRestore } = await import("@/hooks/use-auth-restore");
     function Restore() {
       useAuthRestore();

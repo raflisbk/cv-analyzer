@@ -43,6 +43,15 @@ const id = {
     close: "Tutup",
     footnote: "CV kamu tetap milik kamu.",
     tagline: "Kariermu menunggu",
+    restore: {
+      title: "Memulihkan sesi kamu…",
+      slow: "Ini lebih lama dari biasanya.",
+      retry: "Coba lagi",
+      login: "Masuk ulang",
+      noscript: "Perlu JavaScript untuk memulihkan sesi kamu.",
+      loginLink: "Buka halaman masuk",
+      stale: "pathkr baru diperbarui. Muat ulang untuk lanjut.",
+    },
   },
   account: {
     menu: "Menu akun",
