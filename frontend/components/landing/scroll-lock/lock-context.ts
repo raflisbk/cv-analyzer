@@ -12,6 +12,11 @@ import {
 import { blockById, collectBlocks } from "./sections";
 import { EDGE_EPSILON, MOVE_SECONDS, REFINE_MAX_PX } from "./thresholds";
 
+export type GoToOptions = {
+  instant?: boolean;
+  seconds?: number;
+};
+
 type Gsap = Awaited<ReturnType<typeof loadGsap>>["gsap"];
 
 function readViewport(): Viewport {
@@ -50,19 +55,20 @@ export function createLockContext(gsap: Gsap) {
       intent.hold(seconds * 1000 + cooldown, at);
       mover.glide(to, seconds, () => refine(anchor));
     },
-    goTo(id: string, instant = false) {
+    goTo(id: string, options: GoToOptions = {}) {
       const block = lockEnabled() && blockById(collectBlocks(), id);
       if (!block) {
         return false;
       }
+      const { instant = false, seconds = MOVE_SECONDS } = options;
       const to = Math.min(block.top, readViewport().maxScroll);
       if (instant) {
         mover.jump(to);
-      } else {
-        const anchor: Anchor = { id, edge: "top" };
-        intent.hold(MOVE_SECONDS * 1000);
-        mover.glide(to, MOVE_SECONDS, () => refine(anchor));
+        return true;
       }
+      const anchor: Anchor = { id, edge: "top" };
+      intent.hold(seconds * 1000);
+      mover.glide(to, seconds, () => refine(anchor));
       return true;
     },
   };

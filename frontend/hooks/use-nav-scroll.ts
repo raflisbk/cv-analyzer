@@ -6,6 +6,7 @@ import {
   scrollDuration,
 } from "@/lib/landing-nav-scroll";
 import type { FlightPath } from "@/lib/landing-nav-scroll";
+import { goTo } from "@/components/landing/scroll-lock/go-to";
 import {
   bounceHeading,
   createFlight,
@@ -36,12 +37,15 @@ function runFlight(
   }, 160);
   const duration = scrollDuration(Math.abs(destination - origin));
   const started = performance.now();
+  const moved = goTo(section.id, { seconds: duration / 1000 });
   const frame = (now: number) => {
     const progress = Math.min(1, (now - started) / duration);
-    window.scrollTo({
-      top: origin + (destination - origin) * easeInOutCubic(progress),
-      behavior: "instant",
-    });
+    if (!moved) {
+      window.scrollTo({
+        top: origin + (destination - origin) * easeInOutCubic(progress),
+        behavior: "instant",
+      });
+    }
     paintFlight(path, progress, plane, line);
     if (progress < 1) active.current!.frame = requestAnimationFrame(frame);
     else {

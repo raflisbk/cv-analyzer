@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useT } from "@/components/i18n/i18n-provider";
+import { goTo } from "@/components/landing/scroll-lock/go-to";
 
 /* Fixed dot navigation on the right edge (scroll-spy section pagination,
    the cloudstudio.es-style pager): one dot per landing section, the dot
@@ -30,6 +31,9 @@ export default function SectionDots() {
   const [footerVisible, setFooterVisible] = useState(false);
 
   const scrollToSection = (id: string) => {
+    if (goTo(id)) {
+      return;
+    }
     const section = document.getElementById(id);
     if (!section) {
       return;
