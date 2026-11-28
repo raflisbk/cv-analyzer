@@ -1,0 +1,136 @@
+.toast {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 6;
+  display: grid;
+  gap: 9px;
+  padding: 12px 14px 14px;
+  border-radius: 18px;
+  background: var(--app-history-toast);
+  color: var(--app-history-toast-ink);
+  box-shadow: 0 14px 28px -10px var(--app-shadow);
+  animation: rise 0.3s;
+}
+.toastRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.undo {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--app-punk);
+  color: var(--app-on-punk);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--app-history-lip);
+}
+.undo:focus-visible {
+  outline: 3px solid var(--app-punk);
+  outline-offset: 2px;
+}
+.track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--app-glass);
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--app-punk);
+  transform-origin: left;
+  animation: drain var(--undo-ms, 8000ms) linear forwards;
+}
+.state {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 48px 24px;
+  text-align: center;
+}
+.state b {
+  font: 800 20px var(--app-font-display);
+}
+.state span,
+.state p {
+  margin: 0;
+  color: var(--app-history-muted);
+}
+.state svg {
+  width: 72px;
+  height: 72px;
+}
+.hand {
+  color: var(--app-history-accent) !important;
+  font: 700 24px var(--font-hand);
+  transform: rotate(-2deg);
+}
+.stateButton {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--app-punk);
+  color: var(--app-on-punk);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--app-history-lip);
+}
+.stateButton:focus-visible {
+  outline: 3px solid var(--app-punk);
+  outline-offset: 2px;
+}
+.skeleton {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px;
+  list-style: none;
+}
+.skeleton li {
+  height: 44px;
+  border-radius: 14px;
+  background: var(--app-history-skeleton);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes drain {
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@media (max-width: 860px) {
+  .toast {
+    bottom: 76px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .track i,
+  .skeleton li {
+    animation: none;
+  }
+}
