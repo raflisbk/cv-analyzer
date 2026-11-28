@@ -62,6 +62,7 @@ const desktop = async () => {
     `report top ${await sectionTop(page, "report")}`,
   );
 
+  await jumpTo(page, "inside");
   for (let tick = 0; tick < 25; tick++) {
     await page.mouse.wheel(0, 90);
     await page.waitForTimeout(40);
@@ -69,9 +70,9 @@ const desktop = async () => {
   await settle(page);
   check(
     "a long flick never skips a section",
-    (await activeSectionId(page)) === "features" &&
-      (await sectionTop(page, "features")) === 0,
-    `active ${await activeSectionId(page)}`,
+    (await sectionTop(page, "faq")) === 0 &&
+      (await activeSectionId(page)) === "faq",
+    `faq top ${await sectionTop(page, "faq")}, active ${await activeSectionId(page)}`,
   );
 
   await jumpTo(page, "faq");
