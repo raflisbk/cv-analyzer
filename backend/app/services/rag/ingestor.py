@@ -1,3 +1,4 @@
+import asyncio
 from collections.abc import Callable
 
 from sqlalchemy import delete, select
@@ -6,7 +7,19 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.logging import structured_logger as logger
 from app.models.knowledge_chunk import KnowledgeChunk
 from app.services.rag.chunker import chunk_text
-from app.services.rag.embeddings import get_rag_embedding
+from app.services.rag.embeddings import get_rag_embeddings_batch
+
+INGEST_BATCH_SIZE = 4
+
+
+async def _embed_batch(batch: list[str], job_id: str) -> list[list[float]]:
+    try:
+        return await asyncio.to_thread(get_rag_embeddings_batch, batch)
+    except Exception as e:
+        logger.warning(
+            "ingestor_batch_failed", job_id=job_id, size=len(batch), error=str(e)
+        )
+        return []
 
 
 async def ingest_cv_for_user(
@@ -41,9 +54,11 @@ async def ingest_cv_for_user(
     total = len(chunks)
     if on_progress:
         on_progress(0, total)
-    for done, chunk in enumerate(chunks, start=1):
-        try:
-            embedding = get_rag_embedding(chunk)
+    for start in range(0, total, INGEST_BATCH_SIZE):
+        batch = chunks[start : start + INGEST_BATCH_SIZE]
+        for chunk, embedding in zip(
+            batch, await _embed_batch(batch, job_id), strict=False
+        ):
             session.add(
                 KnowledgeChunk(
                     content=chunk,
@@ -54,10 +69,8 @@ async def ingest_cv_for_user(
                 )
             )
             saved += 1
-        except Exception as e:
-            logger.warning("ingestor_chunk_failed", job_id=job_id, error=str(e))
         if on_progress:
-            on_progress(done, total)
+            on_progress(start + len(batch), total)
 
     logger.info("ingestor_done", job_id=job_id, user_id=user_id, chunks=saved)
     return saved
