@@ -13,7 +13,7 @@ export default function AnalysisProgress({
 }) {
   const progress = useAppShellAnalysisProgress(jobId, onComplete);
   return (
-    <section className={styles.progress}>
+    <section className={styles.progress} aria-live="polite">
       <ProgressCard {...progress} jobId={jobId} />
     </section>
   );

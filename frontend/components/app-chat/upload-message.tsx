@@ -12,7 +12,7 @@ export default function UploadMessage({
   analysis: ChatAnalysis;
 }) {
   const { t } = useT();
-  const pending = analysis.prompt && !analysis.promptSent;
+  const pending = !analysis.promptSent;
   return (
     <div className={styles.upload}>
       <div className={styles.file} aria-label={t("app.chat.fileMessage")}>
@@ -26,11 +26,11 @@ export default function UploadMessage({
           )}
         </span>
       </div>
-      {pending && (
+      {analysis.prompt && (
         <div
           className={styles.prompt}
-          data-pending="true"
-          title={t("app.chat.pendingPrompt")}
+          data-pending={pending}
+          title={pending ? t("app.chat.pendingPrompt") : undefined}
         >
           {analysis.prompt}
         </div>

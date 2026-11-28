@@ -22,9 +22,13 @@ export function buildThreadItems(
 ): ThreadItem[] {
   const items: ThreadItem[] = [];
   const at = analysis ? Math.min(analysis.at, messages.length) : -1;
+  const sentPrompt = sentPromptIndex(messages, analysis);
   messages.forEach((message, index) => {
     if (index === at && analysis) {
       items.push(...analysisItems(analysis));
+    }
+    if (index === sentPrompt) {
+      return;
     }
     items.push({
       kind: "message",
@@ -37,6 +41,21 @@ export function buildThreadItems(
     items.push(...analysisItems(analysis));
   }
   return items;
+}
+
+function sentPromptIndex(
+  messages: ChatMessage[],
+  analysis: ChatAnalysis | null,
+): number {
+  if (!analysis?.promptSent || !analysis.prompt) {
+    return -1;
+  }
+  return messages.findIndex(
+    (message, index) =>
+      index >= analysis.at &&
+      message.role === "user" &&
+      message.text === analysis.prompt,
+  );
 }
 
 function analysisItems(analysis: ChatAnalysis): ThreadItem[] {
