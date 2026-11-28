@@ -12,6 +12,12 @@ def summary_scores(scores: dict | None) -> dict | None:
     }
 
 
+def exposed_scores(scores: dict | None, grammar_issues: list | None) -> dict | None:
+    if grammar_issues is None:
+        return None
+    return summary_scores(scores)
+
+
 def scores_ready_payload(job_id: str, scores: dict | None) -> dict | None:
     summary = summary_scores(scores)
     if summary is None:

@@ -18,7 +18,7 @@ from app.services.progress.event_stream import (
     sse_frame,
     terminal_event_frame,
 )
-from app.services.progress.scores_event import scores_ready_payload
+from app.services.progress.scores_event import exposed_scores, scores_ready_payload
 
 router = APIRouter()
 settings = get_settings()
@@ -33,8 +33,11 @@ async def fetch_status_for(job_id: str) -> str | None:
 
 async def fetch_scores_for(job_id: str) -> dict | None:
     async with async_session_maker() as session:
-        res = await session.execute(select(Job.scores).where(Job.id == job_id))
-        return res.scalar_one_or_none()
+        res = await session.execute(
+            select(Job.scores, Job.grammar_issues).where(Job.id == job_id)
+        )
+        row = res.one_or_none()
+    return exposed_scores(row.scores, row.grammar_issues) if row else None
 
 
 @router.get("/stream/{job_id}")

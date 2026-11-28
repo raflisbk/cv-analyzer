@@ -7,7 +7,6 @@ from app.core.logging import structured_logger as logger
 from app.db.session import async_session_maker
 from app.models import Job, JobStatus
 from app.services.scoring.scorer import score_cv
-from app.services.progress.scores_event import SCORES_READY_MESSAGE, summary_scores
 from app.services.progress.stages import stage_percentage
 from app.tasks.celery_app import celery_app
 from app.tasks.document_processing import ProgressTask, mark_job_failed
@@ -193,13 +192,6 @@ def score_cv_task(self: Task, job_id: str) -> dict:
             logger.warning("ats_score_computation_failed", error=str(e))
 
         await _save_scores(job_id, scores)
-        self.update_progress(
-            job_id,
-            "scores_ready",
-            stage_percentage("scores_ready"),
-            SCORES_READY_MESSAGE,
-            extra={"scores": summary_scores(scores)},
-        )
 
         logger.info(
             "scoring_done",
