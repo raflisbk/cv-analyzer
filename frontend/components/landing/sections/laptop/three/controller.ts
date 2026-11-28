@@ -1,4 +1,5 @@
-import { loadThree, type ThreeKit } from "@/lib/three-loader";
+import { loadThree, preloadThree, type ThreeKit } from "@/lib/three-loader";
+import { whenIntroDone } from "@/components/landing/scroll-lock/guards";
 import { containScreen, screenSize } from "@/lib/landing-laptop-screen";
 import type { Fit } from "@/lib/landing-laptop-camera";
 import { LAPTOP_PROGRESS_EVENT } from "./progress-event";
@@ -6,7 +7,7 @@ import type { LaptopRenderer } from "./scene";
 
 export type LaptopStatus = "ready" | "failed";
 
-const PRELOAD_MARGIN = "100% 0px 100% 0px";
+const PRELOAD_MARGIN = "200% 0px 200% 0px";
 const SCREEN_ASPECT = screenSize.width / screenSize.height;
 
 function measureFit(host: HTMLElement, panel: HTMLElement): Fit | null {
@@ -71,7 +72,7 @@ function drawFrame(state: LaptopState, host: HTMLElement, panel: HTMLElement) {
 
 type SceneModule = typeof import("./scene");
 
-function attachRenderer(
+async function attachRenderer(
   state: LaptopState,
   host: HTMLElement,
   [kit, scene]: [ThreeKit, SceneModule],
@@ -82,17 +83,21 @@ function attachRenderer(
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", label);
   host.appendChild(canvas);
-  const renderer = scene.createLaptopRenderer(
+  state.canvas = canvas;
+  const renderer = await scene.createLaptopRenderer(
     kit,
     canvas,
     host.clientWidth,
     request,
   );
+  if (state.disposed) {
+    renderer?.dispose();
+    return false;
+  }
   if (!renderer) {
     canvas.remove();
     return false;
   }
-  state.canvas = canvas;
   state.renderer = renderer;
   return true;
 }
@@ -129,12 +134,14 @@ export function mountLaptopController(
     state.progress = (event as CustomEvent<{ scene: number }>).detail.scene;
     request();
   };
-  const build = (modules: [ThreeKit, SceneModule]) => {
+  const build = async (modules: [ThreeKit, SceneModule]) => {
     if (state.disposed) {
       return;
     }
-    if (!attachRenderer(state, host, modules, label, request)) {
-      onStatus("failed");
+    if (!(await attachRenderer(state, host, modules, label, request))) {
+      if (!state.disposed) {
+        onStatus("failed");
+      }
       return;
     }
     resize();
@@ -162,8 +169,10 @@ export function mountLaptopController(
     }
   });
   panel.addEventListener(LAPTOP_PROGRESS_EVENT, onProgress);
+  const cancelPreload = whenIntroDone(preloadThree);
   return () => {
     state.disposed = true;
+    cancelPreload();
     cancelAnimationFrame(state.frame);
     panel.removeEventListener(LAPTOP_PROGRESS_EVENT, onProgress);
     preload.disconnect();

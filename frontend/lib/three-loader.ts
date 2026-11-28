@@ -32,3 +32,22 @@ export function loadThree() {
   });
   return pending;
 }
+
+const IDLE_TIMEOUT_MS = 2500;
+let preloadScheduled = false;
+
+function whenIdle(run: () => void) {
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(run, { timeout: IDLE_TIMEOUT_MS });
+  } else {
+    window.setTimeout(run, IDLE_TIMEOUT_MS / 5);
+  }
+}
+
+export function preloadThree() {
+  if (preloadScheduled) {
+    return;
+  }
+  preloadScheduled = true;
+  whenIdle(() => void loadThree().catch(() => undefined));
+}
