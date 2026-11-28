@@ -40,8 +40,14 @@ export function createLockContext(gsap: Gsap) {
     mover,
     plan: (direction: Direction) =>
       planScroll(collectBlocks(), window.scrollY, readViewport(), direction),
-    travel(to: number, seconds: number, cooldown: number, anchor?: Anchor) {
-      intent.hold(seconds * 1000 + cooldown);
+    travel(
+      to: number,
+      seconds: number,
+      cooldown: number,
+      anchor?: Anchor,
+      at?: number,
+    ) {
+      intent.hold(seconds * 1000 + cooldown, at);
       mover.glide(to, seconds, () => refine(anchor));
     },
     goTo(id: string, instant = false) {
