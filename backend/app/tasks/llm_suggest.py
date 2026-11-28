@@ -127,6 +127,21 @@ def llm_suggest_task(self: Task, job_id: str) -> dict:
                 stage_percentage("generating_suggestions"),
                 "Generating AI improvement suggestions...",
             )
+            await index_sections_best_effort()
+
+        async def index_sections_best_effort() -> None:
+            if not sections:
+                return
+            try:
+                with phase_timer("job_memory_sections", job_id):
+                    async with async_session_maker() as memory_session:
+                        await index_cv_sections(
+                            job_id, user_id, sections, memory_session
+                        )
+            except Exception as memory_error:
+                logger.warning(
+                    "job_memory_indexing_failed", job_id=job_id, error=str(memory_error)
+                )
 
         async def retrieve_and_generate() -> tuple[list | None, int]:
             rag_context: list[str] = []
@@ -189,12 +204,8 @@ def llm_suggest_task(self: Task, job_id: str) -> dict:
 
         # Job Memory indexing — best-effort, must never block completion
         try:
-            with phase_timer("job_memory_indexing", job_id):
+            with phase_timer("job_memory_summary", job_id):
                 async with async_session_maker() as memory_session:
-                    if sections:
-                        await index_cv_sections(
-                            job_id, user_id, sections, memory_session
-                        )
                     if scores or suggestions_list:
                         await index_analysis_summary(
                             job_id, user_id, scores, suggestions_list, memory_session
