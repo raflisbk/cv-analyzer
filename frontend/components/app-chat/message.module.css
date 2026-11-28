@@ -1,7 +1,6 @@
 .user,
 .assistant {
-  animation: rise 0.2s both;
-  animation-delay: var(--enter, 0ms);
+  animation: rise 0.28s cubic-bezier(0.25, 1, 0.5, 1) both;
 }
 .user {
   justify-self: end;
@@ -126,8 +125,9 @@
 }
 .typing {
   display: inline-flex;
+  align-items: center;
   gap: 4px;
-  padding: 10px 0;
+  height: 30px;
 }
 .typing i {
   width: 7px;
