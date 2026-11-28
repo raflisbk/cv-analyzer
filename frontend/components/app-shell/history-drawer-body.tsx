@@ -1,11 +1,13 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useT } from "@/components/i18n/i18n-provider";
 import type { useAppShellHistoryDrawer } from "@/hooks/use-app-shell-history-drawer";
-import HistoryGroup from "./history-group";
 import DrawerAccountFooter from "./drawer-account-footer";
-import LoadingSkeleton from "./loading-skeleton";
 import HistoryDrawerActions from "./history-drawer-actions";
+import HistoryList from "./history/history-list";
+import UndoToast from "./history/undo-toast";
+import { useDeleteUndo } from "./history/use-delete-undo";
 
 type Drawer = ReturnType<typeof useAppShellHistoryDrawer>;
 interface HistoryDrawerBodyProps {
@@ -14,43 +16,35 @@ interface HistoryDrawerBodyProps {
   newChat: () => void;
 }
 
+function activeConversationId(pathname: string | null) {
+  const match = /^\/app\/chat\/([^/]+)/.exec(pathname ?? "");
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
 export default function HistoryDrawerBody({
   state,
   close,
   newChat,
 }: HistoryDrawerBodyProps) {
   const { t } = useT();
-  const { user, isLoading, isError, refetch, groups, logOut } = state;
+  const activeId = activeConversationId(usePathname());
+  const undo = useDeleteUndo(activeId);
+  const { user, search, logOut } = state;
   return (
     <>
-      <HistoryDrawerActions close={close} newChat={newChat} />
-      {isError && (
-        <p role="alert">
-          {t("app.drawer.loadError")}{" "}
-          <button onClick={() => refetch()}>{t("app.drawer.retry")}</button>
-        </p>
-      )}
-      {isLoading && <LoadingSkeleton label={t("app.drawer.loading")} />}
-      {!isLoading &&
-        !isError &&
-        !groups.today.length &&
-        !groups.lastWeek.length &&
-        !groups.older.length && <p>{t("app.drawer.empty")}</p>}
-      <HistoryGroup
-        title={t("app.drawer.today")}
-        items={groups.today}
+      <HistoryDrawerActions close={close} newChat={newChat} search={search} />
+      <HistoryList
+        state={state}
+        activeId={activeId}
         close={close}
+        newChat={newChat}
+        actions={{
+          rename: undo.rename,
+          pin: undo.pin,
+          remove: undo.requestDelete,
+        }}
       />
-      <HistoryGroup
-        title={t("app.drawer.lastWeek")}
-        items={groups.lastWeek}
-        close={close}
-      />
-      <HistoryGroup
-        title={t("app.drawer.older")}
-        items={groups.older}
-        close={close}
-      />
+      <UndoToast pendingId={undo.pendingId} onUndo={undo.undo} />
       <DrawerAccountFooter
         name={user?.name ?? user?.email ?? t("app.drawer.account")}
         logOut={logOut}
