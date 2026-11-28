@@ -1,3 +1,4 @@
+import asyncio
 import uuid
 from typing import Any
 
@@ -5,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.logging import structured_logger as logger
 from app.models.job_memory_chunk import JobMemoryChunk
-from app.services.rag.embeddings import get_rag_embedding
+from app.services.rag.embeddings import get_rag_embedding, get_rag_embeddings_batch
 
 _MAX_CHUNK_CHARS = 3000
 
@@ -34,6 +35,20 @@ async def _add_chunk(
     session.add(chunk)
 
 
+def _section_entries(sections: list[dict]) -> list[tuple[str, dict]]:
+    entries = []
+    for section in sections:
+        text = (section.get("text") or section.get("content") or "").strip()
+        if text:
+            entries.append(
+                (
+                    text[:_MAX_CHUNK_CHARS],
+                    {"section_type": section.get("type", "unknown")},
+                )
+            )
+    return entries
+
+
 async def index_cv_sections(
     job_id: str,
     user_id: str | None,
@@ -42,18 +57,21 @@ async def index_cv_sections(
 ) -> None:
     """Index each detected CV section as a memory chunk (content_type='cv_section')."""
     try:
-        for section in sections:
-            section_type = section.get("type", "unknown")
-            text = section.get("text") or section.get("content") or ""
-            if not text.strip():
-                continue
-            await _add_chunk(
-                session,
-                job_id,
-                user_id,
-                "cv_section",
-                text,
-                extra={"section_type": section_type},
+        entries = _section_entries(sections)
+        embeddings = await asyncio.to_thread(
+            get_rag_embeddings_batch, [text for text, _ in entries]
+        )
+        for (text, extra), embedding in zip(entries, embeddings, strict=True):
+            session.add(
+                JobMemoryChunk(
+                    id=uuid.uuid4(),
+                    job_id=job_id,
+                    user_id=user_id,
+                    content_type="cv_section",
+                    content=text,
+                    extra=extra,
+                    embedding=embedding,
+                )
             )
         await session.commit()
         logger.info(
