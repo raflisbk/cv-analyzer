@@ -18,6 +18,7 @@ const id = {
     how: "Cara kerja",
     features: "Fitur",
     login: "Masuk",
+    openApp: "Buka app",
     menu: "Menu navigasi",
     mobile: "Navigasi mobile",
     openMenu: "Buka menu navigasi",
@@ -55,7 +56,7 @@ const id = {
   },
   account: {
     menu: "Menu akun",
-    workspace: "Workspace",
+    workspace: "Workspace saya",
     cvs: "CV kamu",
     sessions: "Sesi aktif",
     logout: "Keluar",

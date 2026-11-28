@@ -43,6 +43,7 @@ const landingId = {
     line3: "bukti",
     body: "Temukan bullet tanpa hasil terukur, kalimat yang menyamarkan peranmu, dan syarat lowongan yang belum didukung CV kamu.",
     button: "Analisis CV kamu",
+    continue: "Lanjut ke app",
     sheet: "Contoh CV dengan bullet yang belum menunjukkan hasil terukur",
     note: "Bullet ini butuh hasil yang nyata",
     ats: "Teks ATS dicek",

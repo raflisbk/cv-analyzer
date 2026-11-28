@@ -40,6 +40,7 @@ const landingEn = {
     line3: "to explain",
     body: "Find bullets without results, wording that hides your role, and job requirements your CV does not support yet.",
     button: "Analyze my CV",
+    continue: "Continue to app",
     sheet: "Sample CV with a bullet missing a measurable result",
     note: "This bullet needs a real result",
     ats: "ATS text checked",
