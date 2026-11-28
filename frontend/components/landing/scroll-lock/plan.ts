@@ -3,8 +3,10 @@ import type { Block } from "./sections";
 
 export type Direction = 1 | -1;
 
+export type Anchor = { id: string; edge: "top" | "bottom" };
+
 export type Plan =
-  | { kind: "move"; to: number }
+  | { kind: "move"; to: number; anchor: Anchor }
   | { kind: "inside"; limit: number }
   | { kind: "none" };
 
@@ -26,12 +28,23 @@ export function isTall(block: Block, viewportHeight: number) {
   );
 }
 
-function landingFor(block: Block, viewport: Viewport, direction: Direction) {
-  const rest =
-    direction < 0 && isTall(block, viewport.height)
-      ? block.bottom - viewport.height
-      : block.top;
+export function landingAt(
+  block: Block,
+  edge: Anchor["edge"],
+  viewport: Viewport,
+) {
+  const rest = edge === "bottom" ? block.bottom - viewport.height : block.top;
   return Math.max(0, Math.min(rest, viewport.maxScroll));
+}
+
+function anchorFor(
+  block: Block,
+  viewport: Viewport,
+  direction: Direction,
+): Anchor {
+  const edge =
+    direction < 0 && isTall(block, viewport.height) ? "bottom" : "top";
+  return { id: block.id, edge };
 }
 
 export function planScroll(
@@ -51,14 +64,16 @@ export function planScroll(
       return { kind: "inside", limit };
     }
   } else if (direction < 0 && y - block.top > EDGE_EPSILON) {
-    return { kind: "move", to: block.top };
+    const anchor: Anchor = { id: block.id, edge: "top" };
+    return { kind: "move", to: landingAt(block, "top", viewport), anchor };
   }
   const neighbour = blocks[index + direction];
   if (!neighbour) {
     return { kind: "none" };
   }
-  const to = landingFor(neighbour, viewport, direction);
+  const anchor = anchorFor(neighbour, viewport, direction);
+  const to = landingAt(neighbour, anchor.edge, viewport);
   return Math.abs(to - y) <= EDGE_EPSILON
     ? { kind: "none" }
-    : { kind: "move", to };
+    : { kind: "move", to, anchor };
 }

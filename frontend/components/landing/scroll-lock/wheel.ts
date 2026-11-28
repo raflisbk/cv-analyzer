@@ -28,6 +28,7 @@ export function createWheelHandler(context: LockContext) {
     if (!lockEnabled() || ownsWheel(event.target)) {
       return;
     }
+    context.intent.see();
     if (context.intent.held() || context.mover.busy()) {
       event.preventDefault();
       return;
@@ -45,7 +46,7 @@ export function createWheelHandler(context: LockContext) {
     }
     event.preventDefault();
     if (plan.kind === "move" && context.intent.push(delta) !== 0) {
-      context.travel(plan.to, MOVE_SECONDS, INERTIA_COOLDOWN_MS);
+      context.travel(plan.to, MOVE_SECONDS, INERTIA_COOLDOWN_MS, plan.anchor);
     }
   };
 }

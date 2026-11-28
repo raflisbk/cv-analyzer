@@ -17,7 +17,7 @@ export function createMover(gsap: Gsap) {
       stop();
       place(top);
     },
-    glide(to: number, seconds = MOVE_SECONDS) {
+    glide(to: number, seconds = MOVE_SECONDS, onSettled?: () => void) {
       stop();
       const cursor = { y: window.scrollY };
       tween = gsap.to(cursor, {
@@ -28,6 +28,7 @@ export function createMover(gsap: Gsap) {
         onComplete: () => {
           place(to);
           tween = null;
+          onSettled?.();
         },
       });
     },

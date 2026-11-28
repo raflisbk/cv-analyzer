@@ -57,6 +57,26 @@ describe("wheel gestures", () => {
     expect(harness.y).toBe(2700);
   });
 
+  it("keeps ignoring a wheel stream that outlasts the cooldown", () => {
+    wheel(100);
+    for (let tick = 0; tick < 30; tick++) {
+      advance(80);
+      wheel(90);
+    }
+    expect(harness.y).toBe(1800);
+  });
+
+  it("corrects the landing when the layout shifted during the move", () => {
+    wheel(100);
+    harness.blocks = harness.blocks.map((block) =>
+      block.id === "report"
+        ? { ...block, top: block.top - 7, bottom: block.bottom - 7 }
+        : block,
+    );
+    advance(800);
+    expect(harness.y).toBe(1793);
+  });
+
   it("moves up one section for an upward notch", () => {
     wheel(-100);
     expect(harness.y).toBe(0);
