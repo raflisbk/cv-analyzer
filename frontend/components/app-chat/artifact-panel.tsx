@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useT } from "@/components/i18n/i18n-provider";
@@ -16,26 +16,41 @@ function overDock(node: ReactNode, sheet: boolean): ReactNode {
 
 export default function ArtifactPanel({
   jobId,
+  open,
   close,
 }: {
   jobId: string;
+  open: boolean;
   close: () => void;
 }) {
   const { t } = useT();
   const ref = useRef<HTMLElement>(null);
   const sheet = useNarrowViewport();
-  useAppShellFocusTrap(sheet, ref, close);
+  const [seen, setSeen] = useState(open);
+  useEffect(() => {
+    if (open) {
+      setSeen(true);
+    }
+  }, [open]);
+  useAppShellFocusTrap(sheet && open, ref, close);
   return overDock(
     <>
       {sheet && (
-        <div className={styles.backdrop} onClick={close} aria-hidden="true" />
+        <div
+          className={styles.backdrop}
+          data-open={open}
+          onClick={close}
+          aria-hidden="true"
+        />
       )}
       <aside
         ref={ref}
         className={styles.panel}
         data-sheet={sheet}
+        data-open={open}
+        inert={!open}
         role={sheet ? "dialog" : undefined}
-        aria-modal={sheet ? true : undefined}
+        aria-modal={sheet && open ? true : undefined}
         aria-label={t("app.chat.panelLabel")}
       >
         <header>
@@ -49,7 +64,7 @@ export default function ArtifactPanel({
             <X size={18} aria-hidden="true" />
           </button>
         </header>
-        <ArtifactPanelBody jobId={jobId} />
+        {seen && <ArtifactPanelBody jobId={jobId} />}
       </aside>
     </>,
     sheet,

@@ -1,8 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { useChatAutoscroll } from "./use-chat-autoscroll";
+import { useComposerPadding } from "./use-composer-padding";
 import styles from "./chat.module.css";
 
 const ArtifactPanel = dynamic(() => import("./artifact-panel"), {
@@ -24,18 +25,40 @@ export default function ChatLayout({
   scrollSignature,
   panel,
 }: ChatLayoutProps) {
-  const scroll = useChatAutoscroll(scrollSignature, !empty);
   const panelOpen = Boolean(panel?.open);
+  const content = useRef<HTMLDivElement>(null);
+  const column = useRef<HTMLDivElement>(null);
+  const composer = useRef<HTMLDivElement>(null);
+  const scroll = useChatAutoscroll(
+    scrollSignature,
+    !empty,
+    panelOpen,
+    content,
+    column,
+  );
+  const padding = useComposerPadding(composer);
   return (
     <div className={styles.page} data-panel={panelOpen} data-empty={empty}>
-      <div className={styles.left}>
-        <div className={styles.scroll} ref={scroll}>
-          {children}
+      <div className={styles.left} ref={column}>
+        <div className={styles.bottom} ref={composer}>
+          <div className={styles.bottomInner}>{bottom}</div>
         </div>
-        <div className={styles.bottom}>{bottom}</div>
+        <div
+          className={styles.scroll}
+          ref={scroll}
+          style={{ paddingBottom: padding }}
+        >
+          <div className={styles.content} ref={content}>
+            {children}
+          </div>
+        </div>
       </div>
-      {panel && panelOpen && (
-        <ArtifactPanel jobId={panel.jobId} close={panel.close} />
+      {panel && (
+        <ArtifactPanel
+          jobId={panel.jobId}
+          open={panelOpen}
+          close={panel.close}
+        />
       )}
     </div>
   );

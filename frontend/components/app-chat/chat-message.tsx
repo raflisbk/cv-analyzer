@@ -1,6 +1,5 @@
 "use client";
 
-import type { CSSProperties } from "react";
 import type { ChatMessage } from "@/lib/app-api/conversations.types";
 import { renderChatMarkdown } from "@/lib/chat-markdown";
 import ChatAction from "@/components/app-home/chat-action";
@@ -18,7 +17,6 @@ export interface MessageArtifact {
 
 interface ChatMessageViewProps {
   message: ChatMessage;
-  index: number;
   streaming: boolean;
   artifact?: MessageArtifact;
   onRegenerate?: () => void;
@@ -26,21 +24,15 @@ interface ChatMessageViewProps {
 
 export default function ChatMessageView({
   message,
-  index,
   streaming,
   artifact,
   onRegenerate,
 }: ChatMessageViewProps) {
-  const enter = { "--enter": `${Math.min(index, 6) * 40}ms` } as CSSProperties;
   if (message.role === "user") {
-    return (
-      <div className={styles.user} style={enter}>
-        {message.text}
-      </div>
-    );
+    return <div className={styles.user}>{message.text}</div>;
   }
   return (
-    <div className={styles.assistant} style={enter}>
+    <div className={styles.assistant}>
       <AssistantAvatar />
       <div className={styles.body}>
         {message.text ? (
