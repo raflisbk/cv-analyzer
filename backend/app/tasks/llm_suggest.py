@@ -25,6 +25,8 @@ from app.services.scoring.grammar_adjustment import (
 )
 from app.services.rag.embeddings import get_rag_embedding
 from app.services.rag.ingestor import ingest_cv_for_user
+from app.services.rag.overlap import run_overlapped
+from app.services.rag.phase_timing import phase_timer
 from app.services.rag.retriever import retrieve_relevant_chunks
 from app.tasks.celery_app import celery_app
 from app.tasks.document_processing import ProgressTask, mark_job_failed
@@ -106,69 +108,77 @@ def llm_suggest_task(self: Task, job_id: str) -> dict:
                 total,
             )
 
-        # RAG ingestion (optional, non-blocking on failure)
-        if user_id:
-            try:
-                async with async_session_maker() as session:
-                    await ingest_cv_for_user(
-                        cv_text, job_id, user_id, session, report_indexing
+        async def ingest_then_announce() -> None:
+            if user_id:
+                try:
+                    with phase_timer("ingest_cv_for_user", job_id):
+                        async with async_session_maker() as session:
+                            await ingest_cv_for_user(
+                                cv_text, job_id, user_id, session, report_indexing
+                            )
+                    logger.info("cv_ingested_for_user", job_id=job_id, user_id=user_id)
+                except Exception as ingest_error:
+                    logger.warning(
+                        "cv_ingest_failed", job_id=job_id, error=str(ingest_error)
                     )
-                logger.info("cv_ingested_for_user", job_id=job_id, user_id=user_id)
-            except Exception as ingest_error:
-                logger.warning(
-                    "cv_ingest_failed", job_id=job_id, error=str(ingest_error)
+            self.update_progress(
+                job_id,
+                "generating_suggestions",
+                stage_percentage("generating_suggestions"),
+                "Generating AI improvement suggestions...",
+            )
+
+        async def retrieve_and_generate() -> tuple[list | None, int]:
+            rag_context: list[str] = []
+            try:
+                with phase_timer("rag_retrieval", job_id):
+                    query_embedding = await asyncio.to_thread(
+                        get_rag_embedding, cv_text[:2000]
+                    )
+                    rag_context = await retrieve_relevant_chunks(
+                        query_embedding=query_embedding,
+                        user_id=user_id,
+                        section_type=None,
+                        limit=5,
+                    )
+            except Exception as rag_error:
+                logger.warning("rag_failed_in_llm", job_id=job_id, error=str(rag_error))
+            try:
+                with phase_timer("llm_suggestions", job_id):
+                    result = await asyncio.to_thread(
+                        _llm_service.generate_suggestions,
+                        cv_text=cv_text,
+                        sections=sections,
+                        rag_context=rag_context,
+                    )
+                    validated = parse_suggestions(result["raw_json"], cv_text)
+                cards = [card.model_dump() for card in validated.suggestions]
+                redis_client.setex(cache_key, cache_ttl, json.dumps(cards))
+                logger.info(
+                    "llm_suggest_done",
+                    job_id=job_id,
+                    suggestion_cards=len(cards),
+                    prompt_tokens=result["prompt_tokens"],
+                    completion_tokens=result["completion_tokens"],
                 )
+                return cards, result["prompt_tokens"] + result["completion_tokens"]
+            except Exception as llm_err:
+                logger.error(
+                    "llm_suggest_failed",
+                    job_id=job_id,
+                    error=str(llm_err),
+                    exc_info=True,
+                )
+                return None, 0
 
-        # RAG retrieval
-        rag_context: list[str] = []
-        try:
-            query_embedding = get_rag_embedding(cv_text[:2000])
-            rag_context = await retrieve_relevant_chunks(
-                query_embedding=query_embedding,
-                user_id=user_id,
-                section_type=None,
-                limit=5,
-            )
-        except Exception as rag_error:
-            logger.warning("rag_failed_in_llm", job_id=job_id, error=str(rag_error))
-
-        # LLM generation — wrapped so a bad LLM response still yields COMPLETE
-        suggestions_list: list | None = None
-        total_tokens = 0
-        self.update_progress(
-            job_id,
-            "generating_suggestions",
-            stage_percentage("generating_suggestions"),
-            "Generating AI improvement suggestions...",
+        _, (suggestions_list, total_tokens) = await run_overlapped(
+            ingest_then_announce(), retrieve_and_generate()
         )
-        try:
-            result = _llm_service.generate_suggestions(
-                cv_text=cv_text,
-                sections=sections,
-                rag_context=rag_context,
-            )
-            validated = parse_suggestions(result["raw_json"], cv_text)
-            suggestions_list = [card.model_dump() for card in validated.suggestions]
-            total_tokens = result["prompt_tokens"] + result["completion_tokens"]
-            redis_client.setex(cache_key, cache_ttl, json.dumps(suggestions_list))
-            logger.info(
-                "llm_suggest_done",
-                job_id=job_id,
-                suggestion_cards=len(suggestions_list),
-                prompt_tokens=result["prompt_tokens"],
-                completion_tokens=result["completion_tokens"],
-            )
-        except Exception as llm_err:
-            logger.error(
-                "llm_suggest_failed",
-                job_id=job_id,
-                error=str(llm_err),
-                exc_info=True,
-            )
 
-        await _persist_results(
-            job_id, suggestions_list, total_tokens, file_id, nlp_result, scores
-        )
+        with phase_timer("persist_results", job_id):
+            await _persist_results(
+                job_id, suggestions_list, total_tokens, file_id, nlp_result, scores
+            )
 
         self.update_progress(
             job_id,
@@ -179,13 +189,16 @@ def llm_suggest_task(self: Task, job_id: str) -> dict:
 
         # Job Memory indexing — best-effort, must never block completion
         try:
-            async with async_session_maker() as memory_session:
-                if sections:
-                    await index_cv_sections(job_id, user_id, sections, memory_session)
-                if scores or suggestions_list:
-                    await index_analysis_summary(
-                        job_id, user_id, scores, suggestions_list, memory_session
-                    )
+            with phase_timer("job_memory_indexing", job_id):
+                async with async_session_maker() as memory_session:
+                    if sections:
+                        await index_cv_sections(
+                            job_id, user_id, sections, memory_session
+                        )
+                    if scores or suggestions_list:
+                        await index_analysis_summary(
+                            job_id, user_id, scores, suggestions_list, memory_session
+                        )
         except Exception as memory_error:
             logger.warning(
                 "job_memory_indexing_failed", job_id=job_id, error=str(memory_error)
@@ -232,9 +245,10 @@ def llm_suggest_task(self: Task, job_id: str) -> dict:
             job.llm_tokens_used = tokens_used
 
             if suggestions_json and file_id:
-                job.suggestion_anchors = compute_suggestion_anchors(
-                    file_id, suggestions_json
-                )
+                with phase_timer("suggestion_anchors", jid):
+                    job.suggestion_anchors = compute_suggestion_anchors(
+                        file_id, suggestions_json
+                    )
 
             job.cv_document = build_cv_document(nlp_result, suggestions_json, scores)
             job.status = JobStatus.COMPLETE
