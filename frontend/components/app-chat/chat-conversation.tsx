@@ -1,8 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { useT } from "@/components/i18n/i18n-provider";
 import type { ChatMessage } from "@/lib/app-api/conversations.types";
+import type { ChatAnalysis } from "@/lib/chat-analysis";
 import ChatThread, { type ThreadArtifact } from "./chat-thread";
 import styles from "./chat.module.css";
 
@@ -13,7 +13,8 @@ interface ChatConversationProps {
   onRetry: () => void;
   onRegenerate: () => void;
   artifact?: ThreadArtifact;
-  children?: ReactNode;
+  analysis?: ChatAnalysis | null;
+  onAnalysisComplete?: () => void;
 }
 
 export default function ChatConversation({
@@ -23,18 +24,20 @@ export default function ChatConversation({
   onRetry,
   onRegenerate,
   artifact,
-  children,
+  analysis = null,
+  onAnalysisComplete,
 }: ChatConversationProps) {
   const { t } = useT();
   return (
     <>
       <ChatThread
         messages={messages}
+        analysis={analysis}
         busy={busy}
         artifact={artifact}
         onRegenerate={onRegenerate}
+        onAnalysisComplete={onAnalysisComplete}
       />
-      {children}
       {error && (
         <p className={styles.error} role="alert">
           {error}{" "}
