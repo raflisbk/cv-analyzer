@@ -13,7 +13,7 @@ export function alignInitialHash(
   if (!id) {
     return () => {};
   }
-  const align = () => context.goTo(id, true);
+  const align = () => context.goTo(id, { instant: true });
   let startedAt = 0;
   const settle = () => {
     if (performance.now() - startedAt < HASH_SETTLE_MS) {
