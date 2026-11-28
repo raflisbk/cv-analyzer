@@ -33,6 +33,26 @@ def get_embeddings(texts: list[str]) -> list[list[float]]:
     return [item.embedding for item in sorted(response.data, key=lambda x: x.index)]
 
 
+EMBEDDING_BATCH_LIMIT = 16
+
+
+def _embed_with_one_retry(texts: list[str]) -> list[list[float]]:
+    try:
+        return get_embeddings(texts)
+    except Exception as e:
+        logger.warning("batch_embedding_retry", count=len(texts), error=str(e))
+        return get_embeddings(texts)
+
+
+def get_embeddings_batch(texts: list[str]) -> list[list[float]]:
+    vectors: list[list[float]] = []
+    for start in range(0, len(texts), EMBEDDING_BATCH_LIMIT):
+        vectors.extend(
+            _embed_with_one_retry(texts[start : start + EMBEDDING_BATCH_LIMIT])
+        )
+    return vectors
+
+
 def get_embedding(text: str) -> list[float]:
     """Get embedding for a single text. Use get_embeddings() for batches."""
     return get_embeddings([text])[0]
