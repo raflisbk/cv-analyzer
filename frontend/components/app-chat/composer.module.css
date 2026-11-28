@@ -105,6 +105,26 @@
 .composer textarea:focus-visible {
   outline: 0;
 }
+.analyze {
+  flex: none;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--app-red);
+  box-shadow: 0 3px 0 rgba(90, 10, 0, 0.4);
+  color: var(--app-on-red);
+  font: 800 14px var(--app-font-body);
+  cursor: pointer;
+  transition: translate 0.18s;
+}
+.analyze:hover:not(:disabled) {
+  translate: 0 -1px;
+}
+.analyze:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
 @keyframes wiggle {
   25% {
     rotate: -16deg;
@@ -117,9 +137,11 @@
   .composer,
   .pill,
   .send,
-  .send svg {
+  .send svg,
+  .analyze {
     transition: none;
   }
+
   .send:hover:not(:disabled) svg {
     animation: none;
   }
