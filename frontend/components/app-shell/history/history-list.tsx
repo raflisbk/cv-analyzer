@@ -32,8 +32,12 @@ export default function HistoryList({
   const searching = Boolean(search.term);
 
   function content() {
-    if (isError) return <LoadFailed retry={() => refetch()} />;
-    if (isLoading) return <LoadingRows />;
+    if (isError) {
+      return <LoadFailed retry={() => refetch()} />;
+    }
+    if (isLoading) {
+      return <LoadingRows />;
+    }
     if (!groups.length) {
       return searching ? (
         <NoMatches />

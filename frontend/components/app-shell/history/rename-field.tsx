@@ -25,11 +25,16 @@ export default function RenameField({
   }, []);
 
   function finish(save: boolean) {
-    if (finished.current) return;
+    if (finished.current) {
+      return;
+    }
     finished.current = true;
     const next = inputRef.current?.value.trim() ?? "";
-    if (save && next && next !== title) commit(next);
-    else cancel();
+    if (save && next && next !== title) {
+      commit(next);
+    } else {
+      cancel();
+    }
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {

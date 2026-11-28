@@ -20,7 +20,9 @@ export default function HistorySearch({
   const { t } = useT();
 
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key !== "Escape" || !query) return;
+    if (event.key !== "Escape" || !query) {
+      return;
+    }
     event.preventDefault();
     event.stopPropagation();
     clear();

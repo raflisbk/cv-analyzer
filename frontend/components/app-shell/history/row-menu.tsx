@@ -35,8 +35,12 @@ export default function RowMenu({
     items()[0]?.focus();
     const dismiss = (event: PointerEvent) => {
       const target = event.target as Element;
-      if (menuRef.current?.contains(target)) return;
-      if (target.closest(`[${MORE_ATTRIBUTE}]`)) return;
+      if (menuRef.current?.contains(target)) {
+        return;
+      }
+      if (target.closest(`[${MORE_ATTRIBUTE}]`)) {
+        return;
+      }
       onClose(false);
     };
     document.addEventListener("pointerdown", dismiss);
@@ -51,15 +55,21 @@ export default function RowMenu({
   }
 
   function onKeyDown(event: KeyboardEvent) {
-    if (event.key === "ArrowDown") move(event, 1);
-    else if (event.key === "ArrowUp") move(event, -1);
-    else if (event.key === "Home") items()[0]?.focus();
-    else if (event.key === "End") items().at(-1)?.focus();
-    else if (event.key === "Escape") {
+    if (event.key === "ArrowDown") {
+      move(event, 1);
+    } else if (event.key === "ArrowUp") {
+      move(event, -1);
+    } else if (event.key === "Home") {
+      items()[0]?.focus();
+    } else if (event.key === "End") {
+      items().at(-1)?.focus();
+    } else if (event.key === "Escape") {
       event.preventDefault();
       event.stopPropagation();
       onClose(true);
-    } else if (event.key === "Tab") onClose(false);
+    } else if (event.key === "Tab") {
+      onClose(false);
+    }
   }
 
   return (

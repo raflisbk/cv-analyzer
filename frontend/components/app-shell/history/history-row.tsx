@@ -4,8 +4,8 @@ import { useRef, useState } from "react";
 import { useT } from "@/components/i18n/i18n-provider";
 import type { ConversationSummary } from "@/lib/app-api/conversations.types";
 import { DotsIcon } from "./history-icons";
-import RenameField from "./rename-field";
-import RowLink, { RowIcon } from "./row-link";
+import RenameRow from "./rename-row";
+import RowLink from "./row-link";
 import RowMenu, { MORE_ATTRIBUTE } from "./row-menu";
 import styles from "./history-row.module.css";
 
@@ -47,7 +47,9 @@ export default function HistoryRow({
 
   const closeMenu = (restoreFocus: boolean) => {
     setMenuOpen(false);
-    if (restoreFocus) moreRef.current?.focus();
+    if (restoreFocus) {
+      moreRef.current?.focus();
+    }
   };
   const chooseDelete = () => {
     setMenuOpen(false);
@@ -63,17 +65,14 @@ export default function HistoryRow({
       data-leaving={leaving}
     >
       {renaming ? (
-        <div className={styles.link}>
-          <RowIcon item={item} />
-          <RenameField
-            title={item.title}
-            commit={(title) => {
-              setRenaming(false);
-              actions.rename(item.id, title);
-            }}
-            cancel={() => setRenaming(false)}
-          />
-        </div>
+        <RenameRow
+          item={item}
+          commit={(title) => {
+            setRenaming(false);
+            actions.rename(item.id, title);
+          }}
+          cancel={() => setRenaming(false)}
+        />
       ) : (
         <RowLink
           item={item}

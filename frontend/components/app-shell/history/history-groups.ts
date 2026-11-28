@@ -23,8 +23,12 @@ export function daysAgo(updatedAt: string, now: number) {
 
 function dateGroup(item: ConversationSummary, now: number): GroupKey {
   const days = daysAgo(item.updatedAt, now);
-  if (days <= 0) return "today";
-  if (days === 1) return "yesterday";
+  if (days <= 0) {
+    return "today";
+  }
+  if (days === 1) {
+    return "yesterday";
+  }
   return days <= LAST_WEEK_DAYS ? "lastWeek" : "older";
 }
 
