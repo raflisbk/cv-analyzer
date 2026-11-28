@@ -7,6 +7,14 @@ import { useT } from "@/components/i18n/i18n-provider";
 
 const POLL_INTERVAL_MS = 3000;
 
+export interface StreamScores {
+  overall: number;
+  impact: number;
+  clarity: number;
+  relevance: number;
+  completeness: number;
+}
+
 interface ProgressUpdate {
   stage: string;
   percentage: number;
@@ -25,6 +33,7 @@ export function useJobStream(
   options?: UseJobStreamOptions,
 ) {
   const [progress, setProgress] = useState<ProgressUpdate | null>(null);
+  const [scores, setScores] = useState<StreamScores | null>(null);
   const [isConnected, setIsConnected] = useState(false);
   const [error, setError] = useState<Error | null>(null);
   const { t } = useT();
@@ -59,8 +68,13 @@ export function useJobStream(
             credentials: "include",
           });
           if (!res.ok) return;
-          const json = (await res.json()) as { data?: { status?: string } };
+          const json = (await res.json()) as {
+            data?: { status?: string; scores?: StreamScores | null };
+          };
           const status = json.data?.status;
+          if (json.data?.scores) {
+            setScores(json.data.scores);
+          }
           if (status === "complete" || status === "failed") {
             completedRef.current = true;
             stopPolling();
@@ -95,6 +109,7 @@ export function useJobStream(
 
   useEffect(() => {
     setProgress(null);
+    setScores(null);
     setIsConnected(false);
     setError(null);
     completedRef.current = false;
@@ -109,7 +124,10 @@ export function useJobStream(
 
     connection = new SSEConnection(
       streamUrl,
-      (data: SSEMessage) => {
+      (data: SSEMessage & { scores?: StreamScores }) => {
+        if (data.scores) {
+          setScores(data.scores);
+        }
         if (data.type === "connected") {
           setIsConnected(true);
         } else if (
@@ -162,5 +180,5 @@ export function useJobStream(
     };
   }, [jobId, apiUrl, stopPolling, startFallbackPoll]);
 
-  return { progress, isConnected, error };
+  return { progress, scores, isConnected, error };
 }

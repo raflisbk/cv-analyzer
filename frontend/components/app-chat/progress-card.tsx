@@ -2,72 +2,85 @@
 
 import { useId } from "react";
 import { useT } from "@/components/i18n/i18n-provider";
+import type { StreamScores } from "@/hooks/use-job-stream";
 import AssistantAvatar from "./assistant-avatar";
+import ProgressSteps, { PROGRESS_STEPS } from "./progress-steps";
+import ResultBody from "./result-body";
 import styles from "./progress-card.module.css";
 
-export const PROGRESS_STEPS = [
-  "read",
-  "analyze",
-  "score",
-  "grammar",
-  "suggest",
-] as const;
+export { PROGRESS_STEPS };
 
 interface ProgressCardProps {
   active: number;
   message?: string;
   failed: boolean;
-}
-
-function stepState(index: number, active: number, failed: boolean) {
-  if (index < active) {
-    return "done";
-  }
-  return index === active && !failed ? "current" : "todo";
+  percent?: number;
+  scores?: StreamScores | null;
+  complete?: boolean;
+  jobId?: string | null;
 }
 
 export default function ProgressCard({
   active,
   message,
   failed,
+  percent = 0,
+  scores = null,
+  complete = false,
+  jobId = null,
 }: ProgressCardProps) {
   const { t } = useT();
   const statusId = useId();
-  const status = failed
-    ? t("app.progress.failed")
-    : (message ?? t("app.progress.reading"));
+  const sentence = scores
+    ? t("app.chat.scoreOutOf", { score: scores.overall })
+    : "";
+  const status = scores
+    ? sentence
+    : failed
+      ? t("app.progress.failed")
+      : (message ?? t("app.progress.reading"));
+  const fill = complete ? 100 : Math.min(100, Math.max(0, percent));
   return (
     <div
       className={styles.card}
+      data-mode={scores ? "result" : "progress"}
       data-failed={failed}
-      role="progressbar"
-      aria-labelledby={statusId}
-      aria-valuemin={0}
-      aria-valuemax={PROGRESS_STEPS.length}
-      aria-valuenow={Math.min(active, PROGRESS_STEPS.length)}
+      data-complete={complete}
     >
+      <div
+        className={styles.track}
+        data-failed={failed}
+        role="progressbar"
+        aria-labelledby={statusId}
+        aria-valuemin={0}
+        aria-valuemax={PROGRESS_STEPS.length}
+        aria-valuenow={Math.min(complete ? 5 : active, PROGRESS_STEPS.length)}
+      >
+        <i style={{ width: `${fill}%` }} />
+      </div>
       <div className={styles.head}>
         <AssistantAvatar />
-        <p id={statusId} role={failed ? "alert" : undefined}>
+        <p id={statusId} role={failed && !scores ? "alert" : undefined}>
           {status}
         </p>
       </div>
-      <ol className={styles.steps}>
-        {PROGRESS_STEPS.map((step, index) => (
-          <li
-            key={step}
-            className={styles.step}
-            data-state={stepState(index, active, failed)}
-          >
-            <span className={styles.mark} aria-hidden="true">
-              <svg viewBox="0 0 12 12">
-                <path d="M2.5 6.5l2.2 2.2 4.8-5" />
-              </svg>
-            </span>
-            <span className={styles.label}>{t(`app.progress.${step}`)}</span>
-          </li>
-        ))}
-      </ol>
+      <div className={styles.stepsFold} aria-hidden={Boolean(scores)}>
+        <div className={styles.inner}>
+          <ProgressSteps active={active} failed={failed} />
+        </div>
+      </div>
+      <p className={styles.announce} role="status">
+        {sentence}
+      </p>
+      {scores && (
+        <ResultBody
+          jobId={jobId}
+          scores={scores}
+          complete={complete}
+          failed={failed}
+          subStep={message}
+        />
+      )}
     </div>
   );
 }

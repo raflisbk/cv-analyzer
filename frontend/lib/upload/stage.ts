@@ -20,6 +20,7 @@ const STAGES: Record<string, StageInfo> = {
   scoring: { step: 2, ui: "analyzing" },
   grammar: { step: 3, ui: "analyzing" },
   grammar_check: { step: 3, ui: "analyzing" },
+  scores_ready: { step: 3, ui: "analyzing", message: "generating" },
   generating: { step: 4, ui: "generating" },
   suggesting: { step: 4, ui: "generating" },
   generating_suggestions: { step: 4, ui: "generating" },
