@@ -7,6 +7,15 @@ const plan = (y: number, direction: 1 | -1) =>
   planScroll(BLOCKS, y, viewport, direction);
 
 describe("planScroll", () => {
+  it("treats a pinned entrance taller than the viewport as one section", () => {
+    const pinned = [
+      { id: "a", top: 0, bottom: 1700, scrolls: false },
+      { id: "b", top: 1700, bottom: 3400, scrolls: false },
+    ];
+    const plan = planScroll(pinned, 0, { height: 900, maxScroll: 2500 }, 1);
+    expect(plan).toEqual({ kind: "move", to: 1700 });
+  });
+
   it("moves a short section to the next section top", () => {
     expect(plan(900, 1)).toEqual({ kind: "move", to: 1800 });
   });

@@ -7,6 +7,7 @@ import {
 const WHEEL_STEP = 100;
 const WHEEL_GAP_MS = 16;
 const MAX_STEPS = 2500;
+const HELD_WAIT_MS = 120;
 const METRICS = ["ScriptDuration", "TaskDuration", "LayoutDuration"];
 
 const installProbes = () => {
@@ -78,8 +79,11 @@ let previous = await readMetrics(cdp);
 let steps = 0;
 let atEnd = false;
 while (steps++ < MAX_STEPS && !atEnd) {
+  const before = await page.evaluate(() => window.scrollY);
   await page.mouse.wheel(0, WHEEL_STEP);
   await page.waitForTimeout(WHEEL_GAP_MS);
+  const after = await page.evaluate(() => window.scrollY);
+  if (after === before) await page.waitForTimeout(HELD_WAIT_MS);
   const id = (await activeSectionId(page)) ?? "hero";
   await page.evaluate((s) => (window.__probe.active = s), id);
   const now = await readMetrics(cdp);

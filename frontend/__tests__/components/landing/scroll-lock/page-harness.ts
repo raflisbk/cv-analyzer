@@ -3,12 +3,12 @@ import type { Block } from "@/components/landing/scroll-lock/sections";
 
 export const VIEWPORT = 900;
 export const BLOCKS: Block[] = [
-  { id: "hero", top: 0, bottom: 900 },
-  { id: "products", top: 900, bottom: 1800 },
-  { id: "report", top: 1800, bottom: 2700 },
-  { id: "features", top: 2700, bottom: 13500 },
-  { id: "how", top: 13500, bottom: 14400 },
-  { id: "footer", top: 14400, bottom: 15000 },
+  { id: "hero", top: 0, bottom: 900, scrolls: true },
+  { id: "products", top: 900, bottom: 1800, scrolls: true },
+  { id: "report", top: 1800, bottom: 2700, scrolls: true },
+  { id: "features", top: 2700, bottom: 13500, scrolls: true },
+  { id: "how", top: 13500, bottom: 14400, scrolls: true },
+  { id: "footer", top: 14400, bottom: 15000, scrolls: true },
 ];
 
 export const harness = {

@@ -82,7 +82,7 @@ describe("anchor navigation", () => {
     window.history.replaceState(null, "", "/#faq");
     harness.blocks = [
       ...harness.blocks,
-      { id: "faq", top: 15_000, bottom: 15_900 },
+      { id: "faq", top: 15_000, bottom: 15_900, scrolls: true },
     ];
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     expect(harness.y).toBe(14_100);

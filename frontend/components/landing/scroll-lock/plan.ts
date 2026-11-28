@@ -21,7 +21,9 @@ export function currentIndex(blocks: Block[], y: number) {
 }
 
 export function isTall(block: Block, viewportHeight: number) {
-  return block.bottom - block.top > viewportHeight + EDGE_EPSILON;
+  return (
+    block.scrolls && block.bottom - block.top > viewportHeight + EDGE_EPSILON
+  );
 }
 
 function landingFor(block: Block, viewport: Viewport, direction: Direction) {

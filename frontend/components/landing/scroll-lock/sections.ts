@@ -1,4 +1,11 @@
-export type Block = { id: string; top: number; bottom: number };
+import { ENTRANCE_PIN_MAX_VIEWPORTS } from "./thresholds";
+
+export type Block = {
+  id: string;
+  top: number;
+  bottom: number;
+  scrolls: boolean;
+};
 
 const SECTION_IDS = [
   "hero",
@@ -17,12 +24,17 @@ function measure(id: string): Block | null {
   if (!section) {
     return null;
   }
-  const frame = section.closest(".pin-spacer") ?? section;
-  const rect = frame.getBoundingClientRect();
+  const spacer = section.closest(".pin-spacer");
+  const rect = (spacer ?? section).getBoundingClientRect();
+  const pinSpan = spacer
+    ? rect.height - section.getBoundingClientRect().height
+    : 0;
   return {
     id,
     top: Math.round(rect.top + window.scrollY),
     bottom: Math.round(rect.bottom + window.scrollY),
+    scrolls:
+      !spacer || pinSpan > ENTRANCE_PIN_MAX_VIEWPORTS * window.innerHeight,
   };
 }
 
@@ -31,6 +43,12 @@ export function collectBlocks(): Block[] {
     (block): block is Block => block !== null,
   );
   blocks.sort((a, b) => a.top - b.top);
+  blocks.forEach((block, index) => {
+    const next = blocks[index + 1];
+    if (next) {
+      block.bottom = Math.min(block.bottom, next.top);
+    }
+  });
   if (blocks.length > 0 && blocks[0].id === "hero") {
     blocks[0].top = 0;
   }
