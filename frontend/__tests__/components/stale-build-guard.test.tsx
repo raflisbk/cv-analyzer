@@ -4,7 +4,8 @@ import { StaleBuildGuard } from "@/components/auth/stale-build-guard";
 import { withLocale } from "../i18n/with-locale";
 
 const reload = vi.fn();
-const registered: [string, EventListener, unknown][] = [];
+type Listener = EventListenerOrEventListenerObject;
+const registered: [string, Listener, unknown][] = [];
 
 function installGuard(locale: "en" | "id" = "en") {
   const { container } = render(withLocale(<StaleBuildGuard />, locale));
@@ -37,7 +38,7 @@ describe("StaleBuildGuard", () => {
     vi.stubGlobal("location", { ...window.location, reload });
     const add = window.addEventListener.bind(window);
     vi.spyOn(window, "addEventListener").mockImplementation(
-      (type: string, listener: EventListener, options?: unknown) => {
+      (type: string, listener: Listener, options?: unknown) => {
         registered.push([type, listener, options]);
         add(type, listener, options as boolean);
       },
