@@ -2,6 +2,7 @@ import pytest
 
 from app.services.progress.scores_event import (
     SCORE_DIMENSIONS,
+    exposed_scores,
     scores_ready_payload,
     summary_scores,
 )
@@ -44,3 +45,12 @@ def test_payload_carries_stage_step_and_scores():
 
 def test_payload_is_none_without_scores():
     assert scores_ready_payload("job-1", None) is None
+
+
+def test_scores_are_hidden_until_grammar_has_finished():
+    assert exposed_scores(FULL_SCORES, None) is None
+
+
+@pytest.mark.parametrize("finished", [[], ["issue"]])
+def test_scores_are_exposed_once_grammar_issues_are_saved(finished):
+    assert exposed_scores(FULL_SCORES, finished)["clarity"] == 74
