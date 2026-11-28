@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useT } from "@/components/i18n/i18n-provider";
 import { listConversations } from "@/lib/app-api/conversations";
@@ -13,6 +14,7 @@ import {
   panelProps,
   threadArtifact,
 } from "@/components/app-chat/thread-artifact";
+import { restoredAnalysis } from "@/lib/chat-analysis";
 import LoadingSkeleton from "@/components/app-shell/loading-skeleton";
 
 export default function SavedConversation({ id }: { id: string }) {
@@ -26,6 +28,7 @@ export default function SavedConversation({ id }: { id: string }) {
   const jobId = scope?.type === "cv" ? scope.jobId : null;
   const messages = thread.messages ?? [];
   const artifact = useChatArtifact({ jobId, messages, busy: thread.busy });
+  const analysis = useMemo(() => restoredAnalysis(jobId), [jobId]);
   const last = messages[messages.length - 1];
   return (
     <ChatLayout
@@ -62,6 +65,7 @@ export default function SavedConversation({ id }: { id: string }) {
           onRetry={thread.retry}
           onRegenerate={thread.regenerate}
           artifact={threadArtifact(jobId, artifact)}
+          analysis={analysis}
         />
       )}
       {thread.messages?.length === 0 && <p>{t("app.conversation.empty")}</p>}

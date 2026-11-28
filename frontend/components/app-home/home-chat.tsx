@@ -13,7 +13,6 @@ import {
   panelProps,
   threadArtifact,
 } from "@/components/app-chat/thread-artifact";
-import AnalysisProgress from "./analysis-progress";
 import HomeHero from "./home-hero";
 import HomeQuickLinks from "./home-quick-links";
 
@@ -23,19 +22,20 @@ export default function HomeChat() {
   const { messages, busy, jobId } = chat;
   const { data: cvs } = useQuery({ queryKey: ["app-cvs"], queryFn: listCvs });
   const artifact = useChatArtifact({ jobId, messages, busy });
-  const started = messages.length > 0 || Boolean(jobId);
+  const { analysis } = chat;
+  const started = messages.length > 0 || Boolean(analysis);
   const last = messages[messages.length - 1];
   return (
     <ChatLayout
       empty={!started}
-      scrollSignature={`${messages.length}:${last?.text.length ?? 0}:${jobId}`}
+      scrollSignature={`${messages.length}:${last?.text.length ?? 0}:${analysis?.jobId}`}
       panel={panelProps(jobId, artifact)}
       bottom={
         <>
           <ChatComposer
             onSend={chat.send}
             busy={busy}
-            onUploaded={chat.setJobId}
+            onAnalyze={chat.startAnalysis}
             placeholder={t(started ? "app.chat.reply" : "app.home.composer")}
           />
           {started ? (
@@ -54,9 +54,9 @@ export default function HomeChat() {
           onRetry={chat.retry}
           onRegenerate={() => chat.regenerate()}
           artifact={threadArtifact(jobId, artifact)}
-        >
-          {jobId && <AnalysisProgress jobId={jobId} />}
-        </ChatConversation>
+          analysis={analysis}
+          onAnalysisComplete={chat.markComplete}
+        />
       ) : (
         <HomeHero />
       )}
