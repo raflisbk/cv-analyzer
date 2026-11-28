@@ -7,6 +7,14 @@ const STREAM_DEAD_AT_MS = Number(process.env.MOCK_STREAM_DEAD_AT_MS ?? 0);
 const HEARTBEAT_MS = 10000;
 const COMPLETE_AT_MS = 51200;
 const CHUNKS = 15;
+const SCORES_AT_MS = 16200;
+const SCORES = {
+  overall: 72,
+  impact: 64,
+  clarity: 67,
+  relevance: 88,
+  completeness: 85,
+};
 
 const event = (at, stage, percentage, message, step, extra = {}) => ({
   at,
@@ -75,6 +83,9 @@ const currentTimeline = [
     "Checking grammar and ATS compatibility...",
     3,
   ),
+  event(SCORES_AT_MS, "scores_ready", 78, "Scores are ready.", 3, {
+    scores: SCORES,
+  }),
   ...indexing,
   event(
     35000,
@@ -166,9 +177,15 @@ const route = (req, res) => {
   );
   if (streamMatch) return stream(req, res, streamMatch[1]);
   if (jobMatch) {
-    const done = elapsed(jobMatch[1]) >= COMPLETE_AT_MS;
+    const now = elapsed(jobMatch[1]);
+    const done = now >= COMPLETE_AT_MS;
+    const scored = !LEGACY && now >= SCORES_AT_MS;
     return json(res, 200, {
-      data: { id: jobMatch[1], status: done ? "complete" : "analyzing" },
+      data: {
+        id: jobMatch[1],
+        status: done ? "complete" : "analyzing",
+        ...(scored ? { scores: SCORES } : {}),
+      },
     });
   }
   if (workspaceMatch) {
