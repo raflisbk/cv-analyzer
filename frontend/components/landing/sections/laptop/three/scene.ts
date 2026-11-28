@@ -107,7 +107,7 @@ export function createLaptopRenderer(
     },
     resize(nextWidth, nextHeight) {
       size = { width: nextWidth, height: nextHeight };
-      renderer.setPixelRatio(pixelRatioFor(nextWidth));
+      renderer.setPixelRatio(pixelRatioFor());
       renderer.setSize(nextWidth, nextHeight, false);
       camera.aspect = nextWidth / nextHeight;
       camera.updateProjectionMatrix();

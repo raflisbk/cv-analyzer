@@ -47,6 +47,7 @@ interface LaptopState {
   visible: boolean;
   frame: number;
   progress: number;
+  renderedKey: string;
   renderer: LaptopRenderer | null;
   canvas: HTMLCanvasElement | null;
 }
@@ -57,6 +58,11 @@ function drawFrame(state: LaptopState, host: HTMLElement, panel: HTMLElement) {
   if (!state.renderer || !state.visible || !fit) {
     return;
   }
+  const key = JSON.stringify([state.progress, fit]);
+  if (key === state.renderedKey) {
+    return;
+  }
+  state.renderedKey = key;
   state.renderer.render(state.progress, fit);
   const { geometries, textures } = state.renderer.stats();
   host.dataset.glGeometries = String(geometries);
@@ -102,6 +108,7 @@ export function mountLaptopController(
     visible: false,
     frame: 0,
     progress: Number(panel.dataset.laptopScene || 0),
+    renderedKey: "",
     renderer: null,
     canvas: null,
   };
@@ -113,6 +120,7 @@ export function mountLaptopController(
   const resize = () => {
     if (state.renderer && host.clientWidth > 0 && host.clientHeight > 0) {
       state.renderer.resize(host.clientWidth, host.clientHeight);
+      state.renderedKey = "";
       request();
     }
   };
@@ -149,6 +157,7 @@ export function mountLaptopController(
   const watch = observeIntersection(panel, {}, (visible) => {
     state.visible = visible;
     if (visible) {
+      state.renderedKey = "";
       request();
     }
   });

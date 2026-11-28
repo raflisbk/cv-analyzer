@@ -2,6 +2,7 @@ import type { WebGLRenderer } from "three";
 import type { ThreeKit } from "@/lib/three-loader";
 
 export const COMPACT_WIDTH = 860;
+export const MAX_PIXEL_RATIO = 1.5;
 
 export function isCompact(width: number) {
   return width <= COMPACT_WIDTH;
@@ -30,7 +31,6 @@ export function createRenderer(
   }
 }
 
-export function pixelRatioFor(width: number) {
-  const ratio = window.devicePixelRatio || 1;
-  return Math.min(isCompact(width) ? 1.5 : 2, ratio);
+export function pixelRatioFor() {
+  return Math.min(MAX_PIXEL_RATIO, window.devicePixelRatio || 1);
 }

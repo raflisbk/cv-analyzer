@@ -19,10 +19,13 @@ export function createScreenSurface(kit: ThreeKit, onFirstFrame: () => void) {
   const poster = new Image();
   poster.onload = onFirstFrame;
   poster.src = FIRST_FRAME_URL;
+  let drawnKey = "";
   const draw = (state: ScreenState) => {
-    if (!context) {
+    const key = `${poster.complete}|${JSON.stringify(state)}`;
+    if (!context || key === drawnKey) {
       return;
     }
+    drawnKey = key;
     const { width, height } = SCREEN_PIXELS;
     context.clearRect(0, 0, width, height);
     context.fillStyle = "#ffd9cf";
