@@ -81,11 +81,6 @@ const allowances: Allowance[] = [
     reason: "translucent white on deep card",
   },
   {
-    file: "app-shell/drawer.module.css",
-    selector: "",
-    reason: "translucent white on deep drawer",
-  },
-  {
     file: "app-workspace/workspace-panel-content.module.css",
     selector: "",
     reason: "translucent overlays on deep panel",
