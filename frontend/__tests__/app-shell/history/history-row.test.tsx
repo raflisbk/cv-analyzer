@@ -224,6 +224,16 @@ describe("HistoryRow search", () => {
     expect(screen.getByText(/Talk about the/)).toBeInTheDocument();
   });
 
+  it("starts a long snippet just before the match so it stays visible", () => {
+    mount(
+      { snippet: "A long opening sentence before we finally discuss salary" },
+      "salary",
+    );
+    expect(screen.getByText(/^…/)).toHaveTextContent(
+      "…e finally discuss salary",
+    );
+  });
+
   it("omits the snippet when the title matches", () => {
     mount({ title: "Salary talk", snippet: "salary again" }, "salary");
     expect(screen.queryByText(/again/)).not.toBeInTheDocument();
