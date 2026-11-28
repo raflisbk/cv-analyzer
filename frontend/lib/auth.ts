@@ -1,4 +1,5 @@
 import { AuthUser } from "@/stores/auth-store";
+import { fetchWithTimeout } from "@/lib/auth-refresh";
 
 const API_BASE = "/api/v1";
 
@@ -19,12 +20,11 @@ export async function loginWithGoogle(accessToken: string): Promise<AuthUser> {
 
 export async function getMe(): Promise<AuthUser | null> {
   try {
-    const res = await fetch(`${API_BASE}/auth/me`, { credentials: "include" });
-
-    if (!res.ok) {
-      return null;
-    }
-    return res.json() as Promise<AuthUser>;
+    return await fetchWithTimeout(
+      `${API_BASE}/auth/me`,
+      { credentials: "include" },
+      async (res) => (res.ok ? ((await res.json()) as AuthUser) : null),
+    );
   } catch {
     return null;
   }
