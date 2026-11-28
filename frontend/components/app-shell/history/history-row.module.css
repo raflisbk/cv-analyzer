@@ -1,0 +1,138 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 40px;
+  max-height: 80px;
+  border-radius: 12px;
+  list-style: none;
+  transition:
+    background 0.15s,
+    opacity 0.3s,
+    max-height 0.3s;
+}
+.row:hover,
+.row[data-menu="true"] {
+  background: var(--app-history-hover);
+}
+.row[data-active="true"] {
+  background: var(--app-history-active);
+}
+.row[data-leaving="true"] {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px 6px 10px;
+  border-radius: 12px;
+  color: var(--app-popover-ink);
+  text-decoration: none;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--app-history-muted);
+}
+.icon svg {
+  width: 18px;
+  height: 18px;
+}
+.row[data-active="true"] .icon {
+  color: var(--app-history-accent);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+}
+.text b {
+  display: block;
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row[data-active="true"] .text b {
+  font-weight: 700;
+}
+.text small {
+  display: block;
+  overflow: hidden;
+  color: var(--app-history-muted);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--app-punk);
+  color: var(--app-on-punk);
+}
+.pinMark {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--app-history-accent);
+}
+.more {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  margin-right: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--app-history-muted);
+  opacity: 0;
+  cursor: pointer;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+}
+.more svg {
+  width: 17px;
+  height: 17px;
+}
+.row:hover .more,
+.row:focus-within .more,
+.row[data-menu="true"] .more {
+  opacity: 1;
+}
+.more:hover {
+  background: var(--app-history-line);
+}
+.link:focus-visible,
+.more:focus-visible {
+  outline: 3px solid var(--app-punk);
+  outline-offset: 1px;
+}
+@media (pointer: coarse) {
+  .more {
+    opacity: 1;
+  }
+}
+@media (max-width: 860px) {
+  .row {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .more {
+    transition: none;
+  }
+}
