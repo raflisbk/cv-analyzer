@@ -15,6 +15,7 @@ const en = {
     how: "How it works",
     features: "Features",
     login: "Log in",
+    openApp: "Open app",
     menu: "Navigation menu",
     mobile: "Mobile navigation",
     openMenu: "Open navigation menu",
@@ -52,7 +53,7 @@ const en = {
   },
   account: {
     menu: "Account menu",
-    workspace: "Workspace",
+    workspace: "My workspace",
     cvs: "My CVs",
     sessions: "Active sessions",
     logout: "Log out",
