@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type KeyboardEvent } from "react";
+import { claimEscape } from "./claim-escape";
 import { useT } from "@/components/i18n/i18n-provider";
 import styles from "./history-menu.module.css";
 
@@ -43,8 +44,7 @@ export default function RenameField({
       finish(true);
     }
     if (event.key === "Escape") {
-      event.preventDefault();
-      event.stopPropagation();
+      claimEscape(event);
       finish(false);
     }
   }

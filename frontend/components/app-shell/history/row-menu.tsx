@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type KeyboardEvent } from "react";
+import { claimEscape } from "./claim-escape";
 import { useT } from "@/components/i18n/i18n-provider";
 import { EditIcon, PinIcon, TrashIcon } from "./history-icons";
 import styles from "./history-menu.module.css";
@@ -64,8 +65,7 @@ export default function RowMenu({
     } else if (event.key === "End") {
       items().at(-1)?.focus();
     } else if (event.key === "Escape") {
-      event.preventDefault();
-      event.stopPropagation();
+      claimEscape(event);
       onClose(true);
     } else if (event.key === "Tab") {
       onClose(false);
