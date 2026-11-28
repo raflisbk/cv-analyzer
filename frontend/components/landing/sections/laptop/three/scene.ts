@@ -2,7 +2,7 @@ import type { Material, Mesh, Texture, WebGLRenderer } from "three";
 import type { ThreeKit } from "@/lib/three-loader";
 import { cameraPose, type Fit } from "@/lib/landing-laptop-camera";
 import { applyProgress } from "./animation";
-import { planSceneBuild, textureUploads } from "./build-steps";
+import { planSceneBuild, shaderCompiles, textureUploads } from "./build-steps";
 import { createRenderer, pixelRatioFor } from "./renderer";
 import { frameClock, runSlices, type SliceClock } from "./slices";
 
@@ -48,6 +48,7 @@ export async function createLaptopRenderer(
   try {
     await runSlices(plan.steps, clock);
     await runSlices(textureUploads(renderer, scene), clock);
+    await runSlices(shaderCompiles(renderer, scene, camera), clock);
     await renderer.compileAsync(scene, camera);
   } catch (error) {
     renderer.dispose();

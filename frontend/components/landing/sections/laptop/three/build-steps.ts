@@ -9,7 +9,7 @@ import type {
 import type { ThreeKit } from "@/lib/three-loader";
 import { FIELD_OF_VIEW } from "@/lib/landing-laptop-model";
 import { keysForText, type AnimatedParts } from "./animation";
-import { buildBody } from "./body";
+import { bodySteps } from "./body";
 import { keyboardSteps } from "./keyboard";
 import { buildLid } from "./lid";
 import { buildEnvironment, buildLighting } from "./lighting";
@@ -36,6 +36,25 @@ export function textureUploads(renderer: WebGLRenderer, scene: Scene) {
   return [...textures].map((texture) => () => renderer.initTexture(texture));
 }
 
+export function shaderCompiles(
+  renderer: WebGLRenderer,
+  scene: Scene,
+  camera: PerspectiveCamera,
+) {
+  const firstWithMaterial = new Map<unknown, Mesh>();
+  scene.traverse((object) => {
+    const mesh = object as Mesh;
+    [mesh.material].flat().forEach((material) => {
+      if (material && !firstWithMaterial.has(material)) {
+        firstWithMaterial.set(material, mesh);
+      }
+    });
+  });
+  return [...firstWithMaterial.values()].map(
+    (mesh) => () => renderer.compile(mesh, camera, scene),
+  );
+}
+
 export function planSceneBuild(
   kit: ThreeKit,
   renderer: WebGLRenderer,
@@ -52,10 +71,10 @@ export function planSceneBuild(
   const materials = createMaterials(kit);
   const laptop = new kit.THREE.Group();
   scene.add(laptop);
+  const body = bodySteps(kit, materials, laptop);
   const keyboard = keyboardSteps(kit, materials, laptop);
   let environment!: WebGLRenderTarget;
   let lights!: ReturnType<typeof buildLighting>;
-  let trackpad!: Mesh;
   let surface!: ReturnType<typeof createScreenSurface>;
   let lidParts!: ReturnType<typeof buildLid>;
   const steps: Array<() => void> = [
@@ -65,9 +84,7 @@ export function planSceneBuild(
     () => {
       lights = buildLighting(kit, scene, isCompact(width));
     },
-    () => {
-      trackpad = buildBody(kit, materials, laptop);
-    },
+    ...body.steps,
     ...keyboard.steps,
     () => {
       surface = createScreenSurface(kit, onAssetReady);
@@ -82,7 +99,7 @@ export function planSceneBuild(
       keys: keyboard.keys,
       legendMaterials: keyboard.legendMaterials,
       ledMaterial: lidParts.ledMaterial,
-      trackpad,
+      trackpad: body.trackpad(),
       screenLight: lights.screenLight,
       ground: lights.ground,
       drawScreen: surface.draw,

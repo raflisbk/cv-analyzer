@@ -78,11 +78,7 @@ function buildHinge(kit: ThreeKit, materials: Materials, parent: Group) {
   parent.add(barrel);
 }
 
-export function buildBody(
-  kit: ThreeKit,
-  materials: Materials,
-  parent: Group,
-): Mesh {
+function buildBase(kit: ThreeKit, materials: Materials, parent: Group) {
   const geometry = extrudeBevelled(
     kit,
     roundedRect(kit, BODY_WIDTH, BODY_DEPTH, 1.35),
@@ -94,6 +90,9 @@ export function buildBody(
   base.castShadow = true;
   base.receiveShadow = true;
   parent.add(base);
+}
+
+function buildWell(kit: ThreeKit, materials: Materials, parent: Group) {
   const wellShape = roundedRect(
     kit,
     KEYBOARD_WIDTH + 0.9,
@@ -121,8 +120,19 @@ export function buildBody(
       BODY_DEPTH / 2 - 0.5,
     ),
   );
-  buildGrilles(kit, parent);
-  buildHinge(kit, materials, parent);
-  buildPorts(kit, materials, parent);
-  return buildTrackpad(kit, materials, parent);
+}
+
+export function bodySteps(kit: ThreeKit, materials: Materials, parent: Group) {
+  const built: { trackpad?: Mesh } = {};
+  const steps = [
+    () => buildBase(kit, materials, parent),
+    () => buildWell(kit, materials, parent),
+    () => buildGrilles(kit, parent),
+    () => buildHinge(kit, materials, parent),
+    () => buildPorts(kit, materials, parent),
+    () => {
+      built.trackpad = buildTrackpad(kit, materials, parent);
+    },
+  ];
+  return { steps, trackpad: () => built.trackpad as Mesh };
 }
