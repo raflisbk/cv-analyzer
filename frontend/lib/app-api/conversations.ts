@@ -5,10 +5,17 @@ import {
   messageFixtures,
   mockReply,
 } from "./fixtures/conversations";
-import type { ChatMessage, ConversationSummary } from "./conversations.types";
+import type {
+  ChatMessage,
+  ConversationPatch,
+  ConversationSummary,
+  DeletedConversation,
+} from "./conversations.types";
 import { postConversationMessage } from "./conversations-stream";
 import { rawRequest } from "./raw-request";
 import { responseError } from "./response-error";
+
+const trashedFixtures = new Map<string, ConversationSummary>();
 
 export function listConversations(): Promise<ConversationSummary[]> {
   return USE_APP_MOCKS
@@ -74,4 +81,89 @@ export async function sendMessage(
     return reply;
   }
   return postConversationMessage(id, text, onUpdate);
+}
+
+function mockConversation(id: string): ConversationSummary {
+  const found = conversationFixtures.find((item) => item.id === id);
+  if (!found) throw new ApiError("NOT_FOUND", "Conversation not found.");
+  return found;
+}
+
+export function searchConversations(
+  query: string,
+): Promise<ConversationSummary[]> {
+  const text = query.trim().slice(0, 80);
+  if (!text) return listConversations();
+  if (!USE_APP_MOCKS) {
+    return apiFetch<ConversationSummary[]>(
+      `/conversations?q=${encodeURIComponent(text)}`,
+    );
+  }
+  const needle = text.toLowerCase();
+  return Promise.resolve(
+    conversationFixtures.filter((item) =>
+      item.title.toLowerCase().includes(needle),
+    ),
+  );
+}
+
+export async function patchConversation(
+  id: string,
+  patch: ConversationPatch,
+): Promise<ConversationSummary> {
+  if (!USE_APP_MOCKS) {
+    return apiFetch<ConversationSummary>(
+      `/conversations/${encodeURIComponent(id)}`,
+      { method: "PATCH", body: JSON.stringify(patch) },
+    );
+  }
+  const target = mockConversation(id);
+  if (patch.title !== undefined) target.title = patch.title;
+  if (patch.pinned !== undefined) {
+    target.pinned = patch.pinned;
+    target.pinnedAt = patch.pinned ? new Date().toISOString() : null;
+  }
+  return { ...target };
+}
+
+export const renameConversation = (id: string, title: string) =>
+  patchConversation(id, { title });
+
+export const pinConversation = (id: string, pinned: boolean) =>
+  patchConversation(id, { pinned });
+
+export async function deleteConversation(
+  id: string,
+): Promise<DeletedConversation> {
+  if (!USE_APP_MOCKS) {
+    return apiFetch<DeletedConversation>(
+      `/conversations/${encodeURIComponent(id)}`,
+      { method: "DELETE" },
+    );
+  }
+  const index = conversationFixtures.indexOf(mockConversation(id));
+  const [removed] = conversationFixtures.splice(index, 1);
+  trashedFixtures.set(id, removed);
+  const now = Date.now();
+  return {
+    id,
+    deletedAt: new Date(now).toISOString(),
+    restoreUntil: new Date(now + 86400000).toISOString(),
+  };
+}
+
+export async function restoreConversation(
+  id: string,
+): Promise<ConversationSummary> {
+  if (!USE_APP_MOCKS) {
+    return apiFetch<ConversationSummary>(
+      `/conversations/${encodeURIComponent(id)}/restore`,
+      { method: "POST" },
+    );
+  }
+  const restored = trashedFixtures.get(id);
+  if (!restored) throw new ApiError("NOT_FOUND", "Conversation not found.");
+  trashedFixtures.delete(id);
+  conversationFixtures.push(restored);
+  return { ...restored };
 }

@@ -1,8 +1,10 @@
 import type appEn from "./app-en";
+import appHistoryId from "./app-history-id";
 
 type Shape<T> = { [K in keyof T]: T[K] extends string ? string : Shape<T[K]> };
 
 const appId = {
+  history: appHistoryId,
   header: {
     history: "Riwayat chat",
     logo: "pathkr, chat baru",
