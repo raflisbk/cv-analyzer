@@ -1,14 +1,25 @@
-import { INTENT_IDLE_MS, WHEEL_INTENT_PX } from "./thresholds";
+import { INTENT_IDLE_MS, STREAM_GAP_MS, WHEEL_INTENT_PX } from "./thresholds";
 import type { Direction } from "./plan";
 
 export function createIntent(now: () => number) {
   let total = 0;
   let lastAt = 0;
   let heldUntil = 0;
+  let lastSeenAt = 0;
+  let streaming = false;
   return {
-    held: () => now() < heldUntil,
+    held: () =>
+      now() < heldUntil || (streaming && now() - lastSeenAt <= STREAM_GAP_MS),
+    see() {
+      const at = now();
+      if (at - lastSeenAt > STREAM_GAP_MS) {
+        streaming = false;
+      }
+      lastSeenAt = at;
+    },
     hold: (milliseconds: number) => {
       heldUntil = now() + milliseconds;
+      streaming = true;
       total = 0;
     },
     push(delta: number): Direction | 0 {

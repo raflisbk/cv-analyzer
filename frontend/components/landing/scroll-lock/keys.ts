@@ -50,7 +50,7 @@ export function createKeyHandler(context: LockContext) {
     }
     event.preventDefault();
     if (plan.kind === "move") {
-      context.travel(plan.to, MOVE_SECONDS, 0);
+      context.travel(plan.to, MOVE_SECONDS, 0, plan.anchor);
       return;
     }
     const target = window.scrollY + direction * keyStep(event);

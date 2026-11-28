@@ -47,4 +47,23 @@ describe("createIntent", () => {
     clock.now += 601;
     expect(intent.held()).toBe(false);
   });
+
+  it("stays held while a wheel stream keeps arriving after the hold", () => {
+    const { clock, intent } = setup();
+    intent.see();
+    intent.hold(600);
+    for (let tick = 0; tick < 20; tick++) {
+      clock.now += 100;
+      intent.see();
+    }
+    expect(intent.held()).toBe(true);
+  });
+
+  it("releases once the wheel stream pauses past the hold", () => {
+    const { clock, intent } = setup();
+    intent.hold(600);
+    clock.now += 800;
+    intent.see();
+    expect(intent.held()).toBe(false);
+  });
 });

@@ -8,14 +8,22 @@ import {
 } from "./landing-browser.mjs";
 
 const OUT = process.env.PROOF_DIR || "./landing-lock-proof";
-const SETTLE_MS = 1500;
 const results = [];
 const check = (name, pass, detail) => {
   results.push({ name, pass, detail });
   console.log(`${pass ? "PASS" : "FAIL"} ${name} ${detail ?? ""}`);
 };
 
-const settle = (page) => page.waitForTimeout(SETTLE_MS);
+const settle = async (page) => {
+  let last = -1;
+  let stable = 0;
+  for (let polls = 0; polls < 100 && stable < 5; polls++) {
+    await page.waitForTimeout(250);
+    const now = await scrollY(page);
+    stable = now === last ? stable + 1 : 0;
+    last = now;
+  }
+};
 
 const jumpTo = async (page, id) => {
   const top = await page.evaluate((target) => {
@@ -101,7 +109,7 @@ const desktop = async () => {
     let guard = 0;
     while (!(await landed(page, id)) && guard++ < 60) {
       await page.keyboard.press("PageDown");
-      await page.waitForTimeout(SETTLE_MS - 500);
+      await settle(page);
     }
     check(
       `section ${id} lands exactly at the top`,
