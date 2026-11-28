@@ -235,9 +235,8 @@ main[data-landing] {
     @apply bg-background text-foreground;
     padding-bottom: max(36px, env(safe-area-inset-bottom));
   }
-  html {
+  html:not(:has([data-landing])) {
     scroll-behavior: smooth;
-    scroll-snap-type: y proximity;
   }
 }
 
@@ -270,13 +269,11 @@ main[data-landing] {
   }
 }
 
-/* Scroll-snap landing page sections */
+/* Landing page sections */
 .snap-section {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   scroll-margin-top: 60px;
 }
 
