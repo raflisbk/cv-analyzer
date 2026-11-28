@@ -1,8 +1,11 @@
 import time
 from unittest.mock import AsyncMock, MagicMock, patch
 
+import pytest
+
 from app.models.job import JobStatus
 from app.services.llm.protocol import SuggestionsOutput
+from app.services.progress.scores_event import summary_scores
 from app.tasks.grammar_check import grammar_check_task
 from app.tasks.llm_suggest import llm_suggest_task
 from app.tasks.scoring import score_cv_task
@@ -19,7 +22,7 @@ def _slow(seconds, value):
     return call
 
 
-def _run_pipeline(recorder, job, suggest_fails=False):
+def _run_pipeline(recorder, job, suggest_fails=False, issues=()):
     maker = session_maker_for(job)
     redis_cache = MagicMock()
     redis_cache.get.return_value = None
@@ -41,7 +44,7 @@ def _run_pipeline(recorder, job, suggest_fails=False):
         ),
         patch(
             "app.tasks.grammar_check.check_grammar",
-            _slow(PHASE_SECONDS["grammar"], []),
+            _slow(PHASE_SECONDS["grammar"], list(issues)),
         ),
         patch("app.tasks.llm_suggest._get_redis_client", return_value=redis_cache),
         patch("app.tasks.llm_suggest._llm_service.generate_suggestions", generate),
@@ -75,7 +78,7 @@ def test_scores_ready_arrives_before_grammar_and_suggestions_finish():
     _run_pipeline(recorder, job)
     _print_timeline(recorder)
     stages = recorder.stages()
-    assert stages.index("scores_ready") < stages.index("grammar_check")
+    assert stages.index("grammar_check") < stages.index("scores_ready")
     assert stages.index("scores_ready") < stages.index("generating_suggestions")
     assert stages.count("scores_ready") == 1
     assert stages[-1] == "complete"
@@ -101,3 +104,13 @@ def test_failed_suggestions_still_complete_after_scores_ready():
     assert recorder.stages().index("scores_ready") < recorder.stages().index("complete")
     assert job.status == JobStatus.COMPLETE
     assert job.suggestions is None
+
+
+@pytest.mark.parametrize("count", [0, 6, 11, 21, 31])
+def test_early_scores_equal_the_final_job_scores(count):
+    recorder = EventRecorder()
+    job = make_job()
+    _run_pipeline(recorder, job, issues=["issue"] * count)
+    (event,) = [e for e in recorder.events if e["stage"] == "scores_ready"]
+    assert event["scores"] == summary_scores(job.scores)
+    assert job.status == JobStatus.COMPLETE

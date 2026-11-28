@@ -16,8 +16,8 @@ REAL_PIPELINE_STAGE_NAMES = [
     "extracting_skills",
     "detecting_archetype",
     "scoring",
-    "scores_ready",
     "grammar_check",
+    "scores_ready",
     "indexing_cv",
     "generating_suggestions",
     "preparing_results",
@@ -116,9 +116,9 @@ def test_extra_fields_are_merged_into_the_payload():
     assert payload["step"] == 3
 
 
-def test_scores_ready_sits_between_scoring_and_grammar_check():
+def test_scores_ready_sits_between_grammar_check_and_indexing():
     assert (
-        stage_percentage("scoring")
+        stage_percentage("grammar_check")
         < stage_percentage("scores_ready")
-        < stage_percentage("grammar_check")
+        < stage_percentage("indexing_cv")
     )

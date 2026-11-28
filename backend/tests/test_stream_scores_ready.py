@@ -74,3 +74,41 @@ async def test_terminal_job_gets_only_the_terminal_event_not_scores_ready():
 async def test_failed_job_does_not_replay_scores_ready():
     frames = await _drain("failed", SCORES)
     assert "scores_ready" not in _stages(frames)
+
+
+class _Row:
+    def __init__(self, scores, grammar_issues):
+        self.scores = scores
+        self.grammar_issues = grammar_issues
+
+
+def _session_returning(row):
+    from contextlib import asynccontextmanager
+
+    session = MagicMock()
+    session.execute = AsyncMock(
+        return_value=MagicMock(one_or_none=MagicMock(return_value=row))
+    )
+
+    @asynccontextmanager
+    async def maker():
+        yield session
+
+    return maker
+
+
+async def test_scores_are_not_exposed_before_grammar_finished():
+    row = _Row({**SCORES, "reasonings": {}}, None)
+    with patch.object(stream_endpoint, "async_session_maker", _session_returning(row)):
+        assert await stream_endpoint.fetch_scores_for("job-1") is None
+
+
+async def test_scores_are_exposed_after_grammar_finished():
+    row = _Row({**SCORES, "reasonings": {}}, [])
+    with patch.object(stream_endpoint, "async_session_maker", _session_returning(row)):
+        assert await stream_endpoint.fetch_scores_for("job-1") == SCORES
+
+
+async def test_unknown_job_exposes_no_scores():
+    with patch.object(stream_endpoint, "async_session_maker", _session_returning(None)):
+        assert await stream_endpoint.fetch_scores_for("job-1") is None
