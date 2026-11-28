@@ -25,7 +25,9 @@ export function useDeleteUndo(activeId: string | null) {
       const previous = pendingRef.current;
       pendingRef.current = null;
       setPending(null);
-      if (navigate && previous?.wasActive) router.push("/app");
+      if (navigate && previous?.wasActive) {
+        router.push("/app");
+      }
     },
     [router],
   );
@@ -39,12 +41,16 @@ export function useDeleteUndo(activeId: string | null) {
     setPending(next);
     timer.current = setTimeout(() => settle(true), UNDO_MS);
     const deleted = await manage.remove(row.id);
-    if (!deleted && pendingRef.current === next) settle(false);
+    if (!deleted && pendingRef.current === next) {
+      settle(false);
+    }
   }
 
   async function undo() {
     const current = pendingRef.current;
-    if (!current) return;
+    if (!current) {
+      return;
+    }
     settle(false);
     await manage.restore(current.row);
   }

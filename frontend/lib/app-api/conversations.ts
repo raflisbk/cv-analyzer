@@ -85,7 +85,9 @@ export async function sendMessage(
 
 function mockConversation(id: string): ConversationSummary {
   const found = conversationFixtures.find((item) => item.id === id);
-  if (!found) throw new ApiError("NOT_FOUND", "Conversation not found.");
+  if (!found) {
+    throw new ApiError("NOT_FOUND", "Conversation not found.");
+  }
   return found;
 }
 
@@ -93,7 +95,9 @@ export function searchConversations(
   query: string,
 ): Promise<ConversationSummary[]> {
   const text = query.trim().slice(0, 80);
-  if (!text) return listConversations();
+  if (!text) {
+    return listConversations();
+  }
   if (!USE_APP_MOCKS) {
     return apiFetch<ConversationSummary[]>(
       `/conversations?q=${encodeURIComponent(text)}`,
@@ -118,7 +122,9 @@ export async function patchConversation(
     );
   }
   const target = mockConversation(id);
-  if (patch.title !== undefined) target.title = patch.title;
+  if (patch.title !== undefined) {
+    target.title = patch.title;
+  }
   if (patch.pinned !== undefined) {
     target.pinned = patch.pinned;
     target.pinnedAt = patch.pinned ? new Date().toISOString() : null;
@@ -162,7 +168,9 @@ export async function restoreConversation(
     );
   }
   const restored = trashedFixtures.get(id);
-  if (!restored) throw new ApiError("NOT_FOUND", "Conversation not found.");
+  if (!restored) {
+    throw new ApiError("NOT_FOUND", "Conversation not found.");
+  }
   trashedFixtures.delete(id);
   conversationFixtures.push(restored);
   return { ...restored };

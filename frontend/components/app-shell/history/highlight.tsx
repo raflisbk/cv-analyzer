@@ -4,7 +4,9 @@ import styles from "./history-row.module.css";
 export function splitMatch(text: string, term: string) {
   const needle = term.trim().toLowerCase();
   const index = needle ? text.toLowerCase().indexOf(needle) : -1;
-  if (index < 0) return null;
+  if (index < 0) {
+    return null;
+  }
   return {
     before: text.slice(0, index),
     match: text.slice(index, index + needle.length),
@@ -20,7 +22,9 @@ export default function Highlight({
   term: string;
 }): ReactNode {
   const parts = splitMatch(text, term);
-  if (!parts) return text;
+  if (!parts) {
+    return text;
+  }
   return (
     <>
       {parts.before}

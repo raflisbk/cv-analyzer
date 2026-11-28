@@ -11,9 +11,13 @@ export function patchRow(
   patch: ConversationPatch,
 ): ConversationSummary[] {
   return list.map((row) => {
-    if (row.id !== id) return row;
+    if (row.id !== id) {
+      return row;
+    }
     const next = { ...row };
-    if (patch.title !== undefined) next.title = patch.title;
+    if (patch.title !== undefined) {
+      next.title = patch.title;
+    }
     if (patch.pinned !== undefined) {
       next.pinned = patch.pinned;
       next.pinnedAt = patch.pinned ? new Date().toISOString() : null;
