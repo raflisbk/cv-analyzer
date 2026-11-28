@@ -16,7 +16,7 @@ export default function DrawerAccountFooter({
     <div className={styles.drawerFooter}>
       <span>{name}</span>
       <LanguageSwitch />
-      <button type="button" onClick={logOut}>
+      <button type="button" className={styles.footerButton} onClick={logOut}>
         {t("app.drawer.logout")}
       </button>
     </div>
