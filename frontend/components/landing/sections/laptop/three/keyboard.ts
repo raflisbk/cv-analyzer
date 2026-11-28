@@ -141,7 +141,7 @@ function layoutKeys(addKey: AddKey) {
   });
 }
 
-export function buildKeyboard(
+export function keyboardSteps(
   kit: ThreeKit,
   materials: Materials,
   parent: Group,
@@ -151,6 +151,9 @@ export function buildKeyboard(
     materials,
     parent,
   );
-  layoutKeys(addKey);
-  return { keys, legendMaterials };
+  const steps: Array<() => void> = [];
+  layoutKeys((...key) => {
+    steps.push(() => addKey(...key));
+  });
+  return { steps, keys, legendMaterials };
 }

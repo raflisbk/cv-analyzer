@@ -1,15 +1,10 @@
 import type { Material, Mesh, Texture, WebGLRenderer } from "three";
 import type { ThreeKit } from "@/lib/three-loader";
-import { FIELD_OF_VIEW } from "@/lib/landing-laptop-model";
 import { cameraPose, type Fit } from "@/lib/landing-laptop-camera";
-import { applyProgress, keysForText, type AnimatedParts } from "./animation";
-import { buildBody } from "./body";
-import { buildKeyboard } from "./keyboard";
-import { buildLid } from "./lid";
-import { buildEnvironment, buildLighting } from "./lighting";
-import { createMaterials } from "./materials";
-import { createRenderer, isCompact, pixelRatioFor } from "./renderer";
-import { createScreenSurface } from "./screen-canvas";
+import { applyProgress } from "./animation";
+import { planSceneBuild, textureUploads } from "./build-steps";
+import { createRenderer, pixelRatioFor } from "./renderer";
+import { frameClock, runSlices, type SliceClock } from "./slices";
 
 export interface LaptopRenderer {
   render: (progress: number, fit: Fit) => void;
@@ -37,57 +32,29 @@ function disposeObjects(scene: import("three").Scene) {
   });
 }
 
-function assemble(
-  kit: ThreeKit,
-  renderer: WebGLRenderer,
-  width: number,
-  onAssetReady: () => void,
-) {
-  const scene = new kit.THREE.Scene();
-  const environment = buildEnvironment(kit, renderer, scene);
-  const { screenLight, ground } = buildLighting(kit, scene, isCompact(width));
-  const materials = createMaterials(kit);
-  const laptop = new kit.THREE.Group();
-  scene.add(laptop);
-  const trackpad = buildBody(kit, materials, laptop);
-  const { keys, legendMaterials } = buildKeyboard(kit, materials, laptop);
-  const surface = createScreenSurface(kit, onAssetReady);
-  const { lid, ledMaterial } = buildLid(
-    kit,
-    materials,
-    laptop,
-    surface.texture,
-  );
-  const parts: AnimatedParts = {
-    lid,
-    keys,
-    legendMaterials,
-    ledMaterial,
-    trackpad,
-    screenLight,
-    ground,
-    drawScreen: surface.draw,
-  };
-  return { scene, environment, surface, parts, textKeys: keysForText(keys) };
-}
-
-export function createLaptopRenderer(
+export async function createLaptopRenderer(
   kit: ThreeKit,
   canvas: HTMLCanvasElement,
   width: number,
   onAssetReady: () => void,
-): LaptopRenderer | null {
+  clock: SliceClock = frameClock,
+): Promise<LaptopRenderer | null> {
   const renderer = createRenderer(kit, canvas);
   if (!renderer) {
     return null;
   }
-  const { scene, environment, surface, parts, textKeys } = assemble(
-    kit,
-    renderer,
-    width,
-    onAssetReady,
-  );
-  const camera = new kit.THREE.PerspectiveCamera(FIELD_OF_VIEW, 1, 20, 400);
+  const plan = planSceneBuild(kit, renderer, width, onAssetReady);
+  const { scene, camera } = plan;
+  try {
+    await runSlices(plan.steps, clock);
+    await runSlices(textureUploads(renderer, scene), clock);
+    await renderer.compileAsync(scene, camera);
+  } catch (error) {
+    renderer.dispose();
+    renderer.forceContextLoss();
+    throw error;
+  }
+  const { parts, textKeys, surface, environment } = plan.finish();
   let size = { width: 1, height: 1 };
   return {
     render(progress, fit) {
