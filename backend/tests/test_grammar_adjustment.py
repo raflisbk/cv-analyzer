@@ -16,7 +16,7 @@ SCORES = {
 
 
 @pytest.mark.parametrize(
-    "count,penalty",
+    ("count", "penalty"),
     [
         (0, 0),
         (5, 0),
@@ -34,7 +34,7 @@ def test_penalty_tiers(count, penalty):
 
 
 @pytest.mark.parametrize(
-    "count,clarity,overall",
+    ("count", "clarity", "overall"),
     [(6, 72, 71), (11, 70, 71), (21, 68, 70), (31, 65, 69)],
 )
 def test_adjusted_scores_use_the_weighted_overall(count, clarity, overall):
