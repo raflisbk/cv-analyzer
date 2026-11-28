@@ -1,0 +1,10 @@
+export const WHEEL_INTENT_PX = 40;
+export const INTENT_IDLE_MS = 180;
+export const INERTIA_COOLDOWN_MS = 600;
+export const MOVE_SECONDS = 0.7;
+export const STEP_SECONDS = 0.35;
+export const EDGE_EPSILON = 2;
+export const PAGE_STEP_RATIO = 0.875;
+export const ARROW_STEP_PX = 60;
+export const LINE_HEIGHT_PX = 16;
+export const HASH_SETTLE_MS = 3000;
