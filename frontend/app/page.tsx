@@ -16,6 +16,7 @@ import CtaSection from "@/components/landing/sections/cta/cta-section";
 import FooterSection from "@/components/landing/sections/footer/footer-section";
 import FloatingFooter from "@/components/landing/floating-footer";
 import SectionDots from "@/components/landing/section-dots";
+import ScrollLock from "@/components/landing/scroll-lock/scroll-lock";
 import { LoginRequiredDialog } from "@/components/auth/login-required-dialog";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -51,6 +52,7 @@ export default function Home() {
       <FooterSection />
       <FloatingFooter />
       <SectionDots />
+      <ScrollLock />
     </>
   );
 }
