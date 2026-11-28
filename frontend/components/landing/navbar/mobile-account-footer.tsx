@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useT } from "@/components/i18n/i18n-provider";
-import { LayoutGrid, LogOut, Settings } from "lucide-react";
+import { ArrowRight, LayoutGrid, LogOut, Settings } from "lucide-react";
 import { SheetClose } from "@/components/ui/sheet";
 import { accountDisplayName } from "@/lib/account-menu";
 import type { AuthUser } from "@/stores/auth-store";
@@ -16,6 +16,11 @@ export default function MobileAccountFooter({
   const { t } = useT();
   return (
     <>
+      <SheetClose asChild>
+        <Link href="/app" className={styles.mobileAction}>
+          {t("nav.openApp")} <ArrowRight size={20} aria-hidden="true" />
+        </Link>
+      </SheetClose>
       <div className={styles.userName}>{accountDisplayName(user)}</div>
       <SheetClose asChild>
         <Link href="/app" className={styles.accountItem}>
