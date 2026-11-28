@@ -53,10 +53,9 @@ describe("AccountMenu", () => {
   it("keeps the landing tile and routes it to the app", () => {
     renderMenu();
     fireEvent.click(screen.getByRole("button", { name: "Account menu" }));
-    expect(screen.getByRole("menuitem", { name: /Workspace/ })).toHaveAttribute(
-      "href",
-      "/app",
-    );
+    expect(
+      screen.getByRole("menuitem", { name: /My workspace/ }),
+    ).toHaveAttribute("href", "/app");
   });
   it("opens the active sessions dialog and signs out another device", async () => {
     vi.stubGlobal(
