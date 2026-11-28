@@ -67,9 +67,12 @@ it("keeps the result and shows the failure notice when analysis fails later", ()
   ).toBeInTheDocument();
 });
 
-it("announces the result politely through a status region", () => {
+it("names the progressbar after the score sentence once, with no extra live region", () => {
   render(withLocale(card({ scores })));
-  expect(screen.getByRole("status").textContent).toBe("Score 72 of 100");
+  expect(
+    screen.getByRole("progressbar", { name: "Score 72 of 100" }),
+  ).toBeInTheDocument();
+  expect(screen.queryByRole("status")).toBeNull();
 });
 
 it("names the progressbar after the current status sentence", () => {

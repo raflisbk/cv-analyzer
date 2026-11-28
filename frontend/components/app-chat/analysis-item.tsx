@@ -25,12 +25,14 @@ function LiveCard({
 }
 
 function RestoredCard({ jobId }: { jobId: string }) {
+  const { t } = useT();
   const { data } = useAppReportDetail(jobId);
   const scores = data && toScores(data);
   return (
     <ProgressCard
-      active={5}
-      percent={100}
+      active={scores ? 5 : 0}
+      percent={scores ? 100 : 0}
+      message={t("app.chat.artifactLoading")}
       failed={false}
       complete={Boolean(scores)}
       scores={scores}

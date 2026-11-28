@@ -66,3 +66,25 @@ it("marks only the final message as last", () => {
     true,
   ]);
 });
+
+it("hides the sent prompt message so it stays under the file card", () => {
+  const sent = [
+    { id: "p", role: "user" as const, text: "Product Designer" },
+    { id: "r", role: "assistant" as const, text: "a" },
+    { id: "q", role: "user" as const, text: "later" },
+  ];
+  const items = buildThreadItems(
+    sent,
+    analysis({ prompt: "Product Designer", promptSent: true, complete: true }),
+  );
+  expect(kinds(items)).toEqual(["upload", "analysis", "message", "message"]);
+  expect(
+    items.flatMap((item) => (item.kind === "message" ? [item.key] : [])),
+  ).toEqual(["r", "q"]);
+});
+
+it("keeps a pending prompt out of the message list", () => {
+  expect(
+    kinds(buildThreadItems([], analysis({ prompt: "Product Designer" }))),
+  ).toEqual(["upload", "analysis"]);
+});

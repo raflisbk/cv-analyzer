@@ -69,9 +69,6 @@ export default function ProgressCard({
           <ProgressSteps active={active} failed={failed} />
         </div>
       </div>
-      <p className={styles.announce} role="status">
-        {sentence}
-      </p>
       {scores && (
         <ResultBody
           jobId={jobId}
