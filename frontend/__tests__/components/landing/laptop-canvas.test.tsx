@@ -3,8 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { intersectionObservers, stubNavBrowser } from "./nav-browser-stubs";
 
 const loadThree = vi.hoisted(() => vi.fn());
+const preloadThree = vi.hoisted(() => vi.fn());
 const createLaptopRenderer = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/three-loader", () => ({ loadThree }));
+vi.mock("@/lib/three-loader", () => ({ loadThree, preloadThree }));
 vi.mock("@/components/landing/sections/laptop/three/scene", () => ({
   createLaptopRenderer,
 }));
