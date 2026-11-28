@@ -40,7 +40,7 @@ it("shows the score, four dimensions and at most three fixes", async () => {
       points: 1,
     })),
   });
-  ui(<ArtifactPanel jobId="job 1" close={vi.fn()} />);
+  ui(<ArtifactPanel open jobId="job 1" close={vi.fn()} />);
   expect(
     await screen.findByRole("img", { name: "Score 77 of 100" }),
   ).toBeInTheDocument();
@@ -54,7 +54,7 @@ it("shows the score, four dimensions and at most three fixes", async () => {
 
 it("is a labelled complementary region with a skeleton before data", () => {
   vi.mocked(getReportDetail).mockReturnValue(new Promise(() => undefined));
-  ui(<ArtifactPanel jobId="job" close={vi.fn()} />);
+  ui(<ArtifactPanel open jobId="job" close={vi.fn()} />);
   expect(
     screen.getByRole("complementary", { name: "Your CV score summary" }),
   ).toBeInTheDocument();
@@ -65,7 +65,7 @@ it("is a labelled complementary region with a skeleton before data", () => {
 
 it("shows an error state and retries", async () => {
   vi.mocked(getReportDetail).mockRejectedValueOnce(new Error("boom"));
-  ui(<ArtifactPanel jobId="job" close={vi.fn()} />);
+  ui(<ArtifactPanel open jobId="job" close={vi.fn()} />);
   expect(await screen.findByRole("alert")).toHaveTextContent(
     "Could not load the score summary.",
   );
@@ -79,7 +79,7 @@ it("shows an error state and retries", async () => {
 it("calls close from the close button", () => {
   vi.mocked(getReportDetail).mockReturnValue(new Promise(() => undefined));
   const close = vi.fn();
-  ui(<ArtifactPanel jobId="job" close={close} />);
+  ui(<ArtifactPanel open jobId="job" close={close} />);
   fireEvent.click(screen.getByRole("button", { name: "Close panel" }));
   expect(close).toHaveBeenCalledTimes(1);
 });
