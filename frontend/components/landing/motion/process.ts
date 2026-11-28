@@ -4,15 +4,28 @@ import { irisProgress, irisRadius, irisRingStyle } from "@/lib/landing-iris";
 import { processStepProgress } from "@/lib/landing-process";
 type Gsap = Awaited<ReturnType<typeof loadGsap>>["gsap"];
 
+type IrisPaint = { progress: number; width: number; height: number };
+
 function paintIris(
   wrapper: HTMLElement,
   panel: HTMLElement,
   laptop: HTMLElement,
   ring: HTMLElement,
+  last: IrisPaint,
+  force: boolean,
 ) {
   const top = wrapper.getBoundingClientRect().top;
-  const q = irisProgress(top, window.innerHeight);
-  const radius = irisRadius(q, window.innerWidth, window.innerHeight);
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const q = irisProgress(top, height);
+  const settled = q === 0 || q === 1;
+  const unchanged =
+    last.progress === q && last.width === width && last.height === height;
+  if (!force && settled && unchanged) {
+    return;
+  }
+  Object.assign(last, { progress: q, width, height });
+  const radius = irisRadius(q, width, height);
   panel.style.clipPath = q < 1 ? `circle(${radius}px at 50% 50%)` : "none";
   panel.style.translate = q > 0 && q < 1 ? `0 ${-top}px` : "none";
   laptop.style.scale = String(1 + 0.1 * q * q * (3 - 2 * q));
@@ -45,7 +58,9 @@ function mountIris(
   ScrollTrigger: Awaited<ReturnType<typeof getGsap>>["ScrollTrigger"],
 ) {
   const ring = createIrisRing();
-  const paint = () => paintIris(wrapper, panel, laptop, ring);
+  const last: IrisPaint = { progress: NaN, width: 0, height: 0 };
+  const paint = () => paintIris(wrapper, panel, laptop, ring, last, false);
+  const repaint = () => paintIris(wrapper, panel, laptop, ring, last, true);
   const trigger = ScrollTrigger.create({
     trigger: wrapper,
     start: "top bottom",
@@ -53,13 +68,9 @@ function mountIris(
     invalidateOnRefresh: true,
     refreshPriority: -100,
     onUpdate: paint,
-    onRefresh: paint,
-    onEnter: paint,
-    onLeave: paint,
-    onEnterBack: paint,
-    onLeaveBack: paint,
+    onRefresh: repaint,
   });
-  paint();
+  repaint();
   ScrollTrigger.refresh();
   return () => {
     trigger.kill();
