@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import LanguageToggle from "@/components/dock/language-toggle";
-import { DockHarness } from "./dock-harness";
+import LanguageButton from "@/components/toggles/language-button";
+import { ToggleHarness } from "./toggle-harness";
 
 const calls: string[] = [];
 const { refresh } = vi.hoisted(() => ({ refresh: vi.fn() }));
@@ -27,9 +27,9 @@ beforeEach(() => {
   document.documentElement.lang = "id";
   mockReducedMotion(false);
   render(
-    <DockHarness locale="id">
-      <LanguageToggle />
-    </DockHarness>,
+    <ToggleHarness locale="id">
+      <LanguageButton />
+    </ToggleHarness>,
   );
 });
 afterEach(() => {
@@ -39,10 +39,10 @@ afterEach(() => {
 
 const switchButton = () => screen.getByRole("button");
 
-it("shows the current code and names the other language", () => {
+it("shows the current code with a localized label", () => {
   expect(switchButton()).toHaveTextContent("ID");
-  expect(switchButton()).toHaveAttribute("aria-label", "Ganti ke English");
-  expect(switchButton()).toHaveAttribute("title", "Ganti ke English");
+  expect(switchButton()).toHaveAttribute("aria-label", "Ganti bahasa");
+  expect(switchButton()).toHaveAttribute("title", "Ganti bahasa");
 });
 
 it("fades out, then updates state, cookie and html lang before refreshing", () => {
@@ -53,10 +53,7 @@ it("fades out, then updates state, cookie and html lang before refreshing", () =
     vi.advanceTimersByTime(170);
   });
   expect(switchButton()).toHaveTextContent("EN");
-  expect(switchButton()).toHaveAttribute(
-    "aria-label",
-    "Switch to Bahasa Indonesia",
-  );
+  expect(switchButton()).toHaveAttribute("aria-label", "Switch language");
   expect(document.cookie).toContain("pathkr-locale=en");
   expect(document.documentElement.lang).toBe("en");
   expect(document.documentElement.dataset.localeFade).toBeUndefined();
