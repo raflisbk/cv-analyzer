@@ -4,7 +4,7 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 import { useEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getMe } from "@/lib/auth";
-import { refreshSession } from "@/lib/auth-refresh";
+import { isUnauthorized, refreshSession } from "@/lib/auth-refresh";
 import { useAuthStore } from "@/stores/auth-store";
 import { useAuthRefresh } from "@/hooks/use-auth-refresh";
 
@@ -47,7 +47,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
     getMe()
       .then((user) => user ?? refreshSession())
       .then((user) => setUser(user))
-      .catch(() => setUser(null))
+      .catch((error) => {
+        if (isUnauthorized(error)) {
+          setUser(null);
+        }
+      })
       .finally(() => setHydrated(true));
   }, [setUser, setHydrated]);
 
