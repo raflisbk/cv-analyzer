@@ -14,6 +14,14 @@ export function splitMatch(text: string, term: string) {
   };
 }
 
+const LEAD_CHARS = 18;
+
+export function centerOnMatch(text: string, term: string) {
+  const parts = splitMatch(text, term);
+  if (!parts || parts.before.length <= LEAD_CHARS) return text;
+  return `…${text.slice(parts.before.length - LEAD_CHARS)}`;
+}
+
 export default function Highlight({
   text,
   term,

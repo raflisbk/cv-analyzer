@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useT } from "@/components/i18n/i18n-provider";
 import type { ConversationSummary } from "@/lib/app-api/conversations.types";
-import Highlight, { splitMatch } from "./highlight";
+import Highlight, { centerOnMatch, splitMatch } from "./highlight";
 import { ChatIcon, DocIcon, PinIcon } from "./history-icons";
 import styles from "./history-row.module.css";
 
@@ -50,7 +50,10 @@ export default function RowLink({
         </b>
         {showSnippet ? (
           <small>
-            <Highlight text={item.snippet ?? ""} term={term} />
+            <Highlight
+              text={centerOnMatch(item.snippet ?? "", term)}
+              term={term}
+            />
           </small>
         ) : null}
       </span>
