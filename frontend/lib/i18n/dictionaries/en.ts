@@ -40,6 +40,15 @@ const en = {
     close: "Close",
     footnote: "Your CV stays yours.",
     tagline: "Your career path is waiting",
+    restore: {
+      title: "Restoring your session…",
+      slow: "This is taking longer than usual.",
+      retry: "Try again",
+      login: "Log in again",
+      noscript: "JavaScript is required to restore your session.",
+      loginLink: "Go to login",
+      stale: "pathkr was updated. Reload to continue.",
+    },
   },
   account: {
     menu: "Account menu",
