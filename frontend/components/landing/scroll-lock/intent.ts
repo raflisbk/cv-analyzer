@@ -8,22 +8,20 @@ export function createIntent(now: () => number) {
   let lastSeenAt = 0;
   let streaming = false;
   return {
-    held: () =>
-      now() < heldUntil || (streaming && now() - lastSeenAt <= STREAM_GAP_MS),
-    see() {
-      const at = now();
+    held: (at = now()) =>
+      at < heldUntil || (streaming && at - lastSeenAt <= STREAM_GAP_MS),
+    see(at = now()) {
       if (at - lastSeenAt > STREAM_GAP_MS) {
         streaming = false;
       }
       lastSeenAt = at;
     },
-    hold: (milliseconds: number) => {
-      heldUntil = now() + milliseconds;
+    hold: (milliseconds: number, at = now()) => {
+      heldUntil = at + milliseconds;
       streaming = true;
       total = 0;
     },
-    push(delta: number): Direction | 0 {
-      const at = now();
+    push(delta: number, at = now()): Direction | 0 {
       const flipped = Math.sign(delta) !== Math.sign(total);
       if (at - lastAt > INTENT_IDLE_MS || flipped) {
         total = 0;

@@ -87,6 +87,7 @@ export function wheel(deltaY: number, target: Element = document.body) {
     cancelable: true,
     bubbles: true,
   });
+  Object.defineProperty(event, "timeStamp", { value: harness.now });
   target.dispatchEvent(event);
   return event.defaultPrevented;
 }
