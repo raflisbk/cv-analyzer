@@ -3,6 +3,20 @@ export interface ConversationSummary {
   title: string;
   scope: { type: "general" } | { type: "cv"; jobId: string; fileName: string };
   updatedAt: string;
+  pinned?: boolean;
+  pinnedAt?: string | null;
+  snippet?: string | null;
+}
+
+export interface ConversationPatch {
+  title?: string;
+  pinned?: boolean;
+}
+
+export interface DeletedConversation {
+  id: string;
+  deletedAt: string;
+  restoreUntil: string;
 }
 
 export interface ChatMessage {

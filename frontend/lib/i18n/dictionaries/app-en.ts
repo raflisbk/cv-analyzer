@@ -1,4 +1,7 @@
+import appHistoryEn from "./app-history-en";
+
 const appEn = {
+  history: appHistoryEn,
   header: {
     history: "Chat history",
     logo: "pathkr, new chat",
