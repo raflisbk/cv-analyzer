@@ -9,7 +9,7 @@ import ScoreRing from "./score-ring";
 import scoreStyles from "./score.module.css";
 import styles from "./result-card.module.css";
 
-const ringSize = { "--ring": "84px" } as CSSProperties;
+const ringSize = { "--score-ring-size": "84px" } as CSSProperties;
 
 const DIMENSIONS = ["impact", "clarity", "relevance", "completeness"] as const;
 
