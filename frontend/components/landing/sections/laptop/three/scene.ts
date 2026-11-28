@@ -1,4 +1,4 @@
-import type { Material, Mesh, Texture, WebGLRenderer } from "three";
+import type { Material, Mesh, Texture } from "three";
 import type { ThreeKit } from "@/lib/three-loader";
 import { cameraPose, type Fit } from "@/lib/landing-laptop-camera";
 import { applyProgress } from "./animation";
