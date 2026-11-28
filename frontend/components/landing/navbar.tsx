@@ -10,6 +10,7 @@ import { useNavScroll } from "@/hooks/use-nav-scroll";
 import MobileMenu from "./navbar/mobile-menu";
 import AccountMenu from "./navbar/account-menu";
 import NavAvatarLink from "./navbar/nav-avatar-link";
+import NavOpenApp from "./navbar/nav-open-app";
 import NavLogin from "./navbar/nav-login";
 import TogglePair from "@/components/toggles/toggle-pair";
 import { useNavBar } from "./navbar/use-nav-bar";
@@ -71,6 +72,7 @@ export default function Navbar() {
             </div>
             <div className={styles.actions}>
               <TogglePair compact={Boolean(account)} />
+              {account && <NavOpenApp />}
               {account ? <AccountMenu user={user} /> : <NavLogin />}
               {account && <NavAvatarLink user={user} />}
             </div>

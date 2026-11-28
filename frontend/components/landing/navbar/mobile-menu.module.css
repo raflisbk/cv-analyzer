@@ -79,7 +79,7 @@
   outline-offset: 3px;
 }
 .userName {
-  margin-bottom: 12px;
+  margin: 16px 0 12px;
   font: 800 18px var(--font-display);
   overflow-wrap: anywhere;
 }
