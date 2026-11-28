@@ -1,0 +1,100 @@
+.fold {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: unfold 0.5s cubic-bezier(0.25, 1, 0.5, 1) both;
+}
+.inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.inner > :first-child {
+  margin-top: 16px;
+}
+.subStep {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.notice {
+  margin: 12px 0 0;
+  color: var(--accent-red-deep);
+  font-size: 13px;
+  font-weight: 700;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.report,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font: 800 14px var(--app-font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+.report {
+  border: 0;
+  background: var(--app-punk);
+  box-shadow: 0 3px 0 rgba(90, 100, 0, 0.55);
+  color: var(--app-on-punk);
+}
+.report:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+.report[data-ready="true"] {
+  animation: ready 0.9s ease-out;
+}
+.secondary {
+  border: 1.5px solid var(--line);
+  background: var(--surface-raised);
+  color: var(--text);
+}
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.fold :is(a, button):focus-visible {
+  outline: 3px solid var(--dock-ring);
+  outline-offset: 2px;
+}
+@keyframes unfold {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+@keyframes ready {
+  0%,
+  60% {
+    box-shadow:
+      0 3px 0 rgba(90, 100, 0, 0.55),
+      0 0 0 6px color-mix(in srgb, var(--app-punk) 55%, transparent);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold,
+  .report[data-ready="true"] {
+    animation: none;
+  }
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

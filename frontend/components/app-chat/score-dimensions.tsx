@@ -8,7 +8,7 @@ import styles from "./score.module.css";
 export default function ScoreDimensions({
   dimensions,
 }: {
-  dimensions: ReportDimension[];
+  dimensions: Pick<ReportDimension, "key" | "score">[];
 }) {
   const { t } = useT();
   return (

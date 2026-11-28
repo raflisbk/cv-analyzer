@@ -1,19 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useJobStream } from "@/hooks/use-job-stream";
+import { useJobStream, type StreamScores } from "@/hooks/use-job-stream";
 import { useJobResults } from "@/hooks/use-job-results";
 import { useT } from "@/components/i18n/i18n-provider";
 import { usePathy } from "@/components/pathy/pathy-context";
 import { stageMessageKey } from "@/lib/upload/stage";
-import { useAppShellScoreCount } from "./use-app-shell-score-count";
 
 export function useAppShellAnalysisProgress(
-  jobId: string,
+  jobId: string | null,
   onComplete?: () => void,
 ) {
   const [complete, setComplete] = useState(false);
-  const { progress, error } = useJobStream(jobId, {
+  const { progress, scores, error } = useJobStream(jobId, {
     onComplete: () => {
       setComplete(true);
       onComplete?.();
@@ -22,18 +21,20 @@ export function useAppShellAnalysisProgress(
   const result = useJobResults(complete ? jobId : null);
   const pathy = usePathy();
   const { t } = useT();
-  const score = result.data?.scores?.overall ?? 0;
-  const count = useAppShellScoreCount(complete, score);
+  const finalScores: StreamScores | null =
+    scores ?? (complete ? (result.data?.scores ?? null) : null);
+  const hasScores = Boolean(finalScores);
   useEffect(() => {
     pathy.react("running", t("pathy.ui.readingBubble"));
   }, [jobId, pathy, t]);
   useEffect(() => {
-    if (complete) {
+    if (hasScores) {
       pathy.react("trophy", t("pathy.ui.scoreReadyBubble"));
     }
-  }, [complete, pathy, t]);
+  }, [hasScores, pathy, t]);
   return {
     active: progress?.step ?? 0,
+    percent: progress?.percentage ?? 0,
     message: progress
       ? t(`upload.stages.${stageMessageKey(progress.stage)}`, {
           done: progress.done ?? 0,
@@ -41,7 +42,7 @@ export function useAppShellAnalysisProgress(
         })
       : undefined,
     failed: Boolean(error || progress?.stage === "failed" || result.isError),
-    complete: Boolean(complete && result.data?.scores),
-    count,
+    complete: complete && Boolean(finalScores),
+    scores: finalScores,
   };
 }
