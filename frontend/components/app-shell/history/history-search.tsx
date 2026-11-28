@@ -1,6 +1,7 @@
 "use client";
 
 import type { KeyboardEvent } from "react";
+import { claimEscape } from "./claim-escape";
 import { useT } from "@/components/i18n/i18n-provider";
 import { CloseIcon, SearchIcon } from "./history-icons";
 import { SEARCH_MAX } from "./use-history-search";
@@ -23,8 +24,7 @@ export default function HistorySearch({
     if (event.key !== "Escape" || !query) {
       return;
     }
-    event.preventDefault();
-    event.stopPropagation();
+    claimEscape(event);
     clear();
   }
 
