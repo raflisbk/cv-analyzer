@@ -7,6 +7,7 @@ import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource/caveat/600.css";
 
 import "./globals.css";
+import { StaleBuildGuard } from "@/components/auth/stale-build-guard";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -57,6 +58,7 @@ export default async function RootLayout({
       <body className="font-sans antialiased">
         <ThemeProvider initialTheme={theme}>
           <I18nProvider initialLocale={locale}>
+            <StaleBuildGuard />
             <QueryProvider>
               <AuthProvider>
                 {children}
