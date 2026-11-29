@@ -13,14 +13,14 @@ import { useDemoOnce } from "@/components/landing/motion/demo-once";
 
 export default function ReportSection() {
   const { t } = useT();
-  const ref = useLandingStory(reportMotion, 120);
+  const ref = useLandingStory(reportMotion, 120, undefined, undefined, true, 0);
   useDemoOnce(ref);
   return (
     <section
       ref={ref}
       id="report"
       data-nav-tone="snow"
-      className={`${base.panel} ${base.snow} ${base.calm} ${styles.layout}`}
+      className={`${base.panel} ${base.snow} ${base.calm} ${base.screen} ${styles.layout}`}
     >
       <div>
         <h2>{t("landing.report.heading")}</h2>

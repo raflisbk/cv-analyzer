@@ -12,7 +12,7 @@ export default function FaqSection() {
       ref={ref}
       id="faq"
       data-nav-tone="snow"
-      className={`${base.panel} ${base.snow} ${base.calm} ${styles.grid}`}
+      className={`${base.panel} ${base.snow} ${base.calm} ${base.screen} ${styles.grid}`}
     >
       <FaqHeader />
       <div>
