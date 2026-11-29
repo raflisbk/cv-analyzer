@@ -102,3 +102,26 @@
     max-width: 500px;
   }
 }
+@media (min-width: 861px) {
+  .layout.layout {
+    --screen-pad: clamp(8px, 2.5svh, 24px);
+    box-sizing: border-box;
+    height: calc(100svh - var(--footer-height, 375px));
+    padding-block: calc(72px + var(--screen-pad)) var(--screen-pad);
+  }
+}
+@media (min-width: 861px) and (max-height: 820px) {
+  .copy {
+    gap: 12px;
+  }
+  .copy h2 {
+    font-size: clamp(34px, 6.4svh, 68px);
+  }
+  .copy p {
+    font-size: 17px;
+  }
+  .art {
+    gap: 12px;
+    padding: 18px 22px;
+  }
+}

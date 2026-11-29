@@ -7,11 +7,13 @@ import PlaneIcon from "../plane-icon";
 import base from "../section.module.css";
 import styles from "./footer.module.css";
 import FooterColumns from "./footer-columns";
+import { useFooterHeight } from "./use-footer-height";
 const footerScroll = { start: "top 92%", end: "bottom bottom" };
 
 export default function FooterSection() {
   const { t } = useT();
   const ref = useLandingStory(footerMotion, 60, undefined, footerScroll);
+  useFooterHeight(ref);
   return (
     <footer
       ref={ref}

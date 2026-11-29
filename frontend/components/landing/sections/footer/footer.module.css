@@ -102,3 +102,23 @@
     grid-column: 1/-1;
   }
 }
+@media (min-width: 861px) and (max-height: 820px) {
+  .footer.footer {
+    gap: 20px;
+    padding-block-start: 28px;
+    padding-block-end: 16px;
+  }
+  .brand p {
+    margin-bottom: 14px;
+  }
+  .columns ul {
+    margin-top: 8px;
+    gap: 2px;
+  }
+  .columns li {
+    min-height: 36px;
+  }
+  .bottom {
+    padding-top: 12px;
+  }
+}
