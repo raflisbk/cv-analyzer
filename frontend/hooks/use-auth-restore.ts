@@ -6,10 +6,24 @@ import { safeNextPath } from "@/lib/auth-next-path";
 export const RESTORE_RETRY_DELAY_MS = 1000;
 export const RESTORE_SLOW_AFTER_MS = 6000;
 
+const FALLBACK_NEXT = "/app";
+
+function sameOriginPath(candidate: string) {
+  try {
+    const url = new URL(candidate, window.location.origin);
+    if (url.origin !== window.location.origin) {
+      return FALLBACK_NEXT;
+    }
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return FALLBACK_NEXT;
+  }
+}
+
 export function useAuthRestore() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = safeNextPath(params.get("next"));
+  const next = sameOriginPath(safeNextPath(params.get("next")));
   const login = `/?${new URLSearchParams({ login: "required", next })}`;
   const [run, setRun] = useState(0);
   const [slow, setSlow] = useState(false);
