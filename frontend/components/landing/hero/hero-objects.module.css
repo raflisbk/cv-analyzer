@@ -1,6 +1,6 @@
 .stage {
   position: relative;
-  height: 520px;
+  height: clamp(360px, calc(100svh - 320px), 520px);
   min-width: 0;
 }
 .sheet {
