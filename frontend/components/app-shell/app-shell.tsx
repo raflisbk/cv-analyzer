@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import AppHeader from "./app-header";
 import HistoryDrawer from "./history-drawer";
 import PathyProvider from "@/components/pathy/pathy-provider";
+import { clearActiveConversation } from "@/lib/active-conversation";
 import { isChatRoute } from "./chat-route";
 import styles from "./app-shell.module.css";
 import chatStyles from "./app-shell-chat.module.css";
@@ -12,8 +13,14 @@ import chatStyles from "./app-shell-chat.module.css";
 export default function AppShell({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [chatKey, setChatKey] = useState(0);
-  const chat = isChatRoute(usePathname());
-  const newChat = () => setChatKey((value) => value + 1);
+  const pathname = usePathname();
+  const chat = isChatRoute(pathname);
+  const newChat = () => {
+    clearActiveConversation();
+    if (pathname === "/app") {
+      setChatKey((value) => value + 1);
+    }
+  };
   return (
     <PathyProvider>
       <div
