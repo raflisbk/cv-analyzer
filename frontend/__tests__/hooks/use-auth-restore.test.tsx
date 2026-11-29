@@ -4,9 +4,14 @@ import RestorePage from "@/app/session/restore/page";
 import { RefreshFailure } from "@/lib/auth-refresh";
 import { withLocale } from "../i18n/with-locale";
 
-const { refresh, replace, router } = vi.hoisted(() => {
+const { refresh, replace, router, query } = vi.hoisted(() => {
   const replace = vi.fn();
-  return { refresh: vi.fn(), replace, router: { replace } };
+  return {
+    refresh: vi.fn(),
+    replace,
+    router: { replace },
+    query: { value: "next=/app" },
+  };
 });
 vi.mock("@/lib/auth-refresh", async (importActual) => ({
   ...(await importActual<typeof import("@/lib/auth-refresh")>()),
@@ -14,9 +19,10 @@ vi.mock("@/lib/auth-refresh", async (importActual) => ({
 }));
 vi.mock("next/navigation", () => ({
   useRouter: () => router,
-  useSearchParams: () => new URLSearchParams("next=/app"),
+  useSearchParams: () => new URLSearchParams(query.value),
 }));
 
+const hardReplace = vi.fn();
 const LOGIN = "/?login=required&next=%2Fapp";
 const never = () => new Promise<never>(() => {});
 
@@ -25,8 +31,14 @@ describe("restore page", () => {
     vi.useFakeTimers();
     refresh.mockReset();
     replace.mockReset();
+    hardReplace.mockReset();
+    query.value = "next=/app";
+    vi.stubGlobal("location", { ...window.location, replace: hardReplace });
   });
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
 
   it("goes to login right away on a 401", async () => {
     refresh.mockRejectedValue(new RefreshFailure("expired", 401));
@@ -52,7 +64,34 @@ describe("restore page", () => {
       .mockResolvedValueOnce({ id: "1" });
     render(withLocale(<RestorePage />));
     await act(() => vi.advanceTimersByTimeAsync(1000));
-    expect(replace).toHaveBeenCalledWith("/app");
+    expect(hardReplace).toHaveBeenCalledWith("/app");
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it("leaves with a hard navigation after a successful refresh", async () => {
+    refresh.mockResolvedValue({ id: "1" });
+    render(withLocale(<RestorePage />));
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(hardReplace).toHaveBeenCalledTimes(1);
+    expect(hardReplace).toHaveBeenCalledWith("/app");
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it("sends a restore loop target to login without refreshing", async () => {
+    query.value = "next=/session/restore?next=/app";
+    render(withLocale(<RestorePage />));
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(replace).toHaveBeenCalledTimes(1);
+    expect(replace.mock.calls[0][0]).toContain("login=required");
+    expect(refresh).not.toHaveBeenCalled();
+    expect(hardReplace).not.toHaveBeenCalled();
+  });
+
+  it("never shows the slow state once the refresh succeeded", async () => {
+    refresh.mockResolvedValue({ id: "1" });
+    render(withLocale(<RestorePage />));
+    await act(() => vi.advanceTimersByTimeAsync(10000));
+    expect(screen.queryByRole("button")).toBeNull();
   });
 
   it("shows the controls after 6 seconds and not before", async () => {
