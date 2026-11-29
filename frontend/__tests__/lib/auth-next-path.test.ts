@@ -14,4 +14,15 @@ describe("safeNextPath", () => {
       expect(safeNextPath(path)).toBe("/app");
     },
   );
+
+  it.each(["/\\host", "/\\/host", "/\t/host", "/.//host", "///host"])(
+    "rejects the open redirect form %s",
+    (value) => {
+      expect(safeNextPath(value)).toBe("/app");
+    },
+  );
+
+  it("keeps a normal path with query", () => {
+    expect(safeNextPath("/app/cvs?view=editor")).toBe("/app/cvs?view=editor");
+  });
 });
