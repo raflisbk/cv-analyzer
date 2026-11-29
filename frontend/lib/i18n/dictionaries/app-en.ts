@@ -111,11 +111,6 @@ const appEn = {
     grammar: "Grammar",
     suggest: "Suggest",
     failed: "Analysis could not finish. Open your CV to check its status.",
-    overall: "Overall score",
-    outOf: "{score} of 100",
-    reportHint: "Open your report to see where your CV is strongest.",
-    fullReport: "Open full report",
-    workspaceChat: "Continue in workspace chat",
   },
   cvs: {
     lead: "Every file you uploaded. Open the report to read it, or the editor to change it.",
