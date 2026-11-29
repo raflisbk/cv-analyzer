@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import AppHeader from "./app-header";
 import HistoryDrawer from "./history-drawer";
 import PathyProvider from "@/components/pathy/pathy-provider";
+import PathyGenie from "@/components/pathy/genie/pathy-genie";
 import { clearActiveConversation } from "@/lib/active-conversation";
 import { isChatRoute } from "./chat-route";
 import styles from "./app-shell.module.css";
@@ -51,6 +52,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           close={() => setDrawerOpen(false)}
           newChat={newChat}
         />
+        <PathyGenie />
       </div>
     </PathyProvider>
   );
