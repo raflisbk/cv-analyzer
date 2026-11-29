@@ -11,10 +11,11 @@ const FALLBACK_NEXT = "/app";
 function sameOriginPath(candidate: string) {
   try {
     const url = new URL(candidate, window.location.origin);
-    if (url.origin !== window.location.origin) {
+    const path = `${url.pathname}${url.search}${url.hash}`;
+    if (url.origin !== window.location.origin || /^\/[\\/]/.test(path)) {
       return FALLBACK_NEXT;
     }
-    return `${url.pathname}${url.search}${url.hash}`;
+    return path;
   } catch {
     return FALLBACK_NEXT;
   }
