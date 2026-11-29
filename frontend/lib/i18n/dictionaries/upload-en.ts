@@ -39,6 +39,7 @@ const uploadEn = {
     uploading: "Uploading",
     extracting: "Extracting text",
     analyzing: "Analyzing content",
+    grammar: "Checking grammar",
     generating: "Generating suggestions",
     detecting_archetype: "Reading the AI role archetype",
     indexing_cv: "Indexing your CV ({done}/{total})",

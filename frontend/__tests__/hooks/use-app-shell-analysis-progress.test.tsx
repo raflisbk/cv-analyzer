@@ -21,9 +21,6 @@ vi.mock("@/hooks/use-job-results", () => ({
 vi.mock("@/components/pathy/pathy-context", () => ({
   usePathy: () => ({ react: vi.fn() }),
 }));
-vi.mock("@/hooks/use-app-shell-score-count", () => ({
-  useAppShellScoreCount: () => 0,
-}));
 
 import { useAppShellAnalysisProgress } from "@/hooks/use-app-shell-analysis-progress";
 
@@ -78,6 +75,16 @@ describe("useAppShellAnalysisProgress", () => {
     expect(render("id").result.current.message).toBe(
       "Mengindeks CV kamu (7/15)",
     );
+  });
+
+  it("labels the grammar stage in english", () => {
+    stream.current = { progress: progress("grammar_check", 3), error: null };
+    expect(render("en").result.current.message).toBe("Checking grammar");
+  });
+
+  it("labels the grammar stage in indonesian", () => {
+    stream.current = { progress: progress("grammar", 3), error: null };
+    expect(render("id").result.current.message).toBe("Mengecek tata bahasa");
   });
 
   it("marks the card failed when the stream reports failure", () => {
