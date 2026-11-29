@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import { useT } from "@/components/i18n/i18n-provider";
 import type { GenieTopic } from "@/lib/pathy/genie-content";
 import GenieAnswer from "./genie-answer";
@@ -21,11 +21,17 @@ interface Props {
 export default function GeniePanel(props: Props) {
   const { innerRef, topic, step, scored, name, close } = props;
   const { t } = useT();
+  const view = `${topic}:${step}`;
+  const seenView = useRef(view);
   useEffect(() => {
+    if (seenView.current === view) {
+      return;
+    }
+    seenView.current = view;
     innerRef.current
       ?.querySelector<HTMLElement>("[data-genie-autofocus]")
       ?.focus();
-  }, [innerRef, topic, step]);
+  }, [innerRef, view]);
   return (
     <div
       ref={innerRef}
