@@ -87,20 +87,20 @@ describe("restore page", () => {
     expect(hardReplace).not.toHaveBeenCalled();
   });
 
-  it.each(["/\\evil.example", "/\\/evil.example", "/%09/evil.example"])(
-    "never hard-navigates off origin for %s",
-    async (target) => {
-      query.value = `next=${encodeURIComponent(target)}`;
-      refresh.mockResolvedValue({ id: "1" });
-      render(withLocale(<RestorePage />));
-      await act(() => vi.advanceTimersByTimeAsync(0));
-      const [destination] = hardReplace.mock.calls[0] ?? [];
-      expect(destination === undefined || destination.startsWith("/")).toBe(
-        true,
-      );
-      expect(destination).not.toMatch(/^\/[\\/]/);
-    },
-  );
+  it.each([
+    "/\\evil.example",
+    "/\\/evil.example",
+    "/%09/evil.example",
+    "/.//evil.example",
+  ])("never hard-navigates off origin for %s", async (target) => {
+    query.value = `next=${encodeURIComponent(target)}`;
+    refresh.mockResolvedValue({ id: "1" });
+    render(withLocale(<RestorePage />));
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    const [destination] = hardReplace.mock.calls[0] ?? [];
+    expect(destination === undefined || destination.startsWith("/")).toBe(true);
+    expect(destination).not.toMatch(/^\/[\\/]/);
+  });
 
   it("never shows the slow state once the refresh succeeded", async () => {
     refresh.mockResolvedValue({ id: "1" });
