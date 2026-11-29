@@ -1,4 +1,5 @@
 import type pathyEn from "./pathy-en";
+import pathyGenieId from "./pathy-genie-id";
 
 type Shape<T> = { [K in keyof T]: T[K] extends string ? string : Shape<T[K]> };
 
@@ -180,5 +181,6 @@ const pathyId = {
     scoreReadyBubble: "Skor kamu sudah siap!",
     quipDetective: "Kata kerja lemah kelihatan dari jauh.",
   },
+  genie: pathyGenieId,
 } as const satisfies Shape<typeof pathyEn>;
 export default pathyId;

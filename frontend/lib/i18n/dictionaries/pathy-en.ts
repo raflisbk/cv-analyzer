@@ -1,3 +1,5 @@
+import pathyGenieEn from "./pathy-genie-en";
+
 const pathyEn = {
   help: {
     home: {
@@ -176,5 +178,6 @@ const pathyEn = {
     readingBubble: "Reading your CV now.",
     scoreReadyBubble: "Your score is ready!",
   },
+  genie: pathyGenieEn,
 };
 export default pathyEn;
