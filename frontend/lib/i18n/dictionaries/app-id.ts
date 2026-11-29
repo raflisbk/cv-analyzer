@@ -114,11 +114,6 @@ const appId = {
     grammar: "Tata bahasa",
     suggest: "Saran",
     failed: "Analisisnya belum selesai. Buka CV kamu untuk cek statusnya.",
-    overall: "Skor keseluruhan",
-    outOf: "{score} dari 100",
-    reportHint: "Buka laporan untuk melihat bagian CV kamu yang paling kuat.",
-    fullReport: "Buka laporan lengkap",
-    workspaceChat: "Lanjut di chat workspace",
   },
   cvs: {
     lead: "Semua file yang pernah kamu unggah. Buka laporan untuk membaca hasilnya, atau editor untuk mengubahnya.",
