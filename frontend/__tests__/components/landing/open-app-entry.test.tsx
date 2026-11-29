@@ -35,31 +35,18 @@ afterEach(() => {
   useAuthStore.setState({ user: null, isHydrated: false });
 });
 
-describe("open app button", () => {
-  it("is absent for guests", () => {
-    wrap(<Navbar />);
-    expect(screen.queryByRole("link", { name: "Open app" })).toBeNull();
-  });
-
-  it("links to the app when signed in", () => {
-    useAuthStore.setState({ user, isHydrated: true });
-    wrap(<Navbar />);
-    expect(screen.getByRole("link", { name: "Open app" })).toHaveAttribute(
-      "href",
-      "/app",
-    );
-  });
-
-  it("is absent before the auth store hydrates", () => {
-    useAuthStore.setState({ user, isHydrated: false });
-    wrap(<Navbar />);
-    expect(screen.queryByRole("link", { name: "Open app" })).toBeNull();
-  });
-
-  it("reads Buka app in Indonesian", () => {
-    useAuthStore.setState({ user, isHydrated: true });
-    wrap(<Navbar />, "id");
-    expect(screen.getByRole("link", { name: "Buka app" })).toBeTruthy();
+describe("navbar entry", () => {
+  it.each([
+    ["guest", null, true, "en"],
+    ["signed in", user, true, "en"],
+    ["signed in in Indonesian", user, true, "id"],
+    ["before hydration", user, false, "en"],
+  ] as const)("has no open app button for a %s", (_, who, hydrated, locale) => {
+    useAuthStore.setState({ user: who, isHydrated: hydrated });
+    wrap(<Navbar />, locale);
+    expect(
+      screen.queryByRole("link", { name: /^(Open|Buka) app$/ }),
+    ).toBeNull();
   });
 });
 
@@ -76,17 +63,20 @@ function footer(signedIn: boolean, locale: "en" | "id") {
 }
 
 describe("mobile menu footer", () => {
-  it("puts Open app first and Workspace saya after it when signed in", () => {
+  it("offers only Workspace saya when signed in", () => {
     footer(true, "id");
     const links = screen.getAllByRole("link");
-    expect(links[0]).toHaveTextContent("Buka app");
-    expect(links[1]).toHaveTextContent("Workspace saya");
-    links.forEach((link) => expect(link).toHaveAttribute("href", "/app"));
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveTextContent("Workspace saya");
+    expect(links[0]).toHaveAttribute("href", "/app");
   });
 
-  it("shows no Open app for guests", () => {
-    footer(false, "en");
-    expect(screen.queryByText("Open app")).toBeNull();
+  it.each([
+    ["en", "Open app"],
+    ["id", "Buka app"],
+  ] as const)("shows no %s button", (locale, label) => {
+    footer(true, locale);
+    expect(screen.queryByText(label)).toBeNull();
   });
 });
 
