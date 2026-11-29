@@ -78,7 +78,12 @@
       clamp(28px, 4.4vw, 64px),
       calc((100vw - 1320px) / 2 + clamp(28px, 4.4vw, 64px))
     );
-    min-height: max(720px, calc(100svh - var(--hero-chrome, 0px)));
+    box-sizing: border-box;
+    height: 100svh;
+    min-height: 640px;
+    display: grid;
+    align-content: center;
+    padding-block: 40px calc(var(--hero-chrome, 0px) + 37px + 24px);
   }
 }
 @media (max-width: 860px) {
@@ -116,5 +121,14 @@
     padding: 14px 16px;
     margin: 12px -16px 18px;
     max-width: calc(32ch + 32px);
+  }
+}
+@media (min-width: 861px) and (max-height: 820px) {
+  .copy h1 {
+    font-size: clamp(48px, min(6.6vw, 10.4svh), 96px);
+    margin-top: 16px;
+  }
+  .copy p {
+    margin: 16px 0 22px;
   }
 }
