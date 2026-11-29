@@ -106,7 +106,10 @@
   .layout.layout {
     --screen-pad: clamp(8px, 2.5svh, 24px);
     box-sizing: border-box;
-    height: calc(100svh - var(--footer-height, 375px));
+    height: calc(
+      100svh - var(--footer-height, 375px) -
+        max(36px, env(safe-area-inset-bottom))
+    );
     padding-block: calc(72px + var(--screen-pad)) var(--screen-pad);
   }
 }
