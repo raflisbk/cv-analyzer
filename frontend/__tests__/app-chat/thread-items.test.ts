@@ -88,3 +88,9 @@ it("keeps a pending prompt out of the message list", () => {
     kinds(buildThreadItems([], analysis({ prompt: "Product Designer" }))),
   ).toEqual(["upload", "analysis"]);
 });
+
+it("restored conversations with a file name keep the upload chip", () => {
+  expect(
+    kinds(buildThreadItems(messages, restoredAnalysis("job", "cv.pdf"))),
+  ).toEqual(["upload", "analysis", "message", "message"]);
+});

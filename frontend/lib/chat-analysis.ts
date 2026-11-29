@@ -64,16 +64,19 @@ function analysisItems(analysis: ChatAnalysis): ThreadItem[] {
     key: "analysis-card",
     analysis,
   };
-  return analysis.restored
+  return analysis.restored && !analysis.fileName
     ? [card]
     : [{ kind: "upload", key: "analysis-upload", analysis }, card];
 }
 
-export function restoredAnalysis(jobId: string | null): ChatAnalysis | null {
+export function restoredAnalysis(
+  jobId: string | null,
+  fileName = "",
+): ChatAnalysis | null {
   return jobId
     ? {
         jobId,
-        fileName: "",
+        fileName,
         fileSize: null,
         prompt: "",
         promptSent: true,
