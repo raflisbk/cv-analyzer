@@ -27,6 +27,7 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 14px;
+  padding-bottom: 8px;
 }
 .report,
 .secondary {
@@ -56,6 +57,7 @@
 .secondary {
   border: 1.5px solid var(--line);
   background: var(--surface-raised);
+  box-shadow: 0 3px 0 var(--line);
   color: var(--text);
 }
 .spinner {
