@@ -1,0 +1,51 @@
+.smoke {
+  position: absolute;
+  right: -34px;
+  bottom: -6px;
+  width: 150px;
+  height: 150px;
+  pointer-events: none;
+  z-index: 3;
+}
+.puff {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 40% 38%,
+    #fff 0%,
+    var(--app-blush) 46%,
+    rgba(244, 41, 2, 0) 72%
+  );
+  opacity: 0;
+  --dx: calc((var(--puff) - 2.5) * 22px);
+  --dy: calc(-22px - (var(--puff) % 3) * 20px);
+  animation: puff 640ms ease-out both;
+  animation-delay: calc(var(--puff) * 45ms);
+}
+.smoke[data-phase="closing"] .puff {
+  animation-duration: 420ms;
+  animation-delay: calc(var(--puff) * 25ms);
+}
+@keyframes puff {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.2);
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1.7);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smoke {
+    display: none;
+  }
+}
