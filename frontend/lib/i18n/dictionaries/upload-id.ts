@@ -39,6 +39,7 @@ const uploadId = {
     uploading: "Mengunggah",
     extracting: "Mengambil teks",
     analyzing: "Menganalisis isi",
+    grammar: "Mengecek tata bahasa",
     generating: "Menyusun saran",
     detecting_archetype: "Mengenali arketipe peran",
     indexing_cv: "Mengindeks CV kamu ({done}/{total})",

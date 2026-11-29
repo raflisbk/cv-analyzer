@@ -9,6 +9,7 @@ const REAL_STAGES: [string, number, string][] = [
   ["extracting_skills", 1, "analyzing"],
   ["detecting_archetype", 1, "analyzing"],
   ["scoring", 2, "analyzing"],
+  ["grammar", 3, "analyzing"],
   ["grammar_check", 3, "analyzing"],
   ["generating_suggestions", 4, "generating"],
   ["indexing_cv", 4, "generating"],
@@ -41,6 +42,8 @@ describe("upload stage table", () => {
     expect(stageMessageKey("preparing_results")).toBe("preparing_results");
     expect(stageMessageKey("detecting_archetype")).toBe("detecting_archetype");
     expect(stageMessageKey("scoring")).toBe("analyzing");
+    expect(stageMessageKey("grammar")).toBe("grammar");
+    expect(stageMessageKey("grammar_check")).toBe("grammar");
   });
 
   it("falls back for unknown message keys", () => {
