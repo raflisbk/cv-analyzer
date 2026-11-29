@@ -11,14 +11,21 @@ import FeatureCard from "./feature-card";
 import FactsRow from "./facts-row";
 export default function FeaturesSection() {
   const { t } = useT();
-  const ref = useLandingStory(featuresMotion, 120);
+  const ref = useLandingStory(
+    featuresMotion,
+    120,
+    undefined,
+    undefined,
+    true,
+    0,
+  );
   const [before, after] = t("landing.features.heading").split("analyzer");
   return (
     <section
       ref={ref}
       id="inside"
       data-nav-tone="snow"
-      className={`${base.panel} ${base.snow} ${base.calm} ${styles.grid}`}
+      className={`${base.panel} ${base.snow} ${base.calm} ${base.screen} ${styles.grid}`}
     >
       <div className={`${base.head} ${styles.head}`}>
         <h2>

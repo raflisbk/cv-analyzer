@@ -45,3 +45,16 @@
     min-height: 0;
   }
 }
+@media (min-width: 861px) and (max-height: 940px) {
+  .grid {
+    gap: 12px;
+  }
+  .card {
+    min-height: 0;
+    gap: 6px;
+    padding: 12px 16px;
+  }
+  .card > :last-child {
+    zoom: 0.78;
+  }
+}

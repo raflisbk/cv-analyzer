@@ -10,14 +10,21 @@ import ProductCard from "./product-card";
 
 export default function ProductsSection() {
   const { t } = useT();
-  const ref = useLandingStory(productsMotion);
+  const ref = useLandingStory(
+    productsMotion,
+    110,
+    undefined,
+    undefined,
+    true,
+    0,
+  );
   useDemoOnce(ref);
   return (
     <section
       ref={ref}
       id="products"
       data-nav-tone="snow"
-      className={`${base.panel} ${base.snow} ${base.calm}`}
+      className={`${base.panel} ${base.snow} ${base.calm} ${base.screen}`}
     >
       <div className={base.head}>
         <h2>{t("landing.products.heading")}</h2>

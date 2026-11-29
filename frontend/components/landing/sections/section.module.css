@@ -179,3 +179,17 @@
     padding-inline: calc((min(1600px, 100vw - 32px) - 1320px) / 2);
   }
 }
+@media (min-width: 861px) {
+  .screen {
+    --screen-pad: clamp(8px, 2.5svh, 24px);
+    box-sizing: border-box;
+    height: 100svh;
+    min-height: 640px;
+    display: grid;
+    align-content: center;
+    padding-block: calc(72px + var(--screen-pad)) calc(37px + var(--screen-pad));
+  }
+  .screen h2 {
+    font-size: clamp(34px, min(5vw, 7.6svh), 68px);
+  }
+}
