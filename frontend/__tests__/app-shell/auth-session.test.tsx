@@ -71,13 +71,15 @@ describe("auth session", () => {
   });
 
   it("restores the requested route after refresh", async () => {
+    const hardReplace = vi.fn();
+    vi.stubGlobal("location", { ...window.location, replace: hardReplace });
     const { useAuthRestore } = await import("@/hooks/use-auth-restore");
     function Restore() {
       useAuthRestore();
       return null;
     }
     render(<Restore />);
-    await waitFor(() => expect(replace).toHaveBeenCalledWith("/app/cvs"));
+    await waitFor(() => expect(hardReplace).toHaveBeenCalledWith("/app/cvs"));
   });
 
   it("routes to login when refresh fails", async () => {

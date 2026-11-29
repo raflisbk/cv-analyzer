@@ -22,6 +22,7 @@ export function useAuthRestore() {
     }
     let cancelled = false;
     let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    const slowTimer = setTimeout(() => setSlow(true), RESTORE_SLOW_AFTER_MS);
     const goLogin = () => {
       if (!cancelled) {
         router.replace(login);
@@ -31,7 +32,8 @@ export function useAuthRestore() {
       refreshSession().then(
         () => {
           if (!cancelled) {
-            router.replace(next);
+            clearTimeout(slowTimer);
+            window.location.replace(next);
           }
         },
         (error) => {
@@ -47,7 +49,6 @@ export function useAuthRestore() {
       );
     };
     setSlow(false);
-    const slowTimer = setTimeout(() => setSlow(true), RESTORE_SLOW_AFTER_MS);
     attemptRefresh(1);
     return () => {
       cancelled = true;
