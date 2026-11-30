@@ -19,7 +19,7 @@ export default function HeroWaves() {
         opacity=".2"
       />
       <path
-        d="M640 0 C720 130 880 150 990 90 S1160 30 1200 120 V0Z"
+        d="M456 -300 L640 0 C720 130 880 150 990 90 S1160 30 1200 120 V-300Z"
         fill="var(--red-section-deep)"
         opacity=".5"
       />
