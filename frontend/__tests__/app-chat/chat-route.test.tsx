@@ -21,12 +21,11 @@ it.each([
   expect(isChatRoute(path)).toBe(expected);
 });
 
-it("hides the floating helper on chat routes only", () => {
-  pathname = "/app/chat/abc";
-  const view = render(withLocale(<PathyProvider>content</PathyProvider>));
-  expect(screen.queryByRole("button", { name: /Pathy/ })).toBeNull();
-  view.unmount();
-  pathname = "/app/cvs";
-  render(withLocale(<PathyProvider>content</PathyProvider>));
-  expect(screen.getAllByRole("button").length).toBeGreaterThan(0);
+it("renders no floating helper on any route", () => {
+  for (const path of ["/app/chat/abc", "/app/cvs", "/app/reports"]) {
+    pathname = path;
+    const view = render(withLocale(<PathyProvider>content</PathyProvider>));
+    expect(screen.queryByRole("button")).toBeNull();
+    view.unmount();
+  }
 });

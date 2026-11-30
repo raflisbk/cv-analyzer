@@ -46,7 +46,6 @@ export default function PathyGenie() {
       className={styles.stage}
       data-phase={phase}
       data-reduced={reduced}
-      data-stacked={!chat}
       style={
         lift === null
           ? undefined
