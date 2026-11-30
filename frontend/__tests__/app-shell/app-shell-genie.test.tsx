@@ -1,16 +1,20 @@
-import { expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { afterEach, expect, it, vi } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { I18nProvider } from "@/components/i18n/i18n-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import AppShell from "@/components/app-shell/app-shell";
 
+const nav = vi.hoisted(() => ({ pathname: "/app/cvs" }));
+
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/app/cvs",
+  usePathname: () => nav.pathname,
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
 }));
 
-it("mounts the Pathy genie button on every app route", () => {
+afterEach(cleanup);
+
+function renderShell() {
   render(
     <QueryClientProvider client={new QueryClient()}>
       <ThemeProvider initialTheme="light">
@@ -22,7 +26,19 @@ it("mounts the Pathy genie button on every app route", () => {
       </ThemeProvider>
     </QueryClientProvider>,
   );
-  expect(
-    screen.getByRole("button", { name: "Open Pathy's help" }),
-  ).toBeInTheDocument();
-});
+}
+
+it.each(["/app/cvs", "/app/reports", "/app"])(
+  "mounts only the genie button on %s",
+  (pathname) => {
+    nav.pathname = pathname;
+    renderShell();
+    expect(
+      screen.getByRole("button", { name: "Open Pathy's help" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Pathy help" }),
+    ).not.toBeInTheDocument();
+    expect(document.querySelector("img[src*='helpdesk']")).toBeNull();
+  },
+);

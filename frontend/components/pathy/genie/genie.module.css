@@ -8,9 +8,6 @@
   align-items: flex-end;
   --genie-figure: 120px;
 }
-.stage[data-stacked="true"] {
-  bottom: var(--genie-bottom, 132px);
-}
 .button {
   position: relative;
   z-index: 2;
@@ -184,9 +181,6 @@
 @media (max-width: 560px) {
   .stage {
     --genie-figure: 96px;
-  }
-  .stage[data-stacked="true"] {
-    bottom: var(--genie-bottom, 108px);
   }
   .panel {
     max-height: calc(100dvh - 210px);

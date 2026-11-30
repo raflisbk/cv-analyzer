@@ -4,7 +4,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import LanguageSwitch from "@/components/landing/navbar/language-switch";
 import FullReportView from "@/components/app-report/full-report-view";
 import ExportDialog from "@/components/app-export/export-dialog";
-import PathyMenu from "@/components/pathy/pathy-menu";
 import PathyTour from "@/components/pathy/pathy-tour";
 import { WorkspaceHeader } from "@/components/app-workspace/workspace-header";
 import { getReportDetail } from "@/lib/app-api/report-detail";
@@ -123,29 +122,22 @@ it("switches the export dialog between Indonesian and English", async () => {
   expect(document.body.textContent).not.toMatch(rawKey);
 });
 
-it("switches the Pathy menu and tour between Indonesian and English", () => {
+it("switches the Pathy tour between Indonesian and English", () => {
   render(
     withLocale(
       <>
         <LanguageSwitch />
-        <PathyMenu close={vi.fn()} />
         <PathyTour name="full" close={vi.fn()} />
       </>,
       "id",
     ),
   );
   expect(
-    screen.getByRole("menuitem", { name: "Ikut tur 60 detik" }),
-  ).toBeInTheDocument();
-  expect(
     screen.getByRole("heading", { name: "Hai, aku Pathy" }),
   ).toBeInTheDocument();
   expect(screen.getByText("Langkah 1 dari 8")).toBeInTheDocument();
   expect(document.body.textContent).not.toMatch(rawKey);
   fireEvent.click(screen.getByRole("button", { name: "EN" }));
-  expect(
-    screen.getByRole("menuitem", { name: "Take the 60-second tour" }),
-  ).toBeInTheDocument();
   expect(
     screen.getByRole("heading", { name: "Hi, I'm Pathy" }),
   ).toBeInTheDocument();
