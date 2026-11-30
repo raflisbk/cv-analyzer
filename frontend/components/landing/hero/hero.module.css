@@ -16,6 +16,7 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
+  overflow: visible;
 }
 .body {
   position: relative;
@@ -79,6 +80,7 @@
       calc((100vw - 1320px) / 2 + clamp(28px, 4.4vw, 64px))
     );
     box-sizing: border-box;
+    overflow: clip visible;
     height: 100svh;
     min-height: 640px;
     display: grid;
