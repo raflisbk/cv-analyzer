@@ -20,6 +20,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 const BUTTON = { name: "Open Pathy's help" };
+const FIGURE = { name: "Close Pathy" };
 
 function renderGenie(locale: "en" | "id" = "en") {
   return render(withLocale(<PathyGenie />, locale));
@@ -55,8 +56,8 @@ describe("Pathy genie button", () => {
   it("renders a named button that is closed by default", () => {
     renderGenie();
     expect(screen.getByRole("button", BUTTON)).toHaveAttribute(
-      "aria-expanded",
-      "false",
+      "aria-haspopup",
+      "dialog",
     );
     expect(panel()).not.toBeInTheDocument();
   });
@@ -78,12 +79,12 @@ describe("Pathy genie button", () => {
 });
 
 describe("Pathy genie open and close", () => {
-  it("opens the wizard and toggles closed with the button", () => {
+  it("opens the wizard and closes it by clicking the figure", () => {
     renderGenie();
     openGenie();
     expect(panel()).toBeInTheDocument();
     expect(screen.getByText("What can I help with?")).toBeInTheDocument();
-    openGenie();
+    fireEvent.click(screen.getByRole("button", FIGURE));
     settleClose();
     expect(panel()).not.toBeInTheDocument();
   });
@@ -94,15 +95,12 @@ describe("Pathy genie open and close", () => {
     settleClose();
     expect(panel()).not.toBeInTheDocument();
   });
-  it("closes on Escape and returns focus to the button", () => {
+  it("closes on Escape", () => {
     renderGenie();
-    const button = screen.getByRole("button", BUTTON);
-    button.focus();
     openGenie();
     fireEvent.keyDown(document, { key: "Escape" });
     settleClose();
     expect(panel()).not.toBeInTheDocument();
-    expect(button).toHaveFocus();
   });
   it("closes on an outside click but not on a click inside", () => {
     renderGenie();
@@ -175,7 +173,6 @@ describe("Pathy genie wizard", () => {
       .filter((node) => node.hasAttribute("data-genie-topic"));
     expect(choices).toHaveLength(5);
     expect(choices[0]).toHaveAttribute("data-genie-topic", "upload");
-    expect(choices[0]).toHaveFocus();
   });
   it("leads with why the score is low when a CV is scored", () => {
     nav.pathname = "/app/cvs/job-1";

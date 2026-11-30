@@ -6,6 +6,7 @@ const pathyGenieId = {
   button: "Buka bantuan Pathy",
   panel: "Panduan bantuan Pathy",
   close: "Tutup bantuan Pathy",
+  figure: "Tutup Pathy",
   greeting: "Hai, aku Pathy!",
   greetingNamed: "Hai {name}, aku Pathy!",
   ask: "Apa yang bisa aku bantu?",
