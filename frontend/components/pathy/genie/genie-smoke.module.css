@@ -1,47 +1,102 @@
 .smoke {
   position: absolute;
-  right: -34px;
-  bottom: -6px;
-  width: 150px;
-  height: 150px;
+  right: 0;
+  bottom: 0;
+  width: var(--genie-figure);
+  height: var(--genie-figure);
   pointer-events: none;
   z-index: 3;
 }
-.puff {
+.smoke[data-phase="closing"] {
+  opacity: 0.6;
+}
+.ghost {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--app-punk);
+  color: var(--app-on-punk);
+  font: 800 22px/1 var(--app-font-display);
+  animation: ghost 240ms ease-in both;
+}
+.puff,
+.wisp {
   position: absolute;
   left: 50%;
-  bottom: 18px;
-  width: 64px;
-  height: 64px;
-  margin-left: -32px;
+  bottom: 0;
   border-radius: 50%;
+  opacity: 0;
+}
+.puff {
+  width: calc(var(--size) * 1px);
+  height: calc(var(--size) * 1px);
+  margin-left: calc(var(--size) * -0.5px);
   background: radial-gradient(
     circle at 40% 38%,
-    #fff 0%,
-    var(--app-blush) 46%,
-    rgba(244, 41, 2, 0) 72%
+    var(--app-snow) 0%,
+    var(--app-blush) 40%,
+    color-mix(in srgb, var(--app-page) 32%, transparent) 62%,
+    transparent 74%
   );
-  opacity: 0;
-  --dx: calc((var(--puff) - 2.5) * 22px);
-  --dy: calc(-22px - (var(--puff) % 3) * 20px);
-  animation: puff 640ms ease-out both;
-  animation-delay: calc(var(--puff) * 45ms);
+  animation: puff 580ms ease-out calc(var(--i) * 55ms) both;
+}
+.puff[data-tone="grey"] {
+  background: radial-gradient(
+    circle at 40% 38%,
+    var(--app-snow) 0%,
+    var(--app-line-soft) 42%,
+    color-mix(in srgb, var(--app-history-muted) 26%, transparent) 62%,
+    transparent 74%
+  );
+}
+.wisp {
+  --rise: 1;
+  --drift: 22;
+  width: 30px;
+  height: 56px;
+  margin-left: -15px;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    var(--app-snow) 0%,
+    color-mix(in srgb, var(--app-blush) 70%, transparent) 50%,
+    transparent 72%
+  );
+  animation: puff 1200ms ease-out 350ms both;
 }
 .smoke[data-phase="closing"] .puff {
-  animation-duration: 420ms;
-  animation-delay: calc(var(--puff) * 25ms);
+  animation-duration: 340ms;
+  animation-delay: calc((7 - var(--i)) * 25ms);
+  animation-direction: reverse;
+}
+.smoke[data-phase="closing"] .wisp {
+  display: none;
 }
 @keyframes puff {
   0% {
     opacity: 0;
-    transform: translate(0, 0) scale(0.2);
+    transform: translate(0, 0) scale(0.25);
   }
   30% {
-    opacity: 0.95;
+    opacity: 0.92;
   }
   100% {
     opacity: 0;
-    transform: translate(var(--dx), var(--dy)) scale(1.7);
+    transform: translate(
+        calc(var(--drift) * 1px),
+        calc(var(--rise) * var(--genie-figure) * -1)
+      )
+      scale(1.5);
+  }
+}
+@keyframes ghost {
+  to {
+    opacity: 0;
+    transform: scale(0.3);
   }
 }
 @media (prefers-reduced-motion: reduce) {
