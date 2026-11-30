@@ -7,6 +7,7 @@ import { useAuthStore } from "@/stores/auth-store";
 import { usePathyGenie } from "@/hooks/use-pathy-genie";
 import { useGenieOutsideClick } from "@/hooks/use-pathy-genie-dismiss";
 import { useDialogOpen } from "@/hooks/use-pathy-genie-dialog";
+import { useGenieFocusSwap } from "@/hooks/use-pathy-genie-focus";
 import { useGenieLift } from "@/hooks/use-pathy-genie-lift";
 import { isChatRoute } from "@/components/app-shell/chat-route";
 import { GENIE_CONTENT } from "@/lib/pathy/genie-content";
@@ -19,15 +20,17 @@ import styles from "./genie.module.css";
 export default function PathyGenie() {
   const genie = usePathyGenie();
   const { phase, topic, step, reduced, close } = genie;
-  const panel = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const figure = useRef<HTMLButtonElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
   const chat = isChatRoute(usePathname());
   const dialogOpen = useDialogOpen();
   const lift = useGenieLift(chat);
   const name = useAuthStore((state) => state.user?.name?.split(" ")[0] ?? null);
   const active = phase === "open";
-  useAppShellFocusTrap(active && !dialogOpen, panel, close);
+  useAppShellFocusTrap(active && !dialogOpen, stage, close);
   useGenieOutsideClick(active, stage, close);
+  useGenieFocusSwap(phase, figure, button);
   useEffect(() => {
     if (dialogOpen) {
       close();
@@ -52,9 +55,8 @@ export default function PathyGenie() {
     >
       {phase !== "closed" && (
         <>
-          {!reduced && <GenieSmoke phase={phase} />}
+          {!reduced && <GenieSmoke key={phase} phase={phase} />}
           <GeniePanel
-            innerRef={panel}
             topic={topic}
             step={step}
             scored={genie.scored}
@@ -65,10 +67,12 @@ export default function PathyGenie() {
             advance={genie.advance}
             go={genie.go}
           />
-          <GenieFigure pose={pose} />
+          <GenieFigure innerRef={figure} pose={pose} close={close} />
         </>
       )}
-      <GenieButton open={active} toggle={genie.toggle} />
+      {phase !== "open" && (
+        <GenieButton innerRef={button} toggle={genie.toggle} />
+      )}
     </div>
   );
 }

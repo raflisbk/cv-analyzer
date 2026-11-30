@@ -2,6 +2,7 @@ const pathyGenieEn = {
   button: "Open Pathy's help",
   panel: "Pathy's help wizard",
   close: "Close Pathy's help",
+  figure: "Close Pathy",
   greeting: "Hi, I'm Pathy!",
   greetingNamed: "Hi {name}, I'm Pathy!",
   ask: "What can I help with?",

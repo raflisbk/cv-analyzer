@@ -7,7 +7,7 @@ import { hasScoredCv } from "@/lib/pathy/genie-order";
 
 export type GeniePhase = "closed" | "open" | "closing";
 
-export const GENIE_CLOSE_MS = 450;
+export const GENIE_CLOSE_MS = 650;
 
 function prefersReducedMotion(): boolean {
   return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
