@@ -90,6 +90,11 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
   gap: 20px;
 }
+@media (hover: hover) and (min-width: 721px) {
+  .grid {
+    padding-bottom: 64px;
+  }
+}
 .noMatch {
   padding: 36px 0;
   margin: 0;

@@ -116,7 +116,7 @@ describe("CV menu keyboard and closing", () => {
   it("keeps the hover-reveal footer visible while the menu is open", () => {
     const css = readFileSync("components/app-cvs/cv-card.module.css", "utf8");
     expect(css).toMatch(
-      /\.card:has\(\[aria-expanded="true"\]\) \.foot\s*\{\s*opacity: 1/,
+      /\.card:has\(\[aria-expanded="true"\]\) \.foot\s*\{[^}]*opacity: 1/,
     );
   });
 });
