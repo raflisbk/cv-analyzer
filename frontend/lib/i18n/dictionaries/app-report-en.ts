@@ -1,3 +1,4 @@
+import appReportViewEn from "./app-report-view-en";
 import appReportCopyEn from "./app-report-copy-en";
 
 const appReportEn = {
@@ -138,6 +139,7 @@ const appReportEn = {
     ifFixed: " if fixed",
     afterFixes: "after fixes",
   },
+  view: appReportViewEn,
   copy: appReportCopyEn,
 };
 export default appReportEn;
