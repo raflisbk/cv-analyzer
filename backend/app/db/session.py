@@ -1,6 +1,7 @@
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.core.config import get_settings
+from app.services.cvs.visibility import hide_deleted_jobs
 
 settings = get_settings()
 
@@ -15,6 +16,7 @@ async_session_maker = async_sessionmaker(
 
 async def get_db():
     async with async_session_maker() as session:
+        hide_deleted_jobs(session.sync_session)
         try:
             yield session
         finally:
