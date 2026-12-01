@@ -1,0 +1,33 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.paper {
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  background: var(--surface-tint);
+}
+.bar {
+  display: block;
+  height: 12px;
+  margin-inline: 4px;
+  border-radius: 6px;
+  background: var(--surface-tint);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper,
+  .bar {
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
