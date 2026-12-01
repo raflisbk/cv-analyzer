@@ -5,6 +5,7 @@ import type { CvSummary } from "@/lib/app-api/cvs.types";
 import { useT } from "@/components/i18n/i18n-provider";
 import { paperBand } from "@/lib/app-cvs/band";
 import CvActions from "./cv-actions";
+import CvMenu from "./menu/cv-menu";
 import CvPaper from "./cv-paper";
 import { cvSubline } from "./cv-subline";
 import styles from "./cv-card.module.css";
@@ -30,7 +31,9 @@ export default function CvCard({ cv }: { cv: CvSummary }) {
       </div>
       <div className={styles.foot}>
         <CvActions cv={cv} />
+        <CvMenu cv={cv} />
       </div>
+      <CvMenu cv={cv} corner />
     </article>
   );
 }

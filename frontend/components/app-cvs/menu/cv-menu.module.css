@@ -1,0 +1,125 @@
+.kebab {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  margin-left: auto;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.kebab:hover,
+.kebab[aria-expanded="true"] {
+  background: var(--surface-tint);
+  color: var(--text);
+}
+.corner {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 0 0 2px var(--line);
+}
+.menu {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 1px;
+  width: min(264px, calc(100vw - 16px));
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow:
+    0 0 0 2px var(--accent-red),
+    0 18px 30px -12px rgba(0, 0, 0, 0.55);
+}
+.slot {
+  display: grid;
+}
+.divider {
+  height: 2px;
+  margin: 5px 6px;
+  border: 0;
+  border-radius: 1px;
+  background: var(--line);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.item:hover,
+.item:focus-visible {
+  background: var(--surface-tint);
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent-red);
+}
+.item:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.danger {
+  color: var(--accent-red-deep);
+}
+.spin {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid var(--line);
+  border-top-color: var(--accent-red);
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu {
+    animation: rise 0.15s ease-out;
+  }
+  .spin {
+    animation: spin 0.7s linear infinite;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (pointer: coarse) {
+  .item {
+    min-height: 44px;
+  }
+}
+@media (min-width: 721px) {
+  .corner {
+    display: none;
+  }
+}
