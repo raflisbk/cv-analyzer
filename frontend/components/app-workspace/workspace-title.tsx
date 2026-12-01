@@ -1,5 +1,14 @@
 import { useT } from "@/components/i18n/i18n-provider";
-import styles from "./workspace-styles";
+import bar from "./bar/workspace-bar.module.css";
+
+function saveStateKey(saveState: string): string {
+  if (saveState === "saving" || saveState === "unsaved") {
+    return "appWorkspace.saving";
+  }
+  return saveState === "error"
+    ? "appWorkspace.saveFailed"
+    : "appWorkspace.saved";
+}
 
 export function WorkspaceTitle({
   name,
@@ -13,19 +22,15 @@ export function WorkspaceTitle({
   saveState: string;
 }) {
   const { t } = useT();
-  const status =
-    saveState === "saving"
-      ? t("appWorkspace.saving")
-      : saveState === "error"
-        ? t("appWorkspace.saveFailed")
-        : t("appWorkspace.saved");
+  const status = t(saveStateKey(saveState));
   return (
-    <div className={styles.name}>
-      <div className={styles.crumb}>{t("appWorkspace.crumb")}</div>
-      <h1 className={styles.title}>{name}</h1>
-      <div className={styles.sub}>
+    <div className={bar.name}>
+      <h1 className={bar.title} title={name}>
+        {name}
+      </h1>
+      <span className={bar.meta} aria-live="polite">
         {[role.trim(), version?.trim(), status].filter(Boolean).join(" · ")}
-      </div>
+      </span>
     </div>
   );
 }
