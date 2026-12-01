@@ -1,0 +1,10 @@
+.ring {
+  composes: tokens from "./tokens.module.css";
+  display: block;
+  flex: none;
+}
+.value {
+  font-family: var(--ui-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}

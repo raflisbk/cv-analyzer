@@ -1,0 +1,34 @@
+.tag {
+  composes: tokens from "./tokens.module.css";
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font: 800 11px/1.4 var(--ui-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ink {
+  background: var(--ui-ink);
+  color: var(--ui-snow);
+}
+.white {
+  background: var(--ui-snow);
+  color: var(--ui-ink);
+  box-shadow: 0 0 0 1.5px var(--ui-line);
+}
+.punk {
+  background: var(--ui-punk);
+  color: var(--ui-ink);
+}
+.red {
+  background: var(--ui-red);
+  color: var(--ui-snow);
+}
+.points {
+  background: transparent;
+  color: var(--tag-points, var(--ui-points));
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}

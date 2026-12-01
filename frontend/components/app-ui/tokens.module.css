@@ -1,0 +1,50 @@
+.tokens {
+  --ui-red: #f42902;
+  --ui-red-deep: #b81d00;
+  --ui-blush: #ffd9cf;
+  --ui-blush-soft: #fff1ec;
+  --ui-snow: #fdfdff;
+  --ui-ink: #1a0b07;
+  --ui-ink-card: #1f0e0a;
+  --ui-ink-hover: #3a2520;
+  --ui-track: #3d2b26;
+  --ui-punk: #f2ff00;
+  --ui-punk-hover: #e4f000;
+  --ui-line: #f0dcd5;
+  --ui-surface: #fdfdff;
+  --ui-text: #1a0b07;
+  --ui-muted: #5a2a20;
+  --ui-faint: #8c6f67;
+  --ui-points: #b81d00;
+  --ui-indicator: #fdfdff;
+  --ui-indicator-text: #1a0b07;
+  --ui-indicator-edge: #781e0a33;
+  --ui-ink-pill: #1a0b07;
+  --ui-ink-pill-text: #fdfdff;
+  --ui-ink-pill-hover: #3a2520;
+  --ui-ok: #1f7a45;
+  --ui-warn: #9a5b00;
+  --ui-bad: #c42000;
+  --ui-display: var(--font-display), var(--font-inter), system-ui, sans-serif;
+  --ui-body: var(--font-inter), system-ui, sans-serif;
+  --ui-hand: var(--font-hand), cursive;
+}
+:global([data-theme="dark"]) .tokens {
+  --ui-blush: #3a1d16;
+  --ui-blush-soft: #2a1612;
+  --ui-ink-card: #0e0504;
+  --ui-line: #4a2c24;
+  --ui-surface: #231410;
+  --ui-text: #fdfdff;
+  --ui-muted: #e6b8ab;
+  --ui-faint: #b0908a;
+  --ui-points: #ff8a73;
+  --ui-indicator: #4a2c24;
+  --ui-indicator-text: #fdfdff;
+  --ui-ink-pill: #fdfdff;
+  --ui-ink-pill-text: #1a0b07;
+  --ui-ink-pill-hover: #ffd9cf;
+  --ui-ok: #6fd39a;
+  --ui-warn: #f0b45a;
+  --ui-bad: #ff8a73;
+}
