@@ -9,11 +9,7 @@ const PLACEHOLDERS = [0, 1, 2, 3, 4, 5];
 export default function CvsRowsSkeleton() {
   const { t } = useT();
   return (
-    <div
-      className={rows.rows}
-      role="status"
-      aria-label={t("app.cvs.loading")}
-    >
+    <div className={rows.rows} role="status" aria-label={t("app.cvs.loading")}>
       <div className={rows.head} aria-hidden="true">
         <span />
         <span>{t("app.cvs.colName")}</span>

@@ -8,6 +8,7 @@ import { relativeDate } from "@/lib/i18n/format-date";
 import CvActions from "./cv-actions";
 import { cvHref } from "./cv-card";
 import CvPaper from "./cv-paper";
+import CvMenu from "./menu/cv-menu";
 import styles from "./cv-row.module.css";
 
 function RowScore({ cv }: { cv: CvSummary }) {
@@ -60,6 +61,7 @@ export default function CvRow({ cv }: { cv: CvSummary }) {
           <CvActions cv={cv} />
         </span>
       </div>
+      <CvMenu cv={cv} />
     </li>
   );
 }
