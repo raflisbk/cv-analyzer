@@ -1,0 +1,73 @@
+.pill {
+  composes: tokens from "./tokens.module.css";
+  border: 0;
+  border-radius: 999px;
+  min-height: 38px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font: 700 14px/1 var(--ui-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    box-shadow 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+.pill:focus-visible {
+  outline: 3px solid var(--ui-red);
+  outline-offset: 2px;
+}
+.pill:disabled,
+.pill[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+.sm {
+  min-height: 32px;
+  padding: 0 13px;
+  font-size: 13px;
+}
+.round {
+  width: 38px;
+  padding: 0;
+}
+.sm.round {
+  width: 32px;
+}
+.white {
+  background: var(--pill-white-bg, var(--ui-surface));
+  color: var(--pill-white-text, var(--ui-text));
+  box-shadow: inset 0 0 0 1.5px var(--pill-white-ring, var(--ui-line));
+}
+.white:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1.5px var(--pill-white-hover, var(--ui-red));
+}
+.ink {
+  background: var(--ui-ink-pill);
+  color: var(--ui-ink-pill-text);
+}
+.ink:hover:not(:disabled) {
+  background: var(--ui-ink-pill-hover);
+}
+.punk {
+  background: var(--ui-punk);
+  color: var(--ui-ink);
+  font-weight: 800;
+}
+.punk:hover:not(:disabled) {
+  background: var(--ui-punk-hover);
+}
+.pill svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill {
+    transition: none;
+  }
+}
