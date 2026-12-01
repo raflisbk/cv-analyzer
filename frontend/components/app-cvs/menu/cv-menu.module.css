@@ -39,7 +39,7 @@
   left: 0;
   display: grid;
   gap: 1px;
-  width: min(264px, calc(100vw - 16px));
+  width: min(288px, calc(100vw - 16px));
   padding: 6px;
   border-radius: 12px;
   background: var(--surface);
