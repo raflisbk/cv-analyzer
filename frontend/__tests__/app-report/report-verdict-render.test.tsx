@@ -71,7 +71,10 @@ afterEach(() => {
 describe("report hero verdict", () => {
   it("renders the verdict and fix title in Indonesian", async () => {
     show("id");
-    expect(await screen.findByText("Masih bisa lebih baik")).toBeTruthy();
+    expect(
+      await screen.findByRole("heading", { name: "Masih bisa lebih baik" }),
+    ).toBeTruthy();
+    expect(screen.getByText("baik").tagName).toBe("MARK");
     expect(
       screen.getByText("Mulai dari dimensi dengan skor paling rendah."),
     ).toBeTruthy();
@@ -82,7 +85,9 @@ describe("report hero verdict", () => {
 
   it("renders the verdict and fix title in English", async () => {
     show("en");
-    expect(await screen.findByText("Room to improve")).toBeTruthy();
+    expect(
+      await screen.findByRole("heading", { name: "Room to improve" }),
+    ).toBeTruthy();
     expect(screen.getByText("Experience: quantify the impact")).toBeTruthy();
   });
 });
