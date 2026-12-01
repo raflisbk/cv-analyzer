@@ -1,0 +1,80 @@
+.gapBar {
+  margin: 10px 0;
+}
+.evidence {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.evidence li {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--ui-blush-soft);
+}
+.evidence li[data-positive="true"] {
+  box-shadow: inset 3px 0 0 var(--ui-ok);
+}
+.evidence small {
+  display: block;
+  opacity: 0.75;
+}
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.change {
+  font-weight: 700;
+}
+.change s {
+  opacity: 0.6;
+}
+.compat {
+  display: flex;
+  gap: 4px;
+}
+.compat i {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--ui-track);
+}
+.compat i[data-on="true"] {
+  background: var(--ui-punk);
+}
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ok {
+  color: var(--ui-ok);
+}
+.bad {
+  color: var(--ui-bad);
+}
+.quote {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ui-snow) 10%, transparent);
+  font-size: 13px;
+}
+.quote strong {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.more {
+  justify-self: start;
+}

@@ -39,12 +39,12 @@
   width: 32px;
 }
 .white {
-  background: var(--pill-white-bg, var(--ui-surface));
-  color: var(--pill-white-text, var(--ui-text));
-  box-shadow: inset 0 0 0 1.5px var(--pill-white-ring, var(--ui-line));
+  background: var(--pill-snow-bg, var(--ui-surface));
+  color: var(--pill-snow-text, var(--ui-text));
+  box-shadow: inset 0 0 0 1.5px var(--pill-snow-ring, var(--ui-line));
 }
 .white:hover:not(:disabled) {
-  box-shadow: inset 0 0 0 1.5px var(--pill-white-hover, var(--ui-red));
+  box-shadow: inset 0 0 0 1.5px var(--pill-snow-hover, var(--ui-red));
 }
 .ink {
   background: var(--ui-ink-pill);

@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { useT } from "@/components/i18n/i18n-provider";
 import LoadingSkeleton from "@/components/app-shell/loading-skeleton";
-import styles from "./report.module.css";
+import { Pill } from "@/components/app-ui/pill";
+import styles from "./report-state.module.css";
 
 export function ReportLoadState({
   kind,
@@ -30,9 +31,9 @@ export function ReportLoadState({
           : t("appReport.load.empty")}
       </h1>
       {kind === "error" ? (
-        <button className={`${styles.pill} ${styles.punk}`} onClick={retry}>
+        <Pill variant="ink" onClick={retry}>
           {t("appReport.load.retry")}
-        </button>
+        </Pill>
       ) : (
         <p>{t("appReport.load.emptyBody")}</p>
       )}

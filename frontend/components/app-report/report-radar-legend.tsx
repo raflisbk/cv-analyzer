@@ -1,5 +1,6 @@
 import { useT } from "@/components/i18n/i18n-provider";
-import styles from "./report.module.css";
+import rows from "./report-rows.module.css";
+import styles from "./report-charts.module.css";
 
 export function ReportRadarLegend({
   showPrevious,
@@ -12,20 +13,22 @@ export function ReportRadarLegend({
 }) {
   const { t } = useT();
   return (
-    <div className={styles.legend}>
+    <span className={rows.legend}>
       <span>
-        <i style={{ background: "#f42902" }} />
+        <i className={`${rows.swatch} ${styles.swatchCurrent}`} />
         {t("appReport.radar.current")}
       </span>
       {canCompare && (
         <button
           type="button"
+          className={styles.legendToggle}
           aria-pressed={showPrevious}
           onClick={togglePrevious}
         >
-          ◌ {t("appReport.radar.previous")}
+          <i className={`${rows.swatch} ${styles.swatchPrevious}`} />
+          {t("appReport.radar.previous")}
         </button>
       )}
-    </div>
+    </span>
   );
 }

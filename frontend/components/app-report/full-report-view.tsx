@@ -3,27 +3,25 @@
 import { useState } from "react";
 import ExportDialog from "@/components/app-export/export-dialog";
 import { useAppReportDetail } from "@/hooks/use-app-report-detail";
+import { useAppReportSection } from "@/hooks/use-app-report-section";
+import { reportSectionIndex } from "@/lib/app-report/sections";
+import type { ReportGrammarAction } from "./report-section-props";
 import { ReportLoadState } from "./report-load-state";
-import { ReportToolbar } from "./report-toolbar";
-import { ReportNav } from "./report-nav";
-import { ReportHero } from "./report-hero";
-import { ReportOverallCard } from "./report-overall-card";
-import { ReportRadarCard } from "./report-radar-card";
-import { ReportFixesCard } from "./report-fixes-card";
-import { ReportDimensions } from "./report-dimensions";
-import { ReportSections } from "./report-sections";
-import { ReportBulletStrength } from "./report-bullet-strength";
-import { ReportGrammar } from "./report-grammar";
-import { ReportBullets } from "./report-bullets";
-import { ReportKeywords } from "./report-keywords";
-import { ReportAts } from "./report-ats";
-import { ReportHistory } from "./report-history";
-import styles from "./report.module.css";
+import { ReportRail } from "./report-rail";
+import { ReportStage } from "./report-stage";
+import styles from "./report-layout.module.css";
 
-export default function FullReportView({ jobId }: { jobId: string }) {
+export default function FullReportView({
+  jobId,
+  onGrammar,
+}: {
+  jobId: string;
+  onGrammar?: ReportGrammarAction;
+}) {
   const { data, isPending, isError, refetch } = useAppReportDetail(jobId);
   const [exportOpen, setExportOpen] = useState(false);
-  const fixHref = `/app/cvs/${encodeURIComponent(jobId)}?view=editor&tab=fixes`;
+  const section = useAppReportSection(!exportOpen);
+  const editorHref = `/app/cvs/${encodeURIComponent(jobId)}?view=editor`;
   if (isPending) {
     return <ReportLoadState kind="loading" />;
   }
@@ -33,31 +31,26 @@ export default function FullReportView({ jobId }: { jobId: string }) {
   if (!data || !data.dimensions.length) {
     return <ReportLoadState kind="empty" />;
   }
+  const openExport = () => setExportOpen(true);
   return (
     <div className={styles.report} data-job-id={jobId}>
-      <ReportToolbar
+      <ReportRail
         data={data}
         jobId={jobId}
-        onExport={() => setExportOpen(true)}
+        active={section.id}
+        onSelect={(id) => section.go(reportSectionIndex(id))}
+        onExport={openExport}
       />
-      <ReportNav />
-      <div className={styles.grid}>
-        <ReportHero data={data} jobId={jobId} />
-        <ReportOverallCard data={data} />
-        <ReportRadarCard data={data} />
-        <ReportFixesCard data={data} fixHref={fixHref} />
-        <ReportDimensions dimensions={data.dimensions} fixHref={fixHref} />
-        <ReportSections sections={data.sections} />
-        <ReportBulletStrength bullets={data.bullets} />
-        <ReportGrammar grammar={data.grammar} />
-        <ReportBullets bullets={data.bullets} fixHref={fixHref} />
-        <ReportKeywords keywords={data.keywords} fixHref={fixHref} />
-        <ReportAts ats={data.ats} />
-        <ReportHistory
-          versions={data.versions}
-          projectedScore={data.projectedScore}
-        />
-      </div>
+      <ReportStage
+        data={data}
+        jobId={jobId}
+        index={section.index}
+        goIndex={section.go}
+        fixHref={`${editorHref}&tab=fixes`}
+        editorHref={editorHref}
+        onExport={openExport}
+        onGrammar={onGrammar}
+      />
       <ExportDialog
         jobId={jobId}
         open={exportOpen}

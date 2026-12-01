@@ -1,7 +1,11 @@
 import { useT } from "@/components/i18n/i18n-provider";
 import type { ReportDetail } from "@/lib/app-api/report-detail.types";
-import { ReportHistoryGrid } from "./report-history-grid";
-import styles from "./report.module.css";
+import { ReportHistoryPoints } from "./report-history-points";
+import styles from "./report-charts.module.css";
+
+const WIDTH = 560;
+const GRID = [25, 50, 75, 100];
+const y = (score: number) => 196 - score * 1.7;
 
 export function ReportHistoryChart({
   versions,
@@ -11,14 +15,13 @@ export function ReportHistoryChart({
   projectedScore: number;
 }) {
   const { t } = useT();
-  const values = [...versions.map((version) => version.score), projectedScore];
-  const width = Math.max(900, 300 * values.length + 100);
-  const point = (score: number, index: number) =>
-    `${150 + index * 300},${180 - score * 1.4}`;
+  const step = (WIDTH - 110) / Math.max(1, versions.length);
+  const x = (index: number) => 70 + index * step;
+  const last = versions[versions.length - 1];
   return (
     <svg
       className={styles.history}
-      viewBox={`0 0 ${width} 220`}
+      viewBox={`0 0 ${WIDTH} 230`}
       role="img"
       aria-label={t("appReport.history.chartLabel", {
         list: versions
@@ -27,52 +30,41 @@ export function ReportHistoryChart({
         score: projectedScore,
       })}
     >
-      <ReportHistoryGrid width={width} />
-      <polyline
-        points={versions
-          .map((version, index) => point(version.score, index))
-          .join(" ")}
-        fill="none"
-        stroke="#f42902"
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
-      {versions.length > 0 && (
-        <line
-          x1={150 + (versions.length - 1) * 300}
-          y1={180 - versions[versions.length - 1].score * 1.4}
-          x2={150 + versions.length * 300}
-          y2={180 - projectedScore * 1.4}
-          stroke="#f42902"
-          strokeWidth="5"
-          strokeDasharray="3 12"
-        />
-      )}
-      {values.map((score, index) => (
-        <g key={index}>
-          <circle
-            cx={150 + index * 300}
-            cy={180 - score * 1.4}
-            r="9"
-            fill={index === values.length - 1 ? "#f2ff00" : "#f42902"}
+      {GRID.map((score) => (
+        <g key={score}>
+          <line
+            className={styles.grid}
+            x1="34"
+            x2={WIDTH - 10}
+            y1={y(score)}
+            y2={y(score)}
           />
-          <text
-            x={150 + index * 300}
-            y={160 - score * 1.4}
-            textAnchor="middle"
-            fontWeight="800"
-            fontSize="14"
-          >
+          <text className={styles.axis} x="6" y={y(score) + 4}>
             {score}
-            {index === values.length - 1 ? t("appReport.history.ifFixed") : ""}
-          </text>
-          <text x={150 + index * 300} y="207" textAnchor="middle" fontSize="12">
-            {index === values.length - 1
-              ? t("appReport.history.afterFixes")
-              : versions[index].label}
           </text>
         </g>
       ))}
+      <polyline
+        className={styles.line}
+        points={versions
+          .map((version, index) => `${x(index)},${y(version.score)}`)
+          .join(" ")}
+      />
+      {last && (
+        <line
+          className={styles.projection}
+          x1={x(versions.length - 1)}
+          y1={y(last.score)}
+          x2={x(versions.length)}
+          y2={y(projectedScore)}
+        />
+      )}
+      <ReportHistoryPoints
+        versions={versions}
+        projectedScore={projectedScore}
+        x={x}
+        y={y}
+      />
     </svg>
   );
 }

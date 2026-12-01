@@ -12,6 +12,7 @@
   --ui-punk-hover: #e4f000;
   --ui-line: #f0dcd5;
   --ui-surface: #fdfdff;
+  --ui-bg: #fdfdff;
   --ui-text: #1a0b07;
   --ui-muted: #5a2a20;
   --ui-faint: #8c6f67;
@@ -35,6 +36,7 @@
   --ui-ink-card: #0e0504;
   --ui-line: #4a2c24;
   --ui-surface: #231410;
+  --ui-bg: #170a07;
   --ui-text: #fdfdff;
   --ui-muted: #e6b8ab;
   --ui-faint: #b0908a;
