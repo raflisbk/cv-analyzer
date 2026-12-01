@@ -86,9 +86,9 @@ it("does not flag the landing account menu and keeps the landing tile", () => {
   ).toBeTruthy();
 });
 
-it("keeps the CVs tile in the app menu on a white surface", () => {
+it("has no workspace tile in the app menu on a white surface", () => {
   renderHeaderAt("/app/cvs");
   expect(
-    screen.getByRole("menuitem", { name: /CVs/i, hidden: true }),
-  ).toBeTruthy();
+    screen.queryByRole("menuitem", { name: /CVs|workspace/i, hidden: true }),
+  ).toBeNull();
 });

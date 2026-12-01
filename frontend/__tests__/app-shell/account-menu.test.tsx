@@ -42,12 +42,32 @@ describe("AccountMenu", () => {
     ).toBeInTheDocument();
   });
 
-  it("links to My CVs inside the app", () => {
+  it("has no workspace tile inside the app", () => {
     renderMenu(true);
     fireEvent.click(screen.getByRole("button", { name: "Account menu" }));
-    expect(screen.getByRole("menuitem", { name: /My CVs/ })).toHaveAttribute(
-      "href",
-      "/app/cvs",
+    expect(screen.queryByRole("menuitem", { name: /My CVs/ })).toBeNull();
+    expect(screen.queryByRole("menuitem", { name: /My workspace/ })).toBeNull();
+    expect(
+      screen.getAllByRole("menuitem").map((item) => item.textContent?.trim()),
+    ).toEqual(["Active sessions", "Log out", "Log out of all devices"]);
+  });
+  it("moves focus through the in-app items with the arrow keys", async () => {
+    renderMenu(true);
+    const trigger = screen.getByRole("button", { name: "Account menu" });
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    await waitFor(() =>
+      expect(
+        screen.getByRole("menuitem", { name: "Active sessions" }),
+      ).toHaveFocus(),
+    );
+    const menu = screen.getAllByRole("menuitem")[0].closest("[role=menu], div");
+    fireEvent.keyDown(menu ?? document.body, { key: "ArrowDown" });
+    fireEvent.keyDown(menu ?? document.body, { key: "ArrowDown" });
+    fireEvent.keyDown(menu ?? document.body, { key: "ArrowDown" });
+    await waitFor(() =>
+      expect(
+        screen.getByRole("menuitem", { name: "Active sessions" }),
+      ).toHaveFocus(),
     );
   });
   it("keeps the landing tile and routes it to the app", () => {

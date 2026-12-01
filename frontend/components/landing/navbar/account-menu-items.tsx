@@ -11,14 +11,14 @@ interface AccountMenuItemsProps {
   app?: boolean;
 }
 
-function WorkspaceItem({ menu, app = false }: AccountMenuItemsProps) {
+function WorkspaceItem({ menu }: { menu: Menu }) {
   const { t } = useT();
   return (
     <Link
       ref={(node) => {
         menu.itemRefs.current[0] = node;
       }}
-      href={app ? "/app/cvs" : "/app"}
+      href="/app"
       role="menuitem"
       className={`${styles.tile} ${styles.workspace}`}
       onClick={() => menu.close()}
@@ -26,18 +26,18 @@ function WorkspaceItem({ menu, app = false }: AccountMenuItemsProps) {
       <span className={styles.icon}>
         <LayoutGrid size={22} strokeWidth={2.4} />
       </span>
-      <span>{t(app ? "account.cvs" : "account.workspace")}</span>
+      <span>{t("account.workspace")}</span>
       <ArrowUpRight className={styles.arrow} size={28} aria-hidden="true" />
     </Link>
   );
 }
 
-function SessionsItem({ menu }: { menu: Menu }) {
+function SessionsItem({ menu, index }: { menu: Menu; index: number }) {
   const { t } = useT();
   return (
     <button
       ref={(node) => {
-        menu.itemRefs.current[1] = node;
+        menu.itemRefs.current[index] = node;
       }}
       type="button"
       role="menuitem"
@@ -55,12 +55,12 @@ function SessionsItem({ menu }: { menu: Menu }) {
   );
 }
 
-function LogoutItem({ menu }: { menu: Menu }) {
+function LogoutItem({ menu, index }: { menu: Menu; index: number }) {
   const { t } = useT();
   return (
     <button
       ref={(node) => {
-        menu.itemRefs.current[2] = node;
+        menu.itemRefs.current[index] = node;
       }}
       type="button"
       role="menuitem"
@@ -79,12 +79,13 @@ export default function AccountMenuItems({
   menu,
   app = false,
 }: AccountMenuItemsProps) {
+  const first = app ? 0 : 1;
   return (
     <>
-      <WorkspaceItem menu={menu} app={app} />
-      <SessionsItem menu={menu} />
-      <LogoutItem menu={menu} />
-      <AccountSessionsAllDevices menu={menu} />
+      {!app && <WorkspaceItem menu={menu} />}
+      <SessionsItem menu={menu} index={first} />
+      <LogoutItem menu={menu} index={first + 1} />
+      <AccountSessionsAllDevices menu={menu} index={first + 2} />
     </>
   );
 }

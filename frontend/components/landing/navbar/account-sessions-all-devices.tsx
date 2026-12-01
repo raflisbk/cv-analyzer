@@ -5,7 +5,13 @@ import styles from "./account-tiles.module.css";
 
 type Menu = ReturnType<typeof useAccountMenu>;
 
-export default function AccountSessionsAllDevices({ menu }: { menu: Menu }) {
+export default function AccountSessionsAllDevices({
+  menu,
+  index = 3,
+}: {
+  menu: Menu;
+  index?: number;
+}) {
   const { t } = useT();
   if (menu.confirmAll) {
     return (
@@ -37,7 +43,7 @@ export default function AccountSessionsAllDevices({ menu }: { menu: Menu }) {
   return (
     <button
       ref={(node) => {
-        menu.itemRefs.current[3] = node;
+        menu.itemRefs.current[index] = node;
       }}
       type="button"
       role="menuitem"
