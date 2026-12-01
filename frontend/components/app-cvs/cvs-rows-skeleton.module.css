@@ -1,0 +1,38 @@
+.thumb {
+  display: block;
+  width: 38px;
+  height: 46px;
+  border-radius: 6px;
+  background: var(--surface-tint);
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0;
+}
+.bar {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--surface-tint);
+}
+.when {
+  width: 50%;
+}
+@media (max-width: 720px) {
+  .when {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .thumb,
+  .bar {
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}

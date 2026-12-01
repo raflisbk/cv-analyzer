@@ -47,6 +47,14 @@ describe("CvsList states", () => {
       screen.getByRole("status", { name: "Loading CVs" }),
     ).toBeInTheDocument();
   });
+  it("shows a skeleton of rows while loading in the row view", () => {
+    window.localStorage.setItem("mycvs-view", "list");
+    vi.mocked(listCvs).mockReturnValue(new Promise(() => undefined));
+    show();
+    const status = screen.getByRole("status", { name: "Loading CVs" });
+    expect(status).toHaveTextContent("Name");
+    expect(status.querySelectorAll("li")).toHaveLength(6);
+  });
   it("shows a designed empty state with an upload button", async () => {
     vi.mocked(listCvs).mockResolvedValue([]);
     show();
