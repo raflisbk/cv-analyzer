@@ -14,6 +14,7 @@ export default function CvRows({ cvs }: { cvs: CvSummary[] }) {
         <span>{t("app.cvs.colName")}</span>
         <span>{t("app.cvs.colScore")}</span>
         <span>{t("app.cvs.colModified")}</span>
+        <span />
       </div>
       <ul className={styles.list}>
         {cvs.map((cv) => (

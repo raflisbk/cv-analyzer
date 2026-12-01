@@ -7,6 +7,7 @@ import { listCvs } from "@/lib/app-api/cvs";
 import { makeCv } from "./fixtures";
 
 vi.mock("@/lib/app-api/cvs", () => ({ listCvs: vi.fn() }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("@/components/app-shell/upload-cv-button", () => ({
   default: ({ label }: { label?: string }) => (
     <button>{label ?? "Upload CV"}</button>
