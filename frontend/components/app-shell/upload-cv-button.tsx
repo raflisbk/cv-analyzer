@@ -11,15 +11,20 @@ export default function UploadCvButton({
   variant = "pill",
   className,
   icon,
+  parentJobId,
 }: {
   label?: string;
   onUploaded?: (jobId: string) => void;
   variant?: "pill" | "bare";
   className?: string;
   icon?: ReactNode;
+  parentJobId?: string;
 }) {
   const { t } = useT();
-  const { input, upload, onChange } = useAppShellUploadButton(onUploaded);
+  const { input, upload, onChange } = useAppShellUploadButton(
+    onUploaded,
+    parentJobId,
+  );
   const buttonClass =
     variant === "bare" ? className : `${styles.pill} ${styles.punk}`;
   return (
