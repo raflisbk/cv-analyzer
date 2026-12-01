@@ -91,7 +91,7 @@ it("renders Indonesian first and switches the whole app shell to English", async
     ),
   ).toBeInTheDocument();
   expect(
-    screen.getAllByText("Belum ada target posisi · diedit hari ini").length,
+    screen.getAllByText("Belum ada target posisi, hari ini").length,
   ).toBe(1);
   expect(screen.getByText("Chat baru")).toBeInTheDocument();
   expect(document.body.textContent).not.toMatch(rawKey);
@@ -108,7 +108,7 @@ it("renders Indonesian first and switches the whole app shell to English", async
       name: "Reports",
     }),
   ).toBeInTheDocument();
-  expect(screen.getByText("No target role · edited today")).toBeInTheDocument();
+  expect(screen.getByText("No target role, today")).toBeInTheDocument();
   expect(screen.getByText("New chat")).toBeInTheDocument();
   expect(
     screen.getByText("Recurring fixes across your CVs"),
