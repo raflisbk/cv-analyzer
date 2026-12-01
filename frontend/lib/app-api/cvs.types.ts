@@ -8,3 +8,8 @@ export interface CvSummary {
   pages: number;
   wordCount: number;
 }
+
+export interface CvDeleted {
+  jobId: string;
+  deletedAt: string;
+}
