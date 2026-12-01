@@ -1,15 +1,13 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { withLocale } from "../i18n/with-locale";
-import { ReportHistory } from "@/components/app-report/report-history";
+import { HistoryVersionsCard } from "@/components/app-report/history-versions-card";
+import { reportDetailFixture } from "@/lib/app-api/fixtures/report-detail";
 import { HistoryVersionCard } from "@/components/app-workspace/panel/history-version-card";
 import type { VersionData } from "@/lib/app-api/history.types";
 
-vi.mock("@/components/app-report/report-heading", () => ({
-  ReportHeading: () => null,
-}));
-vi.mock("@/components/app-report/report-history-chart", () => ({
-  ReportHistoryChart: () => null,
+vi.mock("@/components/pathy/help-button", () => ({
+  default: () => null,
 }));
 
 afterEach(cleanup);
@@ -37,7 +35,13 @@ describe("report history summaries", () => {
   it("shows translated sentences in Indonesian", () => {
     render(
       withLocale(
-        <ReportHistory versions={[first, second]} projectedScore={80} />,
+        <HistoryVersionsCard
+          data={{
+            ...reportDetailFixture,
+            versions: [first, second],
+            projectedScore: 80,
+          }}
+        />,
         "id",
       ),
     );
@@ -54,7 +58,13 @@ describe("report history summaries", () => {
     };
     render(
       withLocale(
-        <ReportHistory versions={[legacy]} projectedScore={80} />,
+        <HistoryVersionsCard
+          data={{
+            ...reportDetailFixture,
+            versions: [legacy],
+            projectedScore: 80,
+          }}
+        />,
         "id",
       ),
     );

@@ -10,6 +10,7 @@ const appFolders = [
   "app-cvs",
   "app-reports",
   "app-report",
+  "app-ui",
   "app-workspace",
   "app-export",
   "pathy",
@@ -71,14 +72,9 @@ const allowances: Allowance[] = [
     reason: "translucent red tint readable on both",
   },
   {
-    file: "app-report/report.module.css",
-    selector: ".yellow",
-    reason: "punk card pins its own ink colours",
-  },
-  {
-    file: "app-report/report.module.css",
-    selector: ".deep .facts span",
-    reason: "translucent white on deep card",
+    file: "app-ui/tokens.module.css",
+    selector: "",
+    reason: "defines the shared pathkr palette tokens for both themes",
   },
   {
     file: "app-reports/report-insights.module.css",
