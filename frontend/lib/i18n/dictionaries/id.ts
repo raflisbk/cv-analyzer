@@ -56,7 +56,6 @@ const id = {
   account: {
     menu: "Menu akun",
     workspace: "Workspace saya",
-    cvs: "CV kamu",
     sessions: "Sesi aktif",
     logout: "Keluar",
     logoutAll: "Keluar dari semua perangkat",

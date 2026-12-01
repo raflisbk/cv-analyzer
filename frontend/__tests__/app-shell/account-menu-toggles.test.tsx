@@ -29,7 +29,7 @@ function openMenu() {
 it("renders every menu item", () => {
   openMenu();
   const names = screen.getAllByRole("menuitem").map((item) => item.textContent);
-  expect(names).toHaveLength(4);
+  expect(names).toHaveLength(3);
   expect(names.join("|")).toMatch(/Sign out of all devices|all devices/i);
 });
 
@@ -45,7 +45,7 @@ it("lists the header buttons before the items in tab order", () => {
     (node) => node.getAttribute("aria-label") ?? node.textContent,
   );
   const toggle = order.indexOf("Toggle theme");
-  const first = order.findIndex((label) => /My CVs/.test(label ?? ""));
+  const first = order.findIndex((label) => /Active sessions/.test(label ?? ""));
   expect(toggle).toBeGreaterThan(-1);
   expect(toggle).toBeLessThan(first);
 });

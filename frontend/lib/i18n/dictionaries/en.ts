@@ -53,7 +53,6 @@ const en = {
   account: {
     menu: "Account menu",
     workspace: "My workspace",
-    cvs: "My CVs",
     sessions: "Active sessions",
     logout: "Log out",
     logoutAll: "Log out of all devices",
