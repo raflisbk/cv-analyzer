@@ -3,42 +3,33 @@
 import Link from "next/link";
 import type { CvSummary } from "@/lib/app-api/cvs.types";
 import { useT } from "@/components/i18n/i18n-provider";
-import { fileMeta } from "@/lib/i18n/format-date";
-import styles from "./cvs.module.css";
+import { paperBand } from "@/lib/app-cvs/band";
+import CvActions from "./cv-actions";
+import CvPaper from "./cv-paper";
+import { cvSubline } from "./cv-subline";
+import styles from "./cv-card.module.css";
+
+export function cvHref(cv: CvSummary): string {
+  const band = paperBand(cv);
+  const detail = `/app/cvs/${cv.jobId}`;
+  return band === "fail" || band === "run" ? detail : `${detail}?view=report`;
+}
 
 export default function CvCard({ cv }: { cv: CvSummary }) {
   const { t, locale } = useT();
   return (
     <article className={styles.card} data-tour="cv-card">
-      <span className={styles.thumbnail} aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-        <i />
-      </span>
-      <div className={styles.meta}>
-        <strong>{cv.fileName}</strong>
-        <small>
-          {fileMeta(locale, cv.targetRole, t("app.cvs.edited"), cv.updatedAt)}
-        </small>
-      </div>
-      {cv.score !== null && (
-        <span
-          className={styles.score}
-          aria-label={t("app.cvs.score", { score: cv.score })}
-        >
-          {cv.score}
+      <CvPaper cv={cv} />
+      <div className={styles.info}>
+        <Link className={styles.name} href={cvHref(cv)} title={cv.fileName}>
+          {cv.fileName}
+        </Link>
+        <span className={styles.sub}>
+          {cvSubline(cv, locale, t("app.date.noRole"))}
         </span>
-      )}
-      <div className={styles.actions}>
-        <Link href={`/app/cvs/${cv.jobId}?view=report`}>
-          {t("app.cvs.report")}
-        </Link>
-        <Link href={`/app/cvs/${cv.jobId}?view=editor`}>
-          {t("app.cvs.edit")}
-        </Link>
+      </div>
+      <div className={styles.foot}>
+        <CvActions cv={cv} />
       </div>
     </article>
   );

@@ -1,0 +1,154 @@
+.paper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--band-mid);
+}
+.high {
+  background: var(--band-high);
+}
+.mid {
+  background: var(--band-mid);
+}
+.low {
+  background: var(--band-low);
+}
+.fail {
+  background: var(--band-fail);
+}
+.run {
+  background: var(--band-run);
+}
+.mini {
+  width: 56%;
+  height: 86%;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--paper-sheet);
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 8px 14px -8px #3c060080;
+}
+.mini i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--paper-line);
+}
+.mini i:first-child {
+  width: 48%;
+  height: 7px;
+  background: var(--accent);
+}
+.fail .mini {
+  opacity: 0.35;
+}
+.chip {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  min-width: 44px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  font-family: var(--app-font-display);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1.1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--chip-ink);
+  color: var(--chip-bg);
+}
+.pillFail {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--band-high);
+}
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: #1a0b0722;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.thumb {
+  width: 38px;
+  height: 46px;
+  aspect-ratio: auto;
+  border-radius: 6px;
+}
+.thumb .mini {
+  width: 70%;
+  height: 80%;
+  padding: 5px 4px;
+  gap: 3px;
+  border-radius: 3px 3px 0 0;
+  box-shadow: none;
+}
+.thumb .mini i {
+  height: 2px;
+}
+.thumb .mini i:first-child {
+  height: 3px;
+}
+.thumb .mini i:nth-child(n + 6) {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mini {
+    transition: transform 0.18s ease-out;
+  }
+  .pulse {
+    animation: blink 1.2s ease-in-out infinite;
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@media (max-width: 720px) {
+  .chip {
+    top: 6px;
+    right: 6px;
+    min-width: 36px;
+    padding: 2px 9px;
+    font-size: 15px;
+  }
+  .pill {
+    top: 6px;
+    left: 6px;
+    padding: 3px 9px;
+    font-size: 12px;
+  }
+}
