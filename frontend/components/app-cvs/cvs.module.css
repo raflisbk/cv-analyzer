@@ -17,6 +17,7 @@
   min-height: 0;
   overflow: auto;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 26px;
   padding-block: clamp(8px, 2vw, 24px);
