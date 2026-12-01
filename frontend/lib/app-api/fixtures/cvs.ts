@@ -52,3 +52,5 @@ export const cvFixtures: CvSummary[] = [
     wordCount: 0,
   },
 ];
+
+export const cvMockStore: CvSummary[] = [...cvFixtures];
