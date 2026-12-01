@@ -4,6 +4,7 @@
   --l-ink: var(--app-ink);
   --l-soft: var(--app-ink-soft);
   --l-tile: color-mix(in srgb, var(--app-blush) 42%, var(--app-snow));
+  --l-tile-strong: var(--app-ink);
 }
 :global([data-theme="dark"]) .scope {
   --l-surface: var(--surface);
@@ -11,13 +12,14 @@
   --l-ink: var(--text);
   --l-soft: var(--text-muted);
   --l-tile: var(--surface-raised);
+  --l-tile-strong: var(--app-red-deep);
 }
 .scope [data-surface="light"] {
   --sbg: var(--l-surface);
   --sfg: var(--l-ink);
   --sico: var(--l-tile);
-  --hbg: var(--app-punk);
-  --hfg: var(--app-ink);
+  --hbg: var(--l-tile-strong);
+  --hfg: var(--app-snow);
   --ring: var(--app-punk);
   --chipbg: var(--app-punk);
   --chipfg: var(--app-ink);
@@ -31,7 +33,7 @@
   --hdsh: 0 8px 10px -8px var(--app-shadow);
   --focus: var(--app-red);
   --icobg: var(--l-ring);
-  --wsico: color-mix(in srgb, var(--app-ink) 12%, transparent);
+  --wsico: color-mix(in srgb, var(--app-snow) 20%, transparent);
   --tilehover: var(--l-ring);
   --scroll: var(--l-ring);
 }
