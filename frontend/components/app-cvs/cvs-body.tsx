@@ -29,7 +29,7 @@ export default function CvsBody({
 }: Props) {
   const { t } = useT();
   if (loading) {
-    return <CvsSkeleton />;
+    return <CvsSkeleton view={view} />;
   }
   if (failed) {
     return null;
