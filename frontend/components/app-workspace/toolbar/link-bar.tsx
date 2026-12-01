@@ -31,7 +31,6 @@ export function LinkBar({
     >
       <input
         className={tb.field}
-        type="url"
         inputMode="url"
         autoFocus
         aria-label={t("appWorkspace.toolbar.linkUrl")}
