@@ -5,6 +5,7 @@ import FullReportView from "@/components/app-report/full-report-view";
 import type { useAppWorkspaceData } from "@/hooks/use-app-workspace-data";
 import type { useAppWorkspaceEdits } from "@/hooks/use-app-workspace-edits";
 import type { useDraftSave } from "@/hooks/use-draft-save";
+import { useAppWorkspaceEditorPanel } from "@/hooks/use-app-workspace-editor-panel";
 import type { WorkspaceView } from "./workspace-header";
 import type { WorkspaceTab } from "./workspace-panel";
 import { WorkspaceEditorContainer } from "./workspace-editor-container";
@@ -23,48 +24,62 @@ interface Props {
   onExport: () => void;
 }
 
-export function WorkspaceBody({
-  jobId,
-  view,
-  tab,
-  navigate,
-  data,
-  edits,
-  draft,
-  onExport,
-}: Props) {
+function PdfView({ jobId, data }: Pick<Props, "jobId" | "data">) {
   const { t } = useT();
-  const hydration = data.hydration.data;
-  const fileName = hydration?.file.filename ?? t("appWorkspace.yourCv");
+  if (data.file.isLoading) {
+    return <p role="status">{t("appWorkspace.state.loadingFile")}</p>;
+  }
+  if (data.file.error) {
+    return <p role="alert">{t("appWorkspace.state.fileMissing")}</p>;
+  }
+  return <WorkspacePdf jobId={jobId} file={data.file.data ?? null} />;
+}
+
+export function WorkspaceBody(props: Props) {
+  const { jobId, view, tab, navigate, data, edits, draft, onExport } = props;
+  const { t } = useT();
+  const panel = useAppWorkspaceEditorPanel();
+  const fileName =
+    data.hydration.data?.file.filename ?? t("appWorkspace.yourCv");
   return (
     <>
-      {view === "report" && <FullReportView jobId={jobId} />}
-      <div className={styles.grid} hidden={view === "report"}>
-        <div hidden={view !== "editor"}>
-          <WorkspaceEditorContainer
+      {view === "report" && (
+        <div className={styles.scroll}>
+          <FullReportView jobId={jobId} />
+        </div>
+      )}
+      <div
+        className={styles.grid}
+        data-panel={panel.open}
+        hidden={view === "report"}
+      >
+        <div className={styles.main}>
+          <div
+            className={styles.document}
+            data-tour="workspace-editor"
+            hidden={view !== "editor"}
+          >
+            <WorkspaceEditorContainer
+              jobId={jobId}
+              data={data}
+              edits={edits}
+              draft={draft}
+              panel={panel}
+            />
+          </div>
+          {view === "pdf" && <PdfView jobId={jobId} data={data} />}
+        </div>
+        <div className={styles.panelSlot} hidden={!panel.open}>
+          <WorkspacePanelContainer
             jobId={jobId}
+            tab={tab}
+            fileName={fileName}
             data={data}
             edits={edits}
-            draft={draft}
+            navigate={navigate}
+            onExport={onExport}
           />
         </div>
-        {view === "pdf" &&
-          (data.file.isLoading ? (
-            <p role="status">{t("appWorkspace.state.loadingFile")}</p>
-          ) : data.file.error ? (
-            <p role="alert">{t("appWorkspace.state.fileMissing")}</p>
-          ) : (
-            <WorkspacePdf jobId={jobId} file={data.file.data ?? null} />
-          ))}
-        <WorkspacePanelContainer
-          jobId={jobId}
-          tab={tab}
-          fileName={fileName}
-          data={data}
-          edits={edits}
-          navigate={navigate}
-          onExport={onExport}
-        />
       </div>
     </>
   );
