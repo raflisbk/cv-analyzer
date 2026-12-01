@@ -1,4 +1,5 @@
 import type appReportEn from "./app-report-en";
+import appReportViewId from "./app-report-view-id";
 import appReportCopyId from "./app-report-copy-id";
 
 type Shape<T> = { [K in keyof T]: T[K] extends string ? string : Shape<T[K]> };
@@ -141,6 +142,7 @@ const appReportId = {
     ifFixed: " kalau diperbaiki",
     afterFixes: "setelah perbaikan",
   },
+  view: appReportViewId,
   copy: appReportCopyId,
 } as const satisfies Shape<typeof appReportEn>;
 export default appReportId;
