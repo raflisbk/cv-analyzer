@@ -69,7 +69,7 @@ const appReportViewEn = {
     notes: "Notes",
     accept: "Accept",
     ignore: "Ignore",
-    noteLabel: "{type}: {before} to {after}",
+    failed: "Could not update this note. Try again.",
   },
   keywords: {
     present: "On your CV",

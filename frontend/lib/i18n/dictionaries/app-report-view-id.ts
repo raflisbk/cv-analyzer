@@ -73,7 +73,7 @@ const appReportViewId = {
     notes: "Catatan",
     accept: "Terima",
     ignore: "Abaikan",
-    noteLabel: "{type}: {before} menjadi {after}",
+    failed: "Catatan ini belum bisa diperbarui. Coba lagi.",
   },
   keywords: {
     present: "Sudah ada",
