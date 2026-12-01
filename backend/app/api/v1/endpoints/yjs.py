@@ -22,7 +22,9 @@ async def _on_connect(msg: dict[str, Any], scope: dict[str, Any]) -> bool:
 
     try:
         async with async_session_maker() as db:
-            result = await db.execute(select(Job).where(Job.id == job_id))
+            result = await db.execute(
+                select(Job).where(Job.id == job_id, Job.deleted_at.is_(None))
+            )
             job = result.scalar_one_or_none()
 
         if not job:

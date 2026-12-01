@@ -2,7 +2,7 @@ from datetime import UTC, datetime
 from uuid import UUID
 
 from fastapi import HTTPException
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.conversation import Conversation
@@ -75,7 +75,11 @@ async def list_conversations(
     result = await db.execute(
         select(Conversation, Job)
         .outerjoin(Job, Conversation.job_id == Job.id)
-        .where(Conversation.user_id == user_id, Conversation.deleted_at.is_(None))
+        .where(
+            Conversation.user_id == user_id,
+            Conversation.deleted_at.is_(None),
+            or_(Conversation.job_id.is_(None), Job.id.is_not(None)),
+        )
         .order_by(*LIST_ORDER)
         .limit(100)
     )
