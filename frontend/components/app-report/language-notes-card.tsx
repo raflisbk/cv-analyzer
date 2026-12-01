@@ -29,10 +29,14 @@ export function LanguageNotesCard({
 }) {
   const { t } = useT();
   const [busy, setBusy] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
   const act = async (id: string, action: "accept" | "ignore") => {
     setBusy(id);
+    setFailed(false);
     try {
       await resolve(id, action);
+    } catch {
+      setFailed(true);
     } finally {
       setBusy(null);
     }
@@ -44,7 +48,13 @@ export function LanguageNotesCard({
       className={rows.fill}
       aria-label={t("appReport.view.language.notes")}
     >
-      <ReportCardHead title={t("appReport.view.language.notes")} />
+      <ReportCardHead title={t("appReport.view.language.notes")}>
+        {failed && (
+          <span role="alert" className={rows.muted}>
+            {t("appReport.view.language.failed")}
+          </span>
+        )}
+      </ReportCardHead>
       <div
         className={`${rows.rows} ${rows.scroll}`}
         style={reportCols("auto minmax(0,1fr) auto")}
