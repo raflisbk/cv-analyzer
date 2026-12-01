@@ -42,12 +42,19 @@ function setup(cv = makeCv()) {
   const client = newClient();
   client.setQueryData(["app-cvs"], [cv]);
   const view = renderWithClient(<Harness cv={cv} />, client);
-  return { client, ...view };
+  return { ...view, client };
 }
 
 function choose(label: string) {
   fireEvent.click(screen.getAllByRole("button", { name: /^Menu for/ })[0]);
   fireEvent.click(screen.getByRole("menuitem", { name: label }));
+}
+
+function pressUndo() {
+  const options = vi.mocked(toast).mock.calls[0][1] as unknown as {
+    action: { onClick: () => void };
+  };
+  options.action.onClick();
 }
 
 const names = (client: ReturnType<typeof newClient>) =>
@@ -146,10 +153,7 @@ describe("delete", () => {
     choose("Delete");
     fireEvent.click(screen.getByRole("button", { name: "Delete CV" }));
     await waitFor(() => expect(toast).toHaveBeenCalled());
-    const options = vi.mocked(toast).mock.calls[0][1] as {
-      action: { onClick: () => void };
-    };
-    options.action.onClick();
+    pressUndo();
     await waitFor(() => expect(restoreCv).toHaveBeenCalledWith("one"));
     expect(names(client)).toEqual(["one.pdf"]);
   });
@@ -168,10 +172,7 @@ describe("delete", () => {
     choose("Delete");
     fireEvent.click(screen.getByRole("button", { name: "Delete CV" }));
     await waitFor(() => expect(toast).toHaveBeenCalled());
-    const options = vi.mocked(toast).mock.calls[0][1] as {
-      action: { onClick: () => void };
-    };
-    options.action.onClick();
+    pressUndo();
     await waitFor(() => expect(toast.error).toHaveBeenCalled());
   });
 });
