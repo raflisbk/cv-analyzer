@@ -1,86 +1,78 @@
-"use client";
-
-import { useState } from "react";
 import { useT } from "@/components/i18n/i18n-provider";
 import type { ReportDimension } from "@/lib/app-api/report-detail.types";
-import { ReportRadarLegend } from "./report-radar-legend";
-import styles from "./report.module.css";
+import styles from "./report-charts.module.css";
+
+const CENTER = 130;
+const RADIUS = 92;
+const LABELS: [number, number, "middle" | "start" | "end"][] = [
+  [130, 18, "middle"],
+  [234, 135, "start"],
+  [130, 256, "middle"],
+  [26, 135, "end"],
+];
+
+function polygon(values: number[]) {
+  return values
+    .map((value, index) => {
+      const angle = -Math.PI / 2 + (index * 2 * Math.PI) / values.length;
+      const radius = (RADIUS * value) / 100;
+      return `${(CENTER + radius * Math.cos(angle)).toFixed(1)},${(CENTER + radius * Math.sin(angle)).toFixed(1)}`;
+    })
+    .join(" ");
+}
 
 export function ReportRadar({
   dimensions,
-  hasPrevious = true,
+  showPrevious,
 }: {
   dimensions: ReportDimension[];
-  hasPrevious?: boolean;
+  showPrevious: boolean;
 }) {
-  const [showPrevious, setShowPrevious] = useState(true);
   const { t } = useT();
-  const points = (values: number[]) =>
-    values
-      .map((value, index) => {
-        const angle = (index * Math.PI) / 2 - Math.PI / 2;
-        return `${110 + Math.cos(angle) * value * 0.8},${110 + Math.sin(angle) * value * 0.8}`;
-      })
-      .join(" ");
+  const name = (item: ReportDimension) => t(`appReport.dimensions.${item.key}`);
   return (
-    <>
-      <svg
-        className={styles.radar}
-        viewBox="-18 -12 256 244"
-        role="img"
-        aria-label={t("appReport.radar.label", {
-          list: dimensions
-            .map(
-              (item) =>
-                `${t(`appReport.dimensions.${item.key}`)} ${item.score}`,
-            )
-            .join(", "),
-        })}
-      >
-        {[25, 50, 75, 100].map((value) => (
-          <polygon
-            key={value}
-            points={points([value, value, value, value])}
-            fill="none"
-            stroke="var(--app-line-soft)"
-          />
-        ))}
-        {hasPrevious && showPrevious && dimensions.length === 4 && (
-          <polygon
-            points={points(dimensions.map((item) => item.previous))}
-            fill="none"
-            stroke="var(--app-ink)"
-            strokeWidth="2"
-            strokeDasharray="6 5"
-          />
-        )}
-        {hasPrevious && dimensions.length === 4 && (
-          <polygon
-            points={points(dimensions.map((item) => item.score))}
-            fill="rgba(244,41,2,.28)"
-            stroke="#f42902"
-            strokeWidth="3"
-          />
-        )}
-        {dimensions.map((item, index) => (
+    <svg
+      className={styles.radar}
+      viewBox="-110 0 480 270"
+      role="img"
+      aria-label={t("appReport.radar.label", {
+        list: dimensions
+          .map((item) => `${name(item)} ${item.score}`)
+          .join(", "),
+      })}
+    >
+      {[25, 50, 75, 100].map((ring) => (
+        <polygon
+          key={ring}
+          className={styles.grid}
+          points={polygon(dimensions.map(() => ring))}
+        />
+      ))}
+      {showPrevious && (
+        <polygon
+          className={styles.previous}
+          points={polygon(dimensions.map((item) => item.previous))}
+        />
+      )}
+      <polygon
+        className={styles.current}
+        points={polygon(dimensions.map((item) => item.score))}
+      />
+      {dimensions.map((item, index) => {
+        const [x, y, anchor] = LABELS[index % LABELS.length];
+        return (
           <text
             key={item.key}
-            x={[110, 205, 110, 15][index]}
-            y={[10, 115, 224, 115][index]}
-            textAnchor="middle"
-            fontSize="11"
-            fontWeight="800"
-            fill="var(--app-ink-soft)"
+            x={x}
+            y={y}
+            textAnchor={anchor}
+            className={styles.label}
           >
-            {t(`appReport.dimensions.${item.key}`)} {item.score}
+            {name(item)}{" "}
+            <tspan className={styles.labelValue}>{item.score}</tspan>
           </text>
-        ))}
-      </svg>
-      <ReportRadarLegend
-        showPrevious={showPrevious}
-        togglePrevious={() => setShowPrevious(!showPrevious)}
-        canCompare={dimensions.length === 4}
-      />
-    </>
+        );
+      })}
+    </svg>
   );
 }

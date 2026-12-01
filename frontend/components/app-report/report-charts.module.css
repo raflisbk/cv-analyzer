@@ -1,0 +1,138 @@
+.radar,
+.history {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  max-height: 320px;
+  display: block;
+  align-self: center;
+}
+.grid {
+  fill: none;
+  stroke: var(--ui-track);
+  stroke-width: 1.5;
+}
+.previous {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ui-snow) 60%, transparent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.current {
+  fill: var(--ui-punk);
+  fill-opacity: 0.9;
+  stroke: var(--ui-punk);
+  stroke-width: 2;
+}
+.label {
+  font: 600 13px var(--ui-body);
+  fill: color-mix(in srgb, var(--ui-snow) 80%, transparent);
+}
+.labelValue {
+  font-weight: 800;
+  fill: var(--ui-snow);
+}
+.swatchCurrent {
+  background: var(--ui-punk);
+}
+.swatchPrevious {
+  box-shadow: inset 0 0 0 2px
+    color-mix(in srgb, var(--ui-snow) 60%, transparent);
+}
+.legendToggle {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  padding: 2px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.legendToggle[aria-pressed="false"] {
+  opacity: 0.5;
+}
+.legendToggle:focus-visible {
+  outline: 3px solid var(--ui-punk);
+}
+.donut {
+  width: min(190px, 100%);
+  justify-self: center;
+}
+.donutTrack {
+  fill: none;
+  stroke: var(--ui-track);
+  stroke-width: 13;
+}
+.donutTotal,
+.point {
+  font-family: var(--ui-display);
+  font-weight: 800;
+  fill: var(--ui-snow);
+}
+.strong {
+  stroke: var(--ui-punk);
+  background: var(--ui-punk);
+}
+.fair {
+  stroke: var(--ui-snow);
+  background: var(--ui-snow);
+}
+.weak {
+  stroke: var(--ui-red);
+  background: var(--ui-red);
+}
+.axis {
+  font: 400 11px var(--ui-body);
+  fill: color-mix(in srgb, var(--ui-snow) 60%, transparent);
+}
+.line {
+  fill: none;
+  stroke: var(--ui-snow);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.projection {
+  stroke: var(--ui-punk);
+  stroke-width: 3;
+  stroke-dasharray: 6 6;
+}
+.dotPoint {
+  fill: var(--ui-ink-card);
+  stroke: var(--ui-snow);
+  stroke-width: 3;
+}
+.dotProjected {
+  fill: var(--ui-punk);
+}
+.projected {
+  fill: var(--ui-punk);
+}
+.tick {
+  font: 400 12px var(--ui-body);
+  fill: color-mix(in srgb, var(--ui-snow) 67%, transparent);
+}
+.tickProjected {
+  fill: var(--ui-punk);
+}
+.diagram {
+  width: 120px;
+  flex: none;
+}
+.diagramPage {
+  fill: var(--ui-snow);
+}
+.diagramLine {
+  stroke: var(--ui-track);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.diagramFlow {
+  fill: none;
+  stroke: var(--ui-red);
+  stroke-width: 3;
+  stroke-dasharray: 4 4;
+}
+.diagramText {
+  fill: var(--ui-ink);
+  font-weight: 800;
+}

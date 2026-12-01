@@ -27,7 +27,7 @@ function writeSection(index: number) {
 }
 
 function ignoresKeys(event: KeyboardEvent) {
-  const target = event.target as HTMLElement | null;
+  const target = event.target instanceof Element ? event.target : null;
   return (
     event.altKey ||
     event.ctrlKey ||
