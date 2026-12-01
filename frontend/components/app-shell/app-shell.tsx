@@ -7,7 +7,7 @@ import HistoryDrawer from "./history-drawer";
 import PathyProvider from "@/components/pathy/pathy-provider";
 import PathyGenie from "@/components/pathy/genie/pathy-genie";
 import { clearActiveConversation } from "@/lib/active-conversation";
-import { isChatRoute } from "./chat-route";
+import { isChatRoute, isWhiteSurfaceRoute } from "./chat-route";
 import styles from "./app-shell.module.css";
 import chatStyles from "./app-shell-chat.module.css";
 
@@ -16,6 +16,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const [chatKey, setChatKey] = useState(0);
   const pathname = usePathname();
   const chat = isChatRoute(pathname);
+  const whiteSurface = isWhiteSurfaceRoute(pathname);
   const newChat = () => {
     clearActiveConversation();
     if (pathname === "/app") {
@@ -25,7 +26,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <PathyProvider>
       <div
-        className={`${styles.app} ${chat ? chatStyles.chat : ""}`}
+        className={`${styles.app} ${whiteSurface ? chatStyles.chat : ""}`}
         data-chat={chat}
       >
         <svg
