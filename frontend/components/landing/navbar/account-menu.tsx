@@ -15,6 +15,7 @@ import styles from "./account-menu.module.css";
 interface AccountMenuProps {
   user: AuthUser;
   app?: boolean;
+  surface?: "light";
 }
 
 function AccountTrigger({
@@ -54,12 +55,16 @@ function AccountTrigger({
   );
 }
 
-export default function AccountMenu({ user, app = false }: AccountMenuProps) {
+export default function AccountMenu({
+  user,
+  app = false,
+  surface,
+}: AccountMenuProps) {
   const menu = useAccountMenu();
   const layout = useAccountMenuLayout(menu.open, menu.rootRef);
   const { t } = useT();
   return (
-    <div className={styles.account} ref={menu.rootRef}>
+    <div className={styles.account} ref={menu.rootRef} data-surface={surface}>
       <div className={styles.wrapper}>
         <div
           className={styles.surface}
@@ -68,7 +73,7 @@ export default function AccountMenu({ user, app = false }: AccountMenuProps) {
         >
           <div className={styles.hd}>
             <AccountTrigger user={user} menu={menu} />
-            <div className={styles.toggles}>
+            <div className={styles.toggles} data-toggles>
               <TogglePair />
             </div>
           </div>

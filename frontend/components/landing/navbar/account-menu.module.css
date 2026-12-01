@@ -22,7 +22,7 @@
   right: 0;
   top: 0;
   width: 320px;
-  filter: drop-shadow(0 14px 12px rgba(60, 6, 0, 0.45));
+  filter: var(--wrap-shadow, drop-shadow(0 14px 12px rgba(60, 6, 0, 0.45)));
   pointer-events: none;
 }
 .surface {
@@ -37,7 +37,11 @@
   pointer-events: none;
   transition: clip-path 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.surface:has(.trigger:hover) {
+  box-shadow: var(--shh, var(--sh));
+}
 .surface[data-open="true"] {
+  box-shadow: var(--sho, var(--sh));
   clip-path: inset(0 0 0 0 round 28px);
   transition: clip-path 0.5s cubic-bezier(0.3, 1.15, 0.5, 1);
 }
@@ -51,7 +55,7 @@
   padding: 12px 12px 8px;
 }
 .surface[data-scrolled="true"] .hd {
-  box-shadow: 0 8px 10px -8px rgba(60, 6, 0, 0.55);
+  box-shadow: var(--hdsh, 0 8px 10px -8px rgba(60, 6, 0, 0.55));
 }
 .trigger {
   width: 100%;
@@ -96,7 +100,7 @@
   padding-bottom: 0;
 }
 .trigger:focus-visible {
-  outline: 3px solid #fdfdff;
+  outline: 3px solid var(--focus, #fdfdff);
   outline-offset: 3px;
 }
 .text {
@@ -165,7 +169,7 @@
   padding: 4px 10px 10px;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+  scrollbar-color: var(--scroll, rgba(255, 255, 255, 0.4)) transparent;
   overscroll-behavior: contain;
   pointer-events: none;
 }

@@ -1,0 +1,58 @@
+.scope {
+  --l-surface: var(--app-snow);
+  --l-ring: var(--app-blush);
+  --l-ink: var(--app-ink);
+  --l-soft: var(--app-ink-soft);
+  --l-tile: color-mix(in srgb, var(--app-blush) 42%, var(--app-snow));
+  --l-float: 0 18px 32px -14px rgba(90, 20, 8, 0.38);
+}
+:global([data-theme="dark"]) .scope {
+  --l-surface: var(--surface);
+  --l-ring: var(--line);
+  --l-ink: var(--text);
+  --l-soft: var(--text-muted);
+  --l-tile: var(--surface-raised);
+  --l-float: 0 18px 32px -14px rgba(0, 0, 0, 0.7);
+}
+.scope [data-surface="light"] {
+  --sbg: var(--l-surface);
+  --sfg: var(--l-ink);
+  --sico: var(--l-tile);
+  --hbg: var(--app-punk);
+  --hfg: #1a0b07;
+  --ring: var(--app-punk);
+  --chipbg: var(--app-punk);
+  --chipfg: #1a0b07;
+  --out: var(--accent-red-deep);
+  --outh: var(--l-ring);
+  --outhfg: var(--accent-red-deep);
+  --sh: inset 0 0 0 2px var(--l-ring), 0 1px 2px rgba(90, 20, 8, 0.12);
+  --shh: inset 0 0 0 2px var(--app-red), 0 1px 2px rgba(90, 20, 8, 0.12);
+  --sho: inset 0 0 0 2px var(--l-ring);
+  --wrap-shadow: drop-shadow(0 14px 14px rgba(90, 20, 8, 0.22));
+  --hdsh: 0 8px 10px -8px rgba(90, 20, 8, 0.3);
+  --focus: var(--app-red);
+  --icobg: var(--l-ring);
+  --wsico: rgba(26, 11, 7, 0.12);
+  --tilehover: var(--l-ring);
+  --scroll: var(--l-ring);
+}
+.scope [data-surface="light"] small {
+  color: var(--l-soft);
+  opacity: 1;
+}
+.scope [data-surface="light"] [data-toggles] button {
+  background: var(--l-surface);
+  color: var(--l-ink);
+  box-shadow: inset 0 0 0 2px var(--l-ring);
+}
+.scope [data-surface="light"] [data-toggles] button:hover {
+  box-shadow: inset 0 0 0 2px var(--app-red);
+}
+.scope [data-surface="light"] [data-toggles] button:active {
+  background: var(--app-red);
+  color: #fdfdff;
+}
+.scope [data-surface="light"] [data-toggles] button:focus-visible {
+  outline-color: var(--app-red);
+}

@@ -56,10 +56,10 @@
   width: 34px;
   height: 34px;
   border-radius: 11px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--icobg, rgba(255, 255, 255, 0.12));
 }
 .workspace .icon {
-  background: rgba(255, 255, 255, 0.28);
+  background: var(--wsico, rgba(255, 255, 255, 0.28));
 }
 .disabled {
   cursor: not-allowed;
@@ -81,15 +81,18 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.tile:not(.workspace):hover {
+  background: var(--tilehover, var(--sico));
+}
 .logout {
   color: var(--out);
 }
 .logout:hover {
   background: var(--outh);
-  color: #fdfdff;
+  color: var(--outhfg, #fdfdff);
 }
 .tile:focus-visible {
-  outline: 3px solid #fdfdff;
+  outline: 3px solid var(--focus, #fdfdff);
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {

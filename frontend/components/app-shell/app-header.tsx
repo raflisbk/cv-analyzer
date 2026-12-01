@@ -5,6 +5,7 @@ import AccountMenu from "@/components/landing/navbar/account-menu";
 import { useT } from "@/components/i18n/i18n-provider";
 import { useAuthStore } from "@/stores/auth-store";
 import styles from "./app-shell.module.css";
+import lightStyles from "./account-light.module.css";
 import AppNav from "./app-nav";
 import AppLogo from "./app-logo";
 import AppHeaderAvatar from "./app-header-avatar";
@@ -14,12 +15,13 @@ export default function AppHeader({
   openDrawer,
   drawerOpen,
   newChat,
-  chat = false,
+  whiteSurface = false,
 }: {
   openDrawer: () => void;
   drawerOpen: boolean;
   newChat: () => void;
   chat?: boolean;
+  whiteSurface?: boolean;
 }) {
   const user = useAuthStore((state) => state.user);
   const { t } = useT();
@@ -34,10 +36,19 @@ export default function AppHeader({
       >
         <Menu size={21} />
       </button>
-      <AppLogo newChat={newChat} chat={chat} />
+      <AppLogo newChat={newChat} whiteSurface={whiteSurface} />
       <AppNav />
-      <div className={styles.account} data-tour="account">
-        {user && <AccountMenu user={user} app />}
+      <div
+        className={`${styles.account} ${lightStyles.scope}`}
+        data-tour="account"
+      >
+        {user && (
+          <AccountMenu
+            user={user}
+            app
+            surface={whiteSurface ? "light" : undefined}
+          />
+        )}
       </div>
       <div className={styles.toggles}>
         <TogglePair compact />
