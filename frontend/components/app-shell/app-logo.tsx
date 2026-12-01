@@ -23,10 +23,10 @@ function Lockup({ tone, className }: { tone: string; className?: string }) {
 
 export default function AppLogo({
   newChat,
-  chat = false,
+  whiteSurface = false,
 }: {
   newChat: () => void;
-  chat?: boolean;
+  whiteSurface?: boolean;
 }) {
   const { t } = useT();
   return (
@@ -36,7 +36,7 @@ export default function AppLogo({
       aria-label={t("app.header.logo")}
       onClick={newChat}
     >
-      {chat ? (
+      {whiteSurface ? (
         <>
           <Lockup tone="light" className={chatStyles.logoLight} />
           <Lockup tone="ink" className={chatStyles.logoInk} />

@@ -44,6 +44,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           drawerOpen={drawerOpen}
           newChat={newChat}
           chat={chat}
+          whiteSurface={whiteSurface}
         />
         <main className={styles.main} key={chatKey}>
           {children}
