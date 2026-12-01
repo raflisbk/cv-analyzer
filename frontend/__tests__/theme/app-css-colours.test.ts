@@ -32,8 +32,13 @@ interface Allowance {
 const allowances: Allowance[] = [
   {
     file: "app-cvs/cvs.module.css",
-    selector: ".thumbnail",
-    reason: "mini document sheet stays paper",
+    selector: ".page",
+    reason: "paper tints carry the score band in both themes",
+  },
+  {
+    file: "app-cvs/cvs-paper.module.css",
+    selector: ".progress",
+    reason: "translucent ink track on tinted paper",
   },
   {
     file: "app-export/export-dialog.module.css",

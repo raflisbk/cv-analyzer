@@ -10,7 +10,7 @@
   --paper-line: #e6d2cb;
   --accent: var(--accent-red);
   --accent-deep: var(--accent-red-deep);
-  --on-accent: #fdfdff;
+  --on-accent: var(--surface);
   --hover-line: var(--text-muted);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   flex: 1;
@@ -23,7 +23,6 @@
   color: var(--text);
 }
 :global([data-theme="dark"]) .page {
-  --on-accent: #1a0b07;
   --paper-line: #c9aca3;
 }
 .page :focus-visible {
