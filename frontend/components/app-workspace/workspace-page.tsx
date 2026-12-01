@@ -47,15 +47,17 @@ export function WorkspacePage({ jobId }: { jobId: string }) {
         navigation={navigation}
         onExport={() => setExportOpen(true)}
       />
-      <WorkspacePageState
-        jobId={jobId}
-        data={data}
-        edits={edits}
-        draft={draft}
-        navigation={navigation}
-        onExport={() => setExportOpen(true)}
-        onComplete={() => refreshAnalysis(queryClient, jobId)}
-      />
+      <div className={styles.stage}>
+        <WorkspacePageState
+          jobId={jobId}
+          data={data}
+          edits={edits}
+          draft={draft}
+          navigation={navigation}
+          onExport={() => setExportOpen(true)}
+          onComplete={() => refreshAnalysis(queryClient, jobId)}
+        />
+      </div>
       <WorkspacePageExport
         jobId={jobId}
         edits={edits}

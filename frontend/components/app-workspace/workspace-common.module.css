@@ -1,40 +1,36 @@
 .page {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  color: var(--app-ink);
+  --ws-blush: var(--surface-tint);
+  --ws-blush2: color-mix(in srgb, var(--surface-tint) 40%, var(--surface));
+  --ws-line: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--surface-tint) 75%, var(--surface)) 94%,
+    var(--text)
+  );
+  --ws-bar: 80px;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: var(--ws-bar) minmax(0, 1fr);
+  padding-top: env(safe-area-inset-top, 0px);
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
   font-family: var(--app-font-body);
 }
 .page [hidden] {
   display: none !important;
 }
-.head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.name {
-  flex: 1 1 230px;
+.stage {
+  min-height: 0;
   min-width: 0;
+  display: grid;
+  overflow: auto;
 }
-.crumb {
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-}
-.title {
-  font-family: var(--app-font-display);
-  font-size: 28px;
-  font-weight: 800;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.sub {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--app-ink-soft);
+.scroll {
+  min-height: 0;
+  overflow: auto;
+  padding: 0 20px 20px;
 }
 .pill {
   border: 0;
@@ -74,43 +70,16 @@
   background: var(--app-red-deep);
   color: var(--app-on-red);
 }
-.switch {
-  position: relative;
-  display: flex;
-  align-items: center;
-  padding: 4px;
-  border-radius: 999px;
-  background: rgba(184, 29, 0, 0.16);
-}
-.switch button {
-  position: relative;
-  z-index: 1;
-  border: 0;
-  background: none;
-  border-radius: 999px;
-  min-height: 40px;
-  padding: 0 18px;
-  font-weight: 800;
-  color: var(--app-ink);
-  cursor: pointer;
-}
-.indicator {
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  border-radius: 999px;
-  background: var(--app-snow);
-  box-shadow: 0 4px 10px rgba(80, 8, 0, 0.18);
-  transition:
-    left 0.25s,
-    width 0.25s;
-}
 @media (prefers-reduced-motion: reduce) {
-  .pill,
-  .indicator {
+  .pill {
     transition: none;
   }
   .pill:hover {
     transform: none;
+  }
+}
+@media (max-width: 760px) {
+  .page {
+    --ws-bar: 116px;
   }
 }

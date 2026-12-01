@@ -3,11 +3,10 @@
 import { useEffect, useRef } from "react";
 import { useEditor } from "@tiptap/react";
 import type { Editor, JSONContent } from "@tiptap/core";
-import StarterKit from "@tiptap/starter-kit";
 import { contentHtml } from "@/lib/app-workspace/content";
 import type { WorkspaceFix } from "@/lib/app-workspace/fixes";
 import { useT } from "@/components/i18n/i18n-provider";
-import { AppSuggestionMark } from "@/components/app-workspace/suggestion-mark";
+import { workspaceExtensions } from "@/lib/tiptap/workspace-extensions";
 
 export function useAppWorkspaceEditorContent(
   source: string,
@@ -20,7 +19,7 @@ export function useAppWorkspaceEditorContent(
   const { t } = useT();
   const editor = useEditor({
     immediatelyRender: false,
-    extensions: [StarterKit, AppSuggestionMark],
+    extensions: workspaceExtensions(),
     content: "<p></p>",
     onUpdate: ({ editor: current }) => {
       editedRef.current = true;
