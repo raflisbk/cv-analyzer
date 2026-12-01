@@ -87,6 +87,9 @@
   background: var(--app-red-deep);
   color: #fff;
 }
+:global([data-theme="dark"]) .destructive {
+  background: var(--app-red);
+}
 .dialog :focus-visible {
   outline: 3px solid var(--accent-red);
   outline-offset: 2px;

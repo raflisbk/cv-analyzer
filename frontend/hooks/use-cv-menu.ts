@@ -9,7 +9,7 @@ import {
   type KeyboardEvent,
 } from "react";
 
-const MENU_WIDTH = 264;
+const MENU_WIDTH = 288;
 const EDGE = 8;
 
 function place(kebab: HTMLElement, menu: HTMLElement) {
