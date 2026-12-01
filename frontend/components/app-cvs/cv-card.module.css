@@ -53,19 +53,37 @@
   align-items: center;
   gap: 8px;
   padding: 0 4px 2px;
-  opacity: 0;
-  transform: translateY(4px);
 }
-.card:hover .foot,
-.card:focus-within .foot,
-.card:has([aria-expanded="true"]) .foot {
-  opacity: 1;
-  transform: none;
-}
-@media (hover: none) {
+@media (hover: hover) and (min-width: 721px) {
   .foot {
+    position: absolute;
+    top: calc(100% - 2px);
+    right: 0;
+    left: 0;
+    z-index: 4;
+    padding: 4px 14px 12px;
+    pointer-events: none;
+    background: var(--surface);
+    border-radius: 0 0 16px 16px;
+    box-shadow:
+      inset 2px 0 0 var(--text),
+      inset -2px 0 0 var(--text),
+      inset 0 -2px 0 var(--text);
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  .card:hover .foot,
+  .card:focus-within .foot,
+  .card:has([aria-expanded="true"]) .foot {
+    pointer-events: auto;
     opacity: 1;
     transform: none;
+  }
+  .card:hover,
+  .card:focus-within,
+  .card:has([aria-expanded="true"]) {
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
