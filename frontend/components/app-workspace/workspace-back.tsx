@@ -1,22 +1,17 @@
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
 import { useT } from "@/components/i18n/i18n-provider";
-import styles from "./workspace-styles";
+import bar from "./bar/workspace-bar.module.css";
 
 export function WorkspaceBack() {
   const { t } = useT();
   return (
-    <button
-      type="button"
-      className={`${styles.pill} ${styles.snow}`}
+    <Link
+      href="/app/cvs"
+      className={`${bar.flat} ${bar.round}`}
       aria-label={t("appWorkspace.back")}
-      onClick={() => {
-        if (window.history.length > 1) {
-          window.history.back();
-        } else {
-          window.location.assign("/app/cvs");
-        }
-      }}
     >
-      ←
-    </button>
+      <ChevronLeft size={20} strokeWidth={2.4} aria-hidden="true" />
+    </Link>
   );
 }

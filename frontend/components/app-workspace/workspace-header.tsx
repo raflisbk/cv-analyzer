@@ -1,11 +1,13 @@
 "use client";
 
-import { useT } from "@/components/i18n/i18n-provider";
 import HelpButton from "@/components/pathy/help-button";
 import { ViewSwitch } from "./view-switch";
 import { WorkspaceBack } from "./workspace-back";
 import { WorkspaceTitle } from "./workspace-title";
-import styles from "./workspace-styles";
+import { WorkspaceLockup } from "./bar/workspace-lockup";
+import { WorkspaceExportButton } from "./bar/workspace-export-button";
+import { WorkspaceAccount } from "./bar/workspace-account";
+import bar from "./bar/workspace-bar.module.css";
 
 export type WorkspaceView = "editor" | "pdf" | "report";
 
@@ -26,26 +28,25 @@ export function WorkspaceHeader({
   setView: (view: WorkspaceView) => void;
   onExport: () => void;
 }) {
-  const { t } = useT();
   return (
-    <header className={styles.head}>
-      <WorkspaceBack />
-      <WorkspaceTitle
-        name={name}
-        role={role}
-        version={version}
-        saveState={saveState}
-      />
+    <header className={bar.bar}>
+      <div className={bar.side}>
+        <WorkspaceBack />
+        <WorkspaceLockup />
+        <span className={bar.sep} aria-hidden="true" />
+        <WorkspaceTitle
+          name={name}
+          role={role}
+          version={version}
+          saveState={saveState}
+        />
+      </div>
       <ViewSwitch view={view} setView={setView} />
-      <HelpButton helpKey="views" />
-      <button
-        type="button"
-        data-tour="workspace-export"
-        className={`${styles.pill} ${styles.punk}`}
-        onClick={onExport}
-      >
-        {t("appWorkspace.export")}
-      </button>
+      <div className={`${bar.side} ${bar.end}`}>
+        <HelpButton helpKey="views" />
+        <WorkspaceExportButton onExport={onExport} />
+        <WorkspaceAccount />
+      </div>
     </header>
   );
 }
