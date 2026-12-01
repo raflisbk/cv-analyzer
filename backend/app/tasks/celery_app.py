@@ -26,6 +26,7 @@ celery_app = Celery(
         "app.tasks.comparison",
         "app.tasks.cleanup",
         "app.tasks.cleanup_conversations",
+        "app.tasks.cv_purge",
     ],
 )
 
@@ -52,6 +53,10 @@ celery_app.conf.beat_schedule = {
     "purge-deleted-conversations": {
         "task": "app.tasks.cleanup_conversations.purge_deleted_conversations",
         "schedule": crontab(minute="15", hour="*/1"),
+    },
+    "purge-deleted-cvs": {
+        "task": "app.tasks.cv_purge.purge_deleted_cvs",
+        "schedule": crontab(minute="30", hour="3"),
     },
 }
 
