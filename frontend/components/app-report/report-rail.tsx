@@ -60,7 +60,7 @@ export function ReportRail({
             .
           </span>
         </h1>
-        <span>
+        <span className={styles.railMeta}>
           {[data.fileName, data.role, data.version]
             .filter((part) => part?.trim())
             .join(" · ")}
