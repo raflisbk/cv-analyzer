@@ -29,7 +29,7 @@ export function HistoryVersionsCard({ data }: { data: ReportDetail }) {
       </ReportCardHead>
       <div
         className={`${rows.rows} ${rows.scroll}`}
-        style={reportCols("56px minmax(0,1fr) 44px 40px")}
+        style={reportCols("76px minmax(0,1fr) 44px 40px")}
       >
         {!versions.length && (
           <p className={rows.empty}>{t("appReport.history.none")}</p>
