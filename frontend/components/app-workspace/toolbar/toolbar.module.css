@@ -180,8 +180,17 @@
 }
 @media (max-width: 760px) {
   .toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
     border-radius: 16px;
     margin: 0 8px 8px;
+  }
+  .toolbar > * {
+    flex: none;
+  }
+  .spacer {
+    display: none;
   }
   .row {
     padding: 0 8px 8px;
