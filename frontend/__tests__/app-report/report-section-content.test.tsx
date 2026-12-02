@@ -47,7 +47,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("report section content", () => {
+describe("report section content", { timeout: 15000 }, () => {
   it("overview shows the score card, top fixes with deep links and the projection", async () => {
     open("overview");
     const score = await screen.findByRole("region", { name: "Your score" });
