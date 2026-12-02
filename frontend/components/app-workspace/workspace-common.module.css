@@ -83,3 +83,7 @@
     --ws-bar: 116px;
   }
 }
+:global(body):has(.page) {
+  padding-bottom: 0;
+  overflow: hidden;
+}

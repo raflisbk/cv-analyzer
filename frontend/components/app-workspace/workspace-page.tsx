@@ -57,6 +57,7 @@ export function WorkspacePage({ jobId }: { jobId: string }) {
           onExport={() => setExportOpen(true)}
           onComplete={() => refreshAnalysis(queryClient, jobId)}
         />
+        <WorkspacePageError data={data} />
       </div>
       <WorkspacePageExport
         jobId={jobId}
@@ -64,7 +65,6 @@ export function WorkspacePage({ jobId }: { jobId: string }) {
         open={exportOpen}
         close={() => setExportOpen(false)}
       />
-      <WorkspacePageError data={data} />
     </main>
   );
 }
