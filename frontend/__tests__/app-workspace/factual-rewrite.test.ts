@@ -28,11 +28,5 @@ it("allows only the numbers supplied for backend input tokens", () => {
       answers,
     ),
   ).toBe(false);
-  expect(
-    canApplyFix(
-      "Led a team",
-      "Led [team size] people",
-      "Led [team size] people",
-    ),
-  ).toBe(false);
+  expect(canApplyFix("Led a team", "Led [team size] people", "Led [team size] people")).toBe(false);
 });
