@@ -61,9 +61,9 @@ export function ReportHistoryPoints({
       </text>
       <text
         className={`${styles.tick} ${styles.tickProjected}`}
-        x={x(end)}
+        x={x(end) + 12}
         y="222"
-        textAnchor="middle"
+        textAnchor="end"
       >
         {t("appReport.history.afterFixes")}
       </text>
