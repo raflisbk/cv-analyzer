@@ -63,6 +63,7 @@ const appWorkspaceId = {
     words: "{count} kata",
     zoom: "Zoom halaman",
     panel: "Panel",
+    panelClose: "Tutup panel",
     panelToggle: "Tampilkan atau sembunyikan panel analisis",
     hint: "pilih teks, tanya AI",
   },

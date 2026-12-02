@@ -59,6 +59,7 @@ const appWorkspaceEn = {
     words: "{count} words",
     zoom: "Page zoom",
     panel: "Panel",
+    panelClose: "Close panel",
     panelToggle: "Show or hide the analysis panel",
     hint: "select text, ask AI",
   },

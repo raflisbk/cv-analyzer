@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const WIDE_LAYOUT = "(min-width: 1100px)";
 
@@ -13,5 +13,21 @@ function initialPanelOpen(): boolean {
 
 export function useAppWorkspaceEditorPanel() {
   const [open, setOpen] = useState(initialPanelOpen);
-  return { open, toggle: () => setOpen((value) => !value) };
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !window.matchMedia(WIDE_LAYOUT).matches) {
+        setOpen(false);
+      }
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+  return {
+    open,
+    toggle: () => setOpen((value) => !value),
+    close: () => setOpen(false),
+  };
 }

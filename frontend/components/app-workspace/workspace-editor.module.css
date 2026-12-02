@@ -111,10 +111,6 @@
   padding: 6px;
   vertical-align: top;
 }
-.editor :global(.ProseMirror mark) {
-  color: inherit;
-  border-radius: 2px;
-}
 .editor :global(.suggestion-highlight) {
   background: linear-gradient(
     transparent 55%,
@@ -156,21 +152,37 @@
   box-shadow: 0 8px 18px rgba(80, 8, 0, 0.3);
   color: var(--app-snow);
 }
+.sheetScrim {
+  display: none;
+}
 @media (max-width: 1100px) {
   .grid,
   .grid[data-panel="false"] {
     grid-template-columns: minmax(0, 1fr);
   }
+  .grid[data-view="pdf"] {
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+  .sheetScrim {
+    display: block;
+    position: fixed;
+    inset: var(--ws-bar) 0 0;
+    z-index: 19;
+    border: 0;
+    background: color-mix(in srgb, var(--app-ink) 45%, transparent);
+    cursor: pointer;
+  }
   .main {
     padding-right: 20px;
   }
-  .panelSlot {
+  .grid[data-view="editor"] .panelSlot {
     position: fixed;
     right: 0;
     top: var(--ws-bar);
     bottom: 0;
     z-index: 20;
-    width: min(452px, 100%);
+    width: min(452px, calc(100% - 48px));
     padding-left: 12px;
   }
 }
