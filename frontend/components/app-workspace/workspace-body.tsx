@@ -50,7 +50,8 @@ export function WorkspaceBody(props: Props) {
       )}
       <div
         className={styles.grid}
-        data-panel={panel.open}
+        data-view={view}
+        data-panel={view !== "editor" || panel.open}
         hidden={view === "report"}
       >
         <div className={styles.main}>
@@ -69,7 +70,18 @@ export function WorkspaceBody(props: Props) {
           </div>
           {view === "pdf" && <PdfView jobId={jobId} data={data} />}
         </div>
-        <div className={styles.panelSlot} hidden={!panel.open}>
+        {view === "editor" && panel.open && (
+          <button
+            type="button"
+            className={styles.sheetScrim}
+            aria-label={t("appWorkspace.toolbar.panelClose")}
+            onClick={panel.close}
+          />
+        )}
+        <div
+          className={styles.panelSlot}
+          hidden={view === "editor" && !panel.open}
+        >
           <WorkspacePanelContainer
             jobId={jobId}
             tab={tab}

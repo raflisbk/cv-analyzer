@@ -24,3 +24,23 @@ it("starts with the overlay sheet closed below 1100px", () => {
   const { result } = renderHook(() => useAppWorkspaceEditorPanel());
   expect(result.current.open).toBe(false);
 });
+
+it("closes the narrow overlay sheet on Escape", () => {
+  stubWidth(false);
+  const { result } = renderHook(() => useAppWorkspaceEditorPanel());
+  act(() => result.current.toggle());
+  expect(result.current.open).toBe(true);
+  act(() => {
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+  });
+  expect(result.current.open).toBe(false);
+});
+
+it("keeps the wide panel open on Escape", () => {
+  stubWidth(true);
+  const { result } = renderHook(() => useAppWorkspaceEditorPanel());
+  act(() => {
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+  });
+  expect(result.current.open).toBe(true);
+});
