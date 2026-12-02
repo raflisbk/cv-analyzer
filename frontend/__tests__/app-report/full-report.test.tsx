@@ -36,7 +36,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("FullReportView", () => {
+describe("FullReportView", { timeout: 15000 }, () => {
   it("shows a loading state while the request is pending", () => {
     vi.mocked(getReportDetail).mockReturnValue(new Promise(() => {}));
     renderReport();

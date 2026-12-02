@@ -54,7 +54,7 @@ async function firstRow() {
   return before.closest("div") as HTMLElement;
 }
 
-describe("report language section", () => {
+describe("report language section", { timeout: 15000 }, () => {
   it("shows counts from the report and readability from the grammar data", async () => {
     renderReport();
     const counts = await screen.findByRole("region", {

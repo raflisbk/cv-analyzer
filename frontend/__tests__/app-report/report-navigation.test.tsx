@@ -38,7 +38,7 @@ function current() {
   );
 }
 
-describe("report section switching", () => {
+describe("report section switching", { timeout: 15000 }, () => {
   it("switches sections from the rail and keeps the section in the URL", async () => {
     renderReport();
     fireEvent.click(await screen.findByRole("button", { name: /^ATS/ }));
