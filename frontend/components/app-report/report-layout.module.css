@@ -1,5 +1,6 @@
 .report {
   composes: tokens from "../app-ui/tokens.module.css";
+  flex: 1 1 auto;
   height: 100%;
   min-height: 0;
   display: grid;
@@ -31,7 +32,7 @@
   font: 800 22px/1.1 var(--ui-display);
   letter-spacing: -0.02em;
 }
-.railTitle span {
+.railMeta {
   font-size: 12.5px;
   font-weight: 600;
   color: var(--ui-muted);
@@ -134,16 +135,34 @@
 @media (max-width: 1100px) {
   .report {
     grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-rows: max-content;
+    overflow: auto;
+  }
+  .main {
+    grid-template-rows: auto max-content;
+  }
+  .bento {
+    overflow: visible;
+    grid-auto-rows: max-content;
+    align-content: start;
   }
 }
 @media (max-width: 760px) {
   .report {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: max-content max-content;
+    align-content: start;
   }
   .rail {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     padding: 0 12px 12px;
     grid-template-rows: auto;
+    background: var(--ui-bg);
+  }
+  .rail .railNav > * {
+    flex: none;
   }
   .railTitle,
   .foot {
@@ -163,9 +182,5 @@
   }
   .top h2 {
     font-size: 34px;
-  }
-  .bento {
-    grid-auto-rows: auto;
-    align-content: start;
   }
 }
