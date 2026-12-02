@@ -127,9 +127,6 @@
   font: 700 13px var(--app-font-body);
   cursor: pointer;
 }
-.panelButton:hover {
-  box-shadow: inset 0 0 0 1.5px var(--app-red);
-}
 .panelButton[aria-pressed="true"] {
   background: var(--app-ink);
   color: var(--app-snow);
@@ -165,6 +162,7 @@
   font: 700 13px var(--app-font-body);
   cursor: pointer;
 }
+.panelButton:hover,
 .action:hover:not(:disabled) {
   box-shadow: inset 0 0 0 1.5px var(--app-red);
 }
