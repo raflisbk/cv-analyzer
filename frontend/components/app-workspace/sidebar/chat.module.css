@@ -1,0 +1,75 @@
+.say {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+.say img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+.bubble {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 20px 20px 20px 6px;
+  background: var(--ui-ink);
+  color: var(--ui-snow);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.msg {
+  max-width: 92%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: var(--ui-blush-soft);
+  font-size: 13.5px;
+  display: grid;
+  gap: 8px;
+}
+.msg p {
+  margin: 0;
+}
+.msg[data-role="user"] {
+  justify-self: end;
+  background: var(--ui-ink-pill);
+  color: var(--ui-ink-pill-text);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.composer {
+  width: 100%;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.send {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ui-red);
+  color: var(--ui-snow);
+  cursor: pointer;
+}
+.send:hover:not(:disabled) {
+  background: var(--ui-red-deep);
+}
+.send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.send:focus-visible {
+  outline: 3px solid var(--ui-red);
+  outline-offset: 2px;
+}
+.send svg {
+  width: 18px;
+  height: 18px;
+}

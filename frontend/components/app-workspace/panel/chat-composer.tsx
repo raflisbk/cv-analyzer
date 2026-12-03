@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { SendHorizontal } from "lucide-react";
 import { useT } from "@/components/i18n/i18n-provider";
-import { ChatQuickQuestions } from "./chat-quick-questions";
-import styles from "../workspace-styles";
+import styles from "../sidebar/chat.module.css";
+import pane from "../sidebar/pane.module.css";
 
 export function ChatComposer({
   send,
@@ -15,31 +16,30 @@ export function ChatComposer({
   const [input, setInput] = useState("");
   const { t } = useT();
   return (
-    <>
-      <ChatQuickQuestions send={send} />
-      <form
-        className={styles.row}
-        onSubmit={(event) => {
-          event.preventDefault();
-          send(input);
-          setInput("");
-        }}
+    <form
+      className={styles.composer}
+      onSubmit={(event) => {
+        event.preventDefault();
+        send(input);
+        setInput("");
+      }}
+    >
+      <input
+        id="cv-chat"
+        className={pane.input}
+        aria-label={t("appWorkspacePanel.chat.ask")}
+        placeholder={t("appWorkspacePanel.chat.ask")}
+        value={input}
+        onChange={(event) => setInput(event.target.value)}
+      />
+      <button
+        type="submit"
+        className={styles.send}
+        aria-label={t("appWorkspacePanel.chat.send")}
+        disabled={busy}
       >
-        <label htmlFor="cv-chat">{t("appWorkspacePanel.chat.ask")}</label>
-        <input
-          id="cv-chat"
-          className={styles.input}
-          value={input}
-          onChange={(event) => setInput(event.target.value)}
-        />
-        <button
-          type="submit"
-          className={`${styles.pill} ${styles.punk}`}
-          disabled={busy}
-        >
-          {t("appWorkspacePanel.chat.send")}
-        </button>
-      </form>
-    </>
+        <SendHorizontal aria-hidden="true" />
+      </button>
+    </form>
   );
 }
