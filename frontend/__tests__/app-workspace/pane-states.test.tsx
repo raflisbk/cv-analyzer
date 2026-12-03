@@ -36,6 +36,7 @@ it("shows a report request failure", () => {
 it("shows a fixes request failure", () => {
   render(<FixesPane fixes={[]} error onApply={() => false} />);
   expect(screen.getByRole("alert")).toHaveTextContent("Fixes could not load");
+  expect(screen.queryByText("All fixes reviewed.")).not.toBeInTheDocument();
 });
 
 it("shows a grammar request failure", () => {
