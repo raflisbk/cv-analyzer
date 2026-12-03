@@ -1,5 +1,8 @@
+import appWorkspacePanelSidebarEn from "./app-workspace-panel-sidebar-en";
+
 const appWorkspacePanelEn = {
   retry: "Try again",
+  sidebar: appWorkspacePanelSidebarEn,
   report: {
     overall: "Overall score",
     ofHundred: "of 100",
