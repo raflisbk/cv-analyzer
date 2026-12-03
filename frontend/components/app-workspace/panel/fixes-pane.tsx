@@ -22,6 +22,16 @@ interface Props {
   ) => boolean;
 }
 
+function fixesSubtitle(
+  t: ReturnType<typeof useT>["t"],
+  count: number,
+  total: number,
+) {
+  return count
+    ? t("appWorkspacePanel.sidebar.fixes.subtitle", { count, total })
+    : t("appWorkspacePanel.sidebar.fixes.allDone");
+}
+
 function FixesBody({ error, loading, retry, ...list }: Props) {
   const { t } = useT();
   if (error) {
@@ -39,19 +49,13 @@ export function FixesPane(props: Props) {
   const { t } = useT();
   const done = props.appliedCount ?? 0;
   const total = props.fixes.length + done;
-  const ready = !props.error && !props.loading && total > 0;
+  const settled = !props.error && !props.loading;
+  const ready = settled && total > 0;
   return (
     <PaneFrame
       title={t("appWorkspace.tabs.fixes")}
       help="paneFixes"
-      subtitle={
-        props.fixes.length
-          ? t("appWorkspacePanel.sidebar.fixes.subtitle", {
-              count: props.fixes.length,
-              total,
-            })
-          : t("appWorkspacePanel.sidebar.fixes.allDone")
-      }
+      subtitle={settled && fixesSubtitle(t, props.fixes.length, total)}
       footer={
         ready && (
           <FixProgress done={done} total={total} bonus={props.bonus ?? 0} />
