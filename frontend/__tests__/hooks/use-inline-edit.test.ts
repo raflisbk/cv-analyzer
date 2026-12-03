@@ -2,6 +2,14 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 import { useInlineEdit } from "@/hooks/use-inline-edit";
 
+function documentText(selector = "ProseMirror") {
+  const host = document.createElement("div");
+  host.className = selector;
+  host.textContent = "Selected text here";
+  document.body.appendChild(host);
+  return host.firstChild as Text;
+}
+
 describe("useInlineEdit", () => {
   beforeEach(() => {
     vi.useFakeTimers();
@@ -58,8 +66,11 @@ describe("useInlineEdit", () => {
       }),
     };
 
+    const node = documentText();
     window.getSelection = vi.fn().mockReturnValue({
       isCollapsed: false,
+      anchorNode: node,
+      focusNode: node,
       toString: () => "  Selected text here  ",
       getRangeAt: () => mockRange,
       removeAllRanges: vi.fn(),
@@ -90,8 +101,11 @@ describe("useInlineEdit", () => {
       }),
     };
 
+    const short = documentText();
     window.getSelection = vi.fn().mockReturnValue({
       isCollapsed: false,
+      anchorNode: short,
+      focusNode: short,
       toString: () => "  a  ",
       getRangeAt: () => mockRange,
       removeAllRanges: vi.fn(),
@@ -110,6 +124,7 @@ describe("useInlineEdit", () => {
   it("calculates rectPercent relative to PDF page element", () => {
     const mockPageEl = document.createElement("div");
     mockPageEl.className = "react-pdf__Page";
+    mockPageEl.textContent = "Some selected text";
     mockPageEl.getBoundingClientRect = () =>
       DOMRect.fromRect({ x: 0, y: 0, width: 600, height: 800 });
     document.body.appendChild(mockPageEl);
@@ -121,6 +136,8 @@ describe("useInlineEdit", () => {
 
     window.getSelection = vi.fn().mockReturnValue({
       isCollapsed: false,
+      anchorNode: mockPageEl.firstChild,
+      focusNode: mockPageEl.firstChild,
       toString: () => "  Some selected text  ",
       getRangeAt: () => mockRange,
       removeAllRanges: vi.fn(),
@@ -142,5 +159,46 @@ describe("useInlineEdit", () => {
     });
 
     document.body.removeChild(mockPageEl);
+  });
+
+  it("ignores a selection outside the document", () => {
+    const node = documentText("toolbar");
+    window.getSelection = vi.fn().mockReturnValue({
+      isCollapsed: false,
+      anchorNode: node,
+      focusNode: node,
+      toString: () => "Selected text here",
+      getRangeAt: () => ({ getBoundingClientRect: () => new DOMRect() }),
+      removeAllRanges: vi.fn(),
+    }) as unknown as typeof window.getSelection;
+
+    const { result } = renderHook(() => useInlineEdit("job-1"));
+    act(() => {
+      result.current.handleSelectionChange();
+      vi.advanceTimersByTime(200);
+    });
+
+    expect(result.current.state.isVisible).toBe(false);
+  });
+
+  it("limits selections to the given container", () => {
+    const node = documentText();
+    const container = { current: document.createElement("section") };
+    window.getSelection = vi.fn().mockReturnValue({
+      isCollapsed: false,
+      anchorNode: node,
+      focusNode: node,
+      toString: () => "Selected text here",
+      getRangeAt: () => ({ getBoundingClientRect: () => new DOMRect() }),
+      removeAllRanges: vi.fn(),
+    }) as unknown as typeof window.getSelection;
+
+    const { result } = renderHook(() => useInlineEdit("job-1", container));
+    act(() => {
+      result.current.handleSelectionChange();
+      vi.advanceTimersByTime(200);
+    });
+
+    expect(result.current.state.isVisible).toBe(false);
   });
 });

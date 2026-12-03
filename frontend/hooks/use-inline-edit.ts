@@ -1,12 +1,24 @@
 "use client";
 
-import { useRef, useCallback, useEffect, useState } from "react";
+import {
+  useRef,
+  useCallback,
+  useEffect,
+  useState,
+  type RefObject,
+} from "react";
 import * as Y from "yjs";
+import {
+  isAskPathyEvent,
+  isInsideDocument,
+  pagePercent,
+  type RectPercent,
+} from "@/components/app-workspace/ask-pathy/selection";
 
 export interface InlineEditState {
   selectedText: string;
   selectionRect: DOMRect | null;
-  rectPercent?: { left: number; top: number; width: number; height: number };
+  rectPercent?: RectPercent;
   isVisible: boolean;
 }
 
@@ -22,160 +34,104 @@ interface UseInlineEditResult {
 }
 
 const MIN_SELECTION_LENGTH = 2;
-const MAX_SELECTION_LENGTH = 1000;
 const SELECTION_DEBOUNCE_MS = 150;
+const HIDDEN: InlineEditState = {
+  selectedText: "",
+  selectionRect: null,
+  isVisible: false,
+};
 
-export function useInlineEdit(jobId: string): UseInlineEditResult {
-  const initialized = useRef(false);
+function readSelection(container?: HTMLElement | null): InlineEditState {
+  const selection = window.getSelection();
+  if (!selection || selection.isCollapsed) {
+    return HIDDEN;
+  }
+  const selectedText = selection.toString().trim();
+  if (
+    selectedText.length < MIN_SELECTION_LENGTH ||
+    !isInsideDocument(selection, container)
+  ) {
+    return HIDDEN;
+  }
+  const rect = selection.getRangeAt(0).getBoundingClientRect();
+  return {
+    selectedText,
+    selectionRect: rect,
+    rectPercent: pagePercent(selection, rect),
+    isVisible: true,
+  };
+}
 
-  const docRef = useRef<Y.Doc | null>(null);
-  const inlineEditsMapRef = useRef<Y.Map<unknown> | null>(null);
-
-  const [state, setState] = useState<InlineEditState>({
-    selectedText: "",
-    selectionRect: null,
-    isVisible: false,
-  });
-
-  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
-
+function useYInlineEdits(jobId: string) {
+  const mapRef = useRef<Y.Map<unknown> | null>(null);
   useEffect(() => {
-    if (!jobId) return;
-
-    if (initialized.current) return;
-    initialized.current = true;
-
+    if (!jobId) {
+      return;
+    }
     const doc = new Y.Doc();
-    docRef.current = doc;
-
-    const inlineEditsMap = doc.getMap("inline_edits");
-    inlineEditsMapRef.current = inlineEditsMap;
-
+    mapRef.current = doc.getMap("inline_edits");
     return () => {
       doc.destroy();
-      docRef.current = null;
-      inlineEditsMapRef.current = null;
-      initialized.current = false;
+      mapRef.current = null;
     };
   }, [jobId]);
+  return mapRef;
+}
+
+export function useInlineEdit(
+  jobId: string,
+  container?: RefObject<HTMLElement | null>,
+): UseInlineEditResult {
+  const inlineEditsMapRef = useYInlineEdits(jobId);
+  const [state, setState] = useState<InlineEditState>(HIDDEN);
+  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const handleSelectionChange = useCallback(() => {
     if (debounceTimerRef.current) {
       clearTimeout(debounceTimerRef.current);
     }
-
     debounceTimerRef.current = setTimeout(() => {
-      const selection = window.getSelection();
-
-      if (!selection || selection.isCollapsed) {
-        setState({
-          selectedText: "",
-          selectionRect: null,
-          isVisible: false,
-        });
-        return;
-      }
-
-      const selectedText = selection.toString().trim();
-
-      if (selectedText.length < MIN_SELECTION_LENGTH) {
-        setState({
-          selectedText: "",
-          selectionRect: null,
-          isVisible: false,
-        });
-        return;
-      }
-
-      if (selectedText.length > MAX_SELECTION_LENGTH) {
-        const range = selection.getRangeAt(0);
-        const rect = range.getBoundingClientRect();
-
-        setState({
-          selectedText,
-          selectionRect: rect,
-          isVisible: true,
-        });
-        return;
-      }
-
-      const range = selection.getRangeAt(0);
-      const rect = range.getBoundingClientRect();
-
-      let rectPercent = undefined;
-      const pageEl = document.querySelector(".react-pdf__Page");
-      if (pageEl) {
-        const pageRect = pageEl.getBoundingClientRect();
-        rectPercent = {
-          left: ((rect.left - pageRect.left) / pageRect.width) * 100,
-          top: ((rect.top - pageRect.top) / pageRect.height) * 100,
-          width: (rect.width / pageRect.width) * 100,
-          height: (rect.height / pageRect.height) * 100,
-        };
-      }
-
-      setState({
-        selectedText,
-        selectionRect: rect,
-        rectPercent,
-        isVisible: true,
-      });
+      setState(readSelection(container?.current));
     }, SELECTION_DEBOUNCE_MS);
-  }, []);
+  }, [container]);
 
   const closePopover = useCallback(() => {
-    const selection = window.getSelection();
-    if (selection) {
-      selection.removeAllRanges();
-    }
-
+    window.getSelection()?.removeAllRanges();
     if (debounceTimerRef.current) {
       clearTimeout(debounceTimerRef.current);
       debounceTimerRef.current = null;
     }
-
-    setState({
-      selectedText: "",
-      selectionRect: null,
-      isVisible: false,
-    });
+    setState(HIDDEN);
   }, []);
 
   const applyRewrite = useCallback(
     (editId: string, originalText: string, rewrittenText: string) => {
-      if (!inlineEditsMapRef.current) return;
-
-      const editRecord = {
+      if (!inlineEditsMapRef.current) {
+        return;
+      }
+      inlineEditsMapRef.current.set(editId, {
         editId,
         originalText,
         rewrittenText,
         appliedAt: new Date().toISOString(),
-      };
-
-      inlineEditsMapRef.current.set(editId, editRecord);
-
+      });
       closePopover();
     },
-    [closePopover],
+    [closePopover, inlineEditsMapRef],
   );
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (state.isVisible) {
+    if (!state.isVisible) {
+      return;
+    }
+    const handleScroll = (event: Event) => {
+      if (!isAskPathyEvent(event)) {
         closePopover();
       }
     };
-
     window.addEventListener("scroll", handleScroll, true);
-    return () => {
-      window.removeEventListener("scroll", handleScroll, true);
-    };
+    return () => window.removeEventListener("scroll", handleScroll, true);
   }, [state.isVisible, closePopover]);
 
-  return {
-    state,
-    handleSelectionChange,
-    closePopover,
-    applyRewrite,
-  };
+  return { state, handleSelectionChange, closePopover, applyRewrite };
 }
