@@ -5,40 +5,37 @@ import { useT } from "@/components/i18n/i18n-provider";
 import type { GrammarData } from "@/lib/app-api/grammar.types";
 import { GrammarNote } from "./grammar-note";
 import { GrammarFilters, type GrammarFilter } from "./grammar-filters";
-import { GrammarAcceptAll } from "./grammar-accept-all";
+import pane from "../sidebar/pane.module.css";
 
 export function GrammarNotes({
   notes,
+  error,
   onResolve,
 }: {
   notes: GrammarData["notes"];
-  onResolve: (id: string, action: "accept" | "ignore") => Promise<void>;
+  error: string;
+  onResolve: (id: string, action: "accept" | "ignore") => void;
 }) {
   const { t } = useT();
   const [filter, setFilter] = useState<GrammarFilter>("all");
-  const [error, setError] = useState("");
-  async function resolve(id: string, action: "accept" | "ignore") {
-    try {
-      setError("");
-      await onResolve(id, action);
-    } catch {
-      setError(t("appWorkspacePanel.grammar.updateFailed"));
-    }
-  }
   return (
     <>
+      <p className={pane.muted}>{t("appWorkspacePanel.grammar.hint")}</p>
       <GrammarFilters filter={filter} setFilter={setFilter} notes={notes} />
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p className={pane.alert} role="alert">
+          {error}
+        </p>
+      )}
       {notes
         .filter((note) => filter === "all" || note.type === filter)
         .map((note) => (
           <GrammarNote
             key={note.id}
             note={note}
-            onResolve={(action) => void resolve(note.id, action)}
+            onResolve={(action) => onResolve(note.id, action)}
           />
         ))}
-      <GrammarAcceptAll notes={notes} accept={(id) => resolve(id, "accept")} />
     </>
   );
 }
