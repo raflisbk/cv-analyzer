@@ -1,9 +1,11 @@
 import type appWorkspacePanelEn from "./app-workspace-panel-en";
+import appWorkspacePanelSidebarId from "./app-workspace-panel-sidebar-id";
 
 type Shape<T> = { [K in keyof T]: T[K] extends string ? string : Shape<T[K]> };
 
 const appWorkspacePanelId = {
   retry: "Coba lagi",
+  sidebar: appWorkspacePanelSidebarId,
   report: {
     overall: "Skor total",
     ofHundred: "dari 100",
