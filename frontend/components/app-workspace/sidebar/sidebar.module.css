@@ -10,7 +10,6 @@
   box-shadow:
     0 0 0 1.5px var(--ui-line),
     0 14px 30px -18px #3c060080;
-  overflow: hidden;
   font: 500 14.5px/1.5 var(--ui-body);
 }
 .content {
