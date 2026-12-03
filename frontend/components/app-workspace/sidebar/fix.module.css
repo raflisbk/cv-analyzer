@@ -92,6 +92,11 @@
   border-radius: 4px;
   background: var(--ui-ink-pill);
 }
+@media (max-width: 480px) {
+  .more {
+    padding-left: 14px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .head > svg {
     transition: none;
