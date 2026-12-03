@@ -52,6 +52,7 @@ export function WorkspacePanelContainer({
       setTab={(next) => navigate("tab", next)}
       {...panelQueryState(data)}
       fixes={edits.fixes}
+      appliedCount={edits.appliedFixIds.length}
       bonus={edits.bonus}
       ats={data.ats.data}
       atsError={data.ats.error}
@@ -63,6 +64,7 @@ export function WorkspacePanelContainer({
       onApply={edits.applyFix}
       onAddSkill={edits.addSkill}
       onExport={onExport}
+      onOpenReport={() => navigate("view", "report")}
       onGrammar={edits.onGrammar}
       onShow={(anchorId, section) => showAnchor(navigate, anchorId, section)}
       retryReport={() => void data.results.refetch()}

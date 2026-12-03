@@ -9,11 +9,13 @@ export function PanelContent(props: WorkspacePanelProps) {
     return (
       <ReportPane
         scores={props.scores}
+        fileName={props.fileName}
         error={props.reportError}
         retry={props.retryReport}
         fixCount={props.fixes.length}
         bonus={props.bonus}
         openFixes={() => props.setTab("fixes")}
+        openReport={props.onOpenReport}
       />
     );
   }
@@ -21,6 +23,8 @@ export function PanelContent(props: WorkspacePanelProps) {
     return (
       <FixesPane
         fixes={props.fixes}
+        appliedCount={props.appliedCount}
+        bonus={props.bonus}
         error={props.fixesError}
         loading={props.fixesLoading}
         retry={props.retryFixes}

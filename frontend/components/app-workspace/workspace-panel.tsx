@@ -1,16 +1,13 @@
 "use client";
 
-import { useRef } from "react";
 import type { ScoreResult } from "@/lib/types";
 import type { WorkspaceFix } from "@/lib/app-workspace/fixes";
 import type { AtsData } from "@/lib/app-api/ats.types";
 import type { GrammarData } from "@/lib/app-api/grammar.types";
 import type { VersionData } from "@/lib/app-api/history.types";
-import { useAppWorkspaceScrollAssist } from "@/hooks/use-app-workspace-scroll-assist";
-import { PanelTabs } from "./panel-tabs";
+import { SidebarRail } from "./sidebar/sidebar-rail";
 import { PanelContent } from "./panel-content";
-import { ScrollMore } from "./scroll-more";
-import styles from "./workspace-styles";
+import styles from "./sidebar/sidebar.module.css";
 
 export type WorkspaceTab =
   | "report"
@@ -30,6 +27,7 @@ export interface WorkspacePanelProps {
   fixesError?: boolean;
   fixesLoading?: boolean;
   fixes: WorkspaceFix[];
+  appliedCount: number;
   bonus: number;
   ats?: AtsData;
   atsError?: Error | null;
@@ -46,6 +44,7 @@ export interface WorkspacePanelProps {
   ) => boolean;
   onAddSkill: (skill: string) => boolean;
   onExport: () => void;
+  onOpenReport: () => void;
   onGrammar: (id: string, action: "accept" | "ignore") => Promise<void>;
   onShow: (anchorId: string, section?: string) => void;
   retryReport?: () => void;
@@ -56,30 +55,25 @@ export interface WorkspacePanelProps {
 }
 
 export function WorkspacePanel(props: WorkspacePanelProps) {
-  const body = useRef<HTMLDivElement>(null);
-  const scroll = useAppWorkspaceScrollAssist(body, props.tab);
   const grammarCount = (props.grammar?.notes ?? []).filter(
     (note) => !props.resolvedGrammar.has(note.id),
   ).length;
   return (
-    <aside className={styles.panel}>
-      <PanelTabs
+    <aside className={styles.sheet}>
+      <div
+        className={styles.content}
+        role="tabpanel"
+        id={`pane-${props.tab}`}
+        aria-labelledby={`tab-${props.tab}`}
+      >
+        <PanelContent {...props} />
+      </div>
+      <SidebarRail
         tab={props.tab}
         setTab={props.setTab}
         fixCount={props.fixes.length}
         grammarCount={grammarCount}
       />
-      <div
-        className={styles.body}
-        ref={body}
-        role="tabpanel"
-        id={`pane-${props.tab}`}
-        aria-labelledby={`tab-${props.tab}`}
-        tabIndex={0}
-      >
-        <PanelContent {...props} />
-      </div>
-      <ScrollMore visible={scroll.hasMore} onClick={scroll.scrollMore} />
     </aside>
   );
 }
