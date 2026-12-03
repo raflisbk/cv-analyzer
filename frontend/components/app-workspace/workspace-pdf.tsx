@@ -1,11 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useQuery } from "@tanstack/react-query";
 import { useT } from "@/components/i18n/i18n-provider";
-import { useAppWorkspacePdfWidth } from "@/hooks/use-app-workspace-pdf-width";
 import { useAppWorkspacePdfUrl } from "@/hooks/use-app-workspace-pdf-url";
+import { getWorkspaceHydration } from "@/lib/app-api/workspace";
 import { PdfViewerSkeleton } from "./pdf/pdf-viewer-skeleton";
-import styles from "./workspace-styles";
+import styles from "./pdf/pdf-view.module.css";
 
 const PdfViewer = dynamic(
   () =>
@@ -18,24 +19,35 @@ const PdfViewer = dynamic(
 export function WorkspacePdf({
   jobId,
   file,
+  panelOpen,
+  onTogglePanel,
 }: {
   jobId: string;
   file: Blob | null;
+  panelOpen?: boolean;
+  onTogglePanel?: () => void;
 }) {
   const { t } = useT();
-  const { pdfRef, pageWidth } = useAppWorkspacePdfWidth("pdf");
   const url = useAppWorkspacePdfUrl(file);
+  const hydration = useQuery({
+    queryKey: ["app-workspace", jobId],
+    queryFn: () => getWorkspaceHydration(jobId),
+  }).data;
   return (
-    <div
-      ref={pdfRef}
-      className={styles.frame}
-      aria-label={t("appWorkspace.pdf.label")}
-    >
+    <section className={styles.view} aria-label={t("appWorkspace.pdf.label")}>
       {url ? (
-        <PdfViewer url={url} containerWidth={pageWidth} jobId={jobId} />
+        <PdfViewer
+          url={url}
+          jobId={jobId}
+          source={hydration?.document.source_text ?? ""}
+          anchors={hydration?.suggestion_anchors ?? []}
+          suggestions={hydration?.analysis.suggestions ?? []}
+          panelOpen={panelOpen}
+          onTogglePanel={onTogglePanel}
+        />
       ) : (
         <PdfViewerSkeleton />
       )}
-    </div>
+    </section>
   );
 }

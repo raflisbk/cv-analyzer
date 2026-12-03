@@ -1,0 +1,165 @@
+.view {
+  composes: tokens from "../../app-ui/tokens.module.css";
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  font-family: var(--ui-body);
+  color: var(--ui-text);
+}
+.view > * {
+  min-height: 0;
+  min-width: 0;
+}
+.document {
+  display: contents;
+}
+.thumbs {
+  padding: 6px 12px 20px 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  overflow: auto;
+}
+.thumb {
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 1.5px var(--ui-line);
+  cursor: pointer;
+}
+.thumb[aria-current="page"] {
+  box-shadow: 0 0 0 3px var(--ui-red);
+}
+.thumb:focus-visible,
+.controls button:focus-visible,
+.stage:focus-visible {
+  outline: 3px solid var(--ui-red);
+  outline-offset: 2px;
+}
+.stageFrame {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  overflow: hidden;
+  border-radius: 28px 28px 0 0;
+  background: var(--ui-blush-soft);
+}
+.stage {
+  min-height: 0;
+  display: flex;
+  overflow: auto;
+  padding: 20px 20px 84px;
+}
+.pageWrap {
+  position: relative;
+  margin: auto;
+  flex: none;
+  border-radius: 4px;
+  background: #fff;
+  color: #1a0b07;
+  box-shadow: 0 18px 40px -24px #3c0600a6;
+}
+.pageWrap :global(.react-pdf__Page),
+.pageWrap :global(.react-pdf__Page__canvas) {
+  border-radius: 4px;
+}
+.controls {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  translate: -50% 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  max-width: calc(100% - 24px);
+  border-radius: 999px;
+  background: var(--ui-surface);
+  box-shadow:
+    0 0 0 1.5px var(--ui-line),
+    0 14px 30px -18px #3c060080;
+}
+.controls button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ui-text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.controls button:hover:not(:disabled),
+.controls button[aria-pressed="true"] {
+  background: var(--ui-blush);
+}
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.controls svg {
+  width: 18px;
+  height: 18px;
+}
+.controls span {
+  min-width: 56px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.controls hr {
+  width: 1.5px;
+  height: 20px;
+  margin: 0 4px;
+  border: 0;
+  background: var(--ui-line);
+}
+.message {
+  grid-column: 1 / -1;
+  margin: auto;
+  max-width: 280px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ui-muted);
+}
+.skeleton {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  align-content: center;
+  border-radius: 28px 28px 0 0;
+  background: var(--ui-blush-soft);
+}
+.skeleton > div {
+  height: min(70vh, 640px);
+  aspect-ratio: 210 / 297;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 18px 40px -24px #3c0600a6;
+}
+@media (max-width: 760px) {
+  .view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .thumbs {
+    display: none;
+  }
+  .stageFrame {
+    border-radius: 22px;
+  }
+  .stage {
+    padding: 12px 12px 76px;
+  }
+}
