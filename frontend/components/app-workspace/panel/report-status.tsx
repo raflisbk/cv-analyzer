@@ -1,5 +1,6 @@
 import { useT } from "@/components/i18n/i18n-provider";
 import LoadingSkeleton from "@/components/app-shell/loading-skeleton";
+import { PaneError } from "../sidebar/pane-error";
 
 export function ReportStatus({
   error,
@@ -10,12 +11,7 @@ export function ReportStatus({
 }) {
   const { t } = useT();
   return error ? (
-    <div role="alert">
-      {t("appWorkspacePanel.report.error")}{" "}
-      <button type="button" onClick={retry}>
-        {t("appWorkspacePanel.retry")}
-      </button>
-    </div>
+    <PaneError message={t("appWorkspacePanel.report.error")} retry={retry} />
   ) : (
     <LoadingSkeleton label={t("appWorkspacePanel.report.processing")} />
   );
