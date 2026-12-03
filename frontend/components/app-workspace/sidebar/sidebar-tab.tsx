@@ -38,7 +38,7 @@ export function SidebarTab({
       onClick={onSelect}
       onKeyDown={onKeyDown}
     >
-      <Image src={icon} alt="" width={38} height={38} />
+      <Image src={icon} alt="" width={38} height={38} unoptimized />
       {label}
       {count > 0 && (
         <span className={styles.badge} aria-hidden="true">

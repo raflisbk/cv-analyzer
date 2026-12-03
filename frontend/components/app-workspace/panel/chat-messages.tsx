@@ -16,7 +16,13 @@ export function ChatMessages({ messages, onApply, onShow }: Props) {
   if (!messages.length) {
     return (
       <div className={styles.say}>
-        <Image src="/app/icons/chat.webp" alt="" width={84} height={84} />
+        <Image
+          src="/app/icons/chat.webp"
+          alt=""
+          width={84}
+          height={84}
+          unoptimized
+        />
         <p className={styles.bubble}>{t("appWorkspacePanel.chat.empty")}</p>
       </div>
     );
