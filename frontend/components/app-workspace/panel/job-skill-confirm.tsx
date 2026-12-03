@@ -1,5 +1,7 @@
 import { useT } from "@/components/i18n/i18n-provider";
-import styles from "../workspace-styles";
+import { Card } from "@/components/app-ui/card";
+import { Pill } from "@/components/app-ui/pill";
+import pane from "../sidebar/pane.module.css";
 
 export function JobSkillConfirm({
   skill,
@@ -12,25 +14,17 @@ export function JobSkillConfirm({
 }) {
   const { t } = useT();
   return (
-    <div className={styles.card}>
+    <Card tone="blush" className={pane.ink}>
       <strong>{t("appWorkspacePanel.match.confirmTitle", { skill })}</strong>
-      <p>{t("appWorkspacePanel.match.confirmBody")}</p>
-      <div className={styles.row}>
-        <button
-          type="button"
-          className={`${styles.pill} ${styles.punk}`}
-          onClick={onConfirm}
-        >
+      <p className={pane.muted}>{t("appWorkspacePanel.match.confirmBody")}</p>
+      <div className={pane.actions}>
+        <Pill variant="ink" size="sm" onClick={onConfirm}>
           {t("appWorkspacePanel.match.confirmYes")}
-        </button>
-        <button
-          type="button"
-          className={`${styles.pill} ${styles.snow}`}
-          onClick={onCancel}
-        >
+        </Pill>
+        <Pill size="sm" onClick={onCancel}>
           {t("appWorkspacePanel.match.cancel")}
-        </button>
+        </Pill>
       </div>
-    </div>
+    </Card>
   );
 }
