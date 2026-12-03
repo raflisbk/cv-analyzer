@@ -1,5 +1,5 @@
 import { useT } from "@/components/i18n/i18n-provider";
-import styles from "../workspace-styles";
+import styles from "../sidebar/pane.module.css";
 
 export function FixNumberField({
   value,
@@ -10,7 +10,7 @@ export function FixNumberField({
 }) {
   const { t } = useT();
   return (
-    <label>
+    <label className={styles.label}>
       {t("appWorkspacePanel.fixes.enterNumber")}
       <input
         className={styles.input}

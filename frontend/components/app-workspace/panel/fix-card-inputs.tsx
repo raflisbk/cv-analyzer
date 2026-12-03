@@ -1,7 +1,7 @@
 import { useT } from "@/components/i18n/i18n-provider";
 import { resolveFixQuestion } from "@/lib/app-workspace/fix-questions";
 import type { FixInput } from "@/lib/app-workspace/fixes";
-import styles from "../workspace-styles";
+import styles from "../sidebar/pane.module.css";
 
 export function FixCardInputs({
   inputs,
@@ -20,7 +20,7 @@ export function FixCardInputs({
       {inputs.map((input) => {
         const { token } = input;
         return (
-          <label key={token}>
+          <label key={token} className={styles.label}>
             {resolveFixQuestion(input, t)}
             <input
               className={styles.input}
