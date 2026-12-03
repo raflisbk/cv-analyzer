@@ -1,68 +1,61 @@
 import { useT } from "@/components/i18n/i18n-provider";
-import HelpButton from "@/components/pathy/help-button";
+import { Pill } from "@/components/app-ui/pill";
 import type { ScoreResult } from "@/lib/types";
-import { ScoreBar } from "../score-bar";
+import { PaneFrame } from "../sidebar/pane-frame";
 import { ReportChecks } from "./report-checks";
 import { ReportStatus } from "./report-status";
-import styles from "../workspace-styles";
+import { ReportSummary } from "./report-summary";
 
 interface Props {
   scores: ScoreResult | null | undefined;
+  fileName: string;
   error?: boolean;
   retry?: () => void;
   openFixes: () => void;
+  openReport: () => void;
   fixCount: number;
   bonus: number;
 }
 
 export function ReportPane({
   scores,
+  fileName,
   error,
   retry,
   openFixes,
+  openReport,
   fixCount,
   bonus,
 }: Props) {
   const { t } = useT();
-  if (!scores || error) {
-    return <ReportStatus error={error} retry={retry} />;
-  }
-  return (
-    <div className={styles.pane}>
-      <div className={styles.row}>
-        <span className={styles.eyebrow}>
-          {t("appWorkspacePanel.report.overall")}
-        </span>
-        <HelpButton helpKey="paneReport" />
-      </div>
-      <h2 className={styles.big}>
-        {Math.min(100, scores.overall + bonus)}{" "}
-        <small>{t("appWorkspacePanel.report.ofHundred")}</small>
-      </h2>
-      <ScoreBar
-        label={t("appWorkspacePanel.report.impact")}
-        score={scores.impact}
-      />
-      <ScoreBar
-        label={t("appWorkspacePanel.report.clarity")}
-        score={scores.clarity}
-      />
-      <ScoreBar
-        label={t("appWorkspacePanel.report.relevance")}
-        score={scores.relevance}
-      />
-      <ScoreBar
-        label={t("appWorkspacePanel.report.completeness")}
-        score={scores.completeness}
-      />
-      <ReportChecks fixCount={fixCount} />
-      <button
-        type="button"
-        className={`${styles.pill} ${styles.punk}`}
-        onClick={openFixes}
-      >
+  const ready = Boolean(scores) && !error;
+  const footer = ready ? (
+    <>
+      <Pill variant="ink" onClick={openFixes}>
         {t("appWorkspacePanel.report.review", { count: fixCount })}
-      </button>
-    </div>
+      </Pill>
+      <Pill onClick={openReport}>
+        {t("appWorkspacePanel.sidebar.report.full")}
+      </Pill>
+    </>
+  ) : undefined;
+  return (
+    <PaneFrame
+      title={t("appWorkspace.tabs.report")}
+      subtitle={t("appWorkspacePanel.sidebar.report.subtitle", {
+        file: fileName,
+      })}
+      help="paneReport"
+      footer={footer}
+    >
+      {scores && !error ? (
+        <>
+          <ReportSummary scores={scores} bonus={bonus} />
+          <ReportChecks fixCount={fixCount} />
+        </>
+      ) : (
+        <ReportStatus error={error} retry={retry} />
+      )}
+    </PaneFrame>
   );
 }
