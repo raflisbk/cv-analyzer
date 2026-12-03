@@ -1,3 +1,4 @@
+import asyncio
 import uuid
 from datetime import UTC, datetime
 
@@ -52,8 +53,11 @@ async def upload_file(
             mime_type=file_info["mime_type"],
         )
 
-        file_id = storage_service.upload_file(
-            content=content, original_filename=file.filename, metadata=file_info
+        file_id = await asyncio.to_thread(
+            storage_service.upload_file,
+            content=content,
+            original_filename=file.filename,
+            metadata=file_info,
         )
 
         job = Job(
