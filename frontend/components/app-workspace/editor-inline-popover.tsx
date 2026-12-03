@@ -1,7 +1,13 @@
+"use client";
+
 import type { Editor } from "@tiptap/core";
 import { replaceDocumentText } from "@/lib/app-workspace/document-edit";
 import type { useAppWorkspaceHighlight } from "@/hooks/use-app-workspace-highlight";
-import { InlineEditPopover } from "./inline-edit-popover";
+import { AskPathy, askPathyKey } from "./ask-pathy/ask-pathy";
+
+function hasLiveSelection() {
+  return !window.getSelection()?.isCollapsed;
+}
 
 export function EditorInlinePopover({
   jobId,
@@ -17,18 +23,17 @@ export function EditorInlinePopover({
   if (!highlight.selectedText || !highlight.rect) {
     return null;
   }
+  const target = { text: highlight.selectedText, rect: highlight.rect };
   return (
-    <InlineEditPopover
+    <AskPathy
+      key={askPathyKey(target)}
       jobId={jobId}
-      selectedText={highlight.selectedText}
       source={source}
-      rect={highlight.rect}
+      target={target}
+      startOpen={!hasLiveSelection()}
+      onApply={(text) => replaceDocumentText(editor, target.text, text)}
       onClose={highlight.close}
-      onApply={(text) => {
-        if (replaceDocumentText(editor, highlight.selectedText, text)) {
-          highlight.close();
-        }
-      }}
+      returnFocus={() => editor?.commands.focus()}
     />
   );
 }
