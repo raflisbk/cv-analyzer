@@ -1,6 +1,6 @@
 import { useT } from "@/components/i18n/i18n-provider";
 import type { GrammarData } from "@/lib/app-api/grammar.types";
-import styles from "../workspace-styles";
+import pane from "../sidebar/pane.module.css";
 
 export type GrammarFilter = "all" | "spelling" | "grammar" | "style";
 export function GrammarFilters({
@@ -14,13 +14,16 @@ export function GrammarFilters({
 }) {
   const { t } = useT();
   return (
-    <div className={styles.row}>
+    <div
+      className={pane.seg}
+      role="group"
+      aria-label={t("appWorkspace.tabs.grammar")}
+    >
       {(["all", "spelling", "grammar", "style"] as const).map((item) => (
         <button
           key={item}
           type="button"
           aria-pressed={filter === item}
-          className={styles.filter}
           onClick={() => setFilter(item)}
         >
           {t(`appWorkspacePanel.grammar.${item}`)}{" "}
