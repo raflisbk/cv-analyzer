@@ -1,34 +1,24 @@
 import { useT } from "@/components/i18n/i18n-provider";
-import styles from "../workspace-styles";
+import pane from "../sidebar/pane.module.css";
 
 export function JobMatchForm({
   description,
   setDescription,
-  runMatch,
 }: {
   description: string;
   setDescription: (value: string) => void;
-  runMatch: () => void;
 }) {
   const { t } = useT();
   return (
-    <>
-      <label htmlFor="job-description">
-        {t("appWorkspacePanel.match.description")}
-      </label>
+    <label className={pane.label} htmlFor="job-description">
+      {t("appWorkspacePanel.match.description")}
       <textarea
         id="job-description"
-        className={styles.textarea}
+        className={pane.input}
+        rows={10}
         value={description}
         onChange={(event) => setDescription(event.target.value)}
       />
-      <button
-        type="button"
-        className={`${styles.pill} ${styles.punk}`}
-        onClick={runMatch}
-      >
-        {t("appWorkspacePanel.match.run")}
-      </button>
-    </>
+    </label>
   );
 }

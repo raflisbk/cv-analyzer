@@ -1,8 +1,12 @@
 import { useT } from "@/components/i18n/i18n-provider";
+import { Pill } from "@/components/app-ui/pill";
 import type { JobMatchData } from "@/lib/app-api/jobmatch.types";
-import styles from "../workspace-styles";
+import { StatusRow } from "../sidebar/status-row";
 
 type Requirement = JobMatchData["requirements"][number];
+
+const tones = { met: "ok", partial: "warn", missing: "bad" } as const;
+
 export function JobRequirement({
   requirement,
   onAdd,
@@ -12,27 +16,18 @@ export function JobRequirement({
 }) {
   const { t } = useT();
   return (
-    <div className={styles.check}>
-      <span className={styles.checkIcon}>
-        {requirement.status === "met"
-          ? "✓"
-          : requirement.status === "missing"
-            ? "×"
-            : "~"}
-      </span>
-      <span>
-        {requirement.label} · {requirement.weight}
-        {requirement.evidence && ` · ${requirement.evidence}`}
-      </span>
-      {requirement.status === "missing" && (
-        <button
-          type="button"
-          className={`${styles.pill} ${styles.snow}`}
-          onClick={() => onAdd(requirement.label)}
-        >
-          {t("appWorkspacePanel.match.add")}
-        </button>
-      )}
-    </div>
+    <StatusRow
+      tone={tones[requirement.status]}
+      end={
+        requirement.status === "missing" && (
+          <Pill size="sm" onClick={() => onAdd(requirement.label)}>
+            {t("appWorkspacePanel.match.add")}
+          </Pill>
+        )
+      }
+    >
+      {requirement.label} · {requirement.weight}
+      {requirement.evidence && ` · ${requirement.evidence}`}
+    </StatusRow>
   );
 }

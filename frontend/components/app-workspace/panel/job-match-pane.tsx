@@ -1,10 +1,13 @@
 "use client";
 
+import { useT } from "@/components/i18n/i18n-provider";
+import { Pill } from "@/components/app-ui/pill";
 import { useAppJobMatch } from "@/hooks/use-app-job-match";
+import { PaneFrame } from "../sidebar/pane-frame";
 import { JobMatchResult } from "./job-match-result";
-import { JobMatchIntro } from "./job-match-intro";
 import { JobMatchForm } from "./job-match-form";
-import styles from "../workspace-styles";
+import { JobMatchActions } from "./job-match-actions";
+import pane from "../sidebar/pane.module.css";
 
 export function JobMatchPane({
   jobId,
@@ -15,20 +18,36 @@ export function JobMatchPane({
   onAdd: (skill: string) => boolean;
   openFixes: () => void;
 }) {
+  const { t } = useT();
   const { description, setDescription, result, error, runMatch } =
     useAppJobMatch(jobId);
+  const run = (
+    <Pill
+      variant={result ? "white" : "ink"}
+      size={result ? "sm" : "md"}
+      onClick={() => void runMatch()}
+    >
+      {t("appWorkspacePanel.match.run")}
+    </Pill>
+  );
   return (
-    <div className={styles.pane}>
-      <JobMatchIntro />
-      <JobMatchForm
-        description={description}
-        setDescription={setDescription}
-        runMatch={() => void runMatch()}
-      />
-      {error && <p role="alert">{error}</p>}
-      {result && (
-        <JobMatchResult result={result} onAdd={onAdd} openFixes={openFixes} />
+    <PaneFrame
+      title={t("appWorkspace.tabs.match")}
+      subtitle={result?.headline ?? t("appWorkspacePanel.match.heading")}
+      help="match"
+      footer={result ? <JobMatchActions openFixes={openFixes} /> : run}
+    >
+      {result && <JobMatchResult result={result} onAdd={onAdd} />}
+      {!result && (
+        <p className={pane.muted}>{t("appWorkspacePanel.match.hint")}</p>
       )}
-    </div>
+      <JobMatchForm description={description} setDescription={setDescription} />
+      {error && (
+        <p className={pane.alert} role="alert">
+          {error}
+        </p>
+      )}
+      {result && <div className={pane.actions}>{run}</div>}
+    </PaneFrame>
   );
 }

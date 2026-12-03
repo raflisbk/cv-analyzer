@@ -5,7 +5,7 @@ import { useT } from "@/components/i18n/i18n-provider";
 import type { JobMatchData } from "@/lib/app-api/jobmatch.types";
 import { JobRequirement } from "./job-requirement";
 import { JobSkillConfirm } from "./job-skill-confirm";
-import styles from "../workspace-styles";
+import pane from "../sidebar/pane.module.css";
 
 export function JobMatchRequirements({
   requirements,
@@ -25,7 +25,7 @@ export function JobMatchRequirements({
   }
   return (
     <>
-      <h3 className={styles.eyebrow}>
+      <h3 className={pane.muted}>
         {t("appWorkspacePanel.match.requirements")}
       </h3>
       {requirements.map((requirement) => (
@@ -42,7 +42,11 @@ export function JobMatchRequirements({
           onCancel={() => setPendingSkill(null)}
         />
       )}
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <p className={pane.alert} role="alert">
+          {error}
+        </p>
+      )}
     </>
   );
 }
