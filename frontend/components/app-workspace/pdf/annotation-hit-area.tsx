@@ -1,272 +1,85 @@
 "use client";
 
-import { useCallback, useRef } from "react";
-import {
-  FloatingPortal,
-  useFloating,
-  shift,
-  offset,
-  flip,
-} from "@floating-ui/react";
+import { useRef } from "react";
 import { useT } from "@/components/i18n/i18n-provider";
-import { AnnotationCardActions } from "./annotation-card-actions";
 import { useWorkspaceV2Store } from "@/lib/stores/workspace-v2-store";
-import {
-  getAnnotationPriorityColor,
-  getSuggestionPriorityLabel,
-} from "@/lib/suggestion-priority";
+import { getAnnotationPriorityColor } from "@/lib/suggestion-priority";
 import type { SuggestionAnchorRecord } from "@/lib/workspace";
+import { AnnotationCard } from "./annotation-card";
+import { AnnotationAppliedPatch } from "./annotation-applied-patch";
+import styles from "./annotation.module.css";
 
-interface AnnotationHitAreaProps {
-  anchor: SuggestionAnchorRecord;
-  scale: number;
-  suggestions: Map<string, { text: string; afterText?: string }>;
-  onApply?: (suggestionId: string) => void;
-  onDismiss?: (suggestionId: string) => void;
+export interface AnnotationText {
+  current: string;
+  suggestion: string;
 }
 
-export function AnnotationHitArea({
-  anchor,
-  scale,
-  suggestions,
-  onApply,
-  onDismiss,
-}: AnnotationHitAreaProps) {
+interface Props {
+  anchor: SuggestionAnchorRecord;
+  scale: number;
+  pageHeight: number;
+  text: AnnotationText;
+}
+
+export function AnnotationHitArea({ anchor, scale, pageHeight, text }: Props) {
   const { t } = useT();
-  const setActiveSuggestionId = useWorkspaceV2Store(
-    (s) => s.setActiveSuggestionId,
-  );
-  const setSuggestionStatus = useWorkspaceV2Store((s) => s.setSuggestionStatus);
-  const suggestionStatuses = useWorkspaceV2Store((s) => s.suggestionStatuses);
-  const activeSuggestionId = useWorkspaceV2Store((s) => s.activeSuggestionId);
-  const viewMode = useWorkspaceV2Store((s) => s.viewMode);
-  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const status = suggestionStatuses[anchor.suggestion_id];
-  const isApplied = status === "applied";
-  const isDismissed = status === "dismissed";
-
-  const isOriginalMode = viewMode === "original";
-  const showHighlight = !isApplied && !isOriginalMode;
-  const showPatch = isApplied && !isOriginalMode;
-
-  const shouldShowCard =
-    activeSuggestionId === anchor.suggestion_id && !isOriginalMode;
-
+  const hitRef = useRef<HTMLButtonElement>(null);
+  const id = anchor.suggestion_id;
+  const status = useWorkspaceV2Store((s) => s.suggestionStatuses[id]);
+  const active = useWorkspaceV2Store((s) => s.activeSuggestionId === id);
+  const setActive = useWorkspaceV2Store((s) => s.setActiveSuggestionId);
+  const setStatus = useWorkspaceV2Store((s) => s.setSuggestionStatus);
+  const original = useWorkspaceV2Store((s) => s.viewMode === "original");
+  if (original || status === "dismissed") {
+    return null;
+  }
   const color = getAnnotationPriorityColor(anchor.priority);
-  const cssRect = {
+  const box = {
     left: anchor.rect.x * scale,
     top: anchor.rect.y * scale,
     width: anchor.rect.w * scale,
     height: anchor.rect.h * scale,
   };
-
-  const suggestion = suggestions.get(anchor.suggestion_id);
-  const suggestionText =
-    suggestion?.afterText || suggestion?.text || anchor.text_anchor;
-
-  const { refs, floatingStyles } = useFloating({
-    placement: "top",
-    middleware: [
-      offset(10),
-      shift({ padding: 10 }),
-      flip({
-        fallbackPlacements: ["bottom", "left", "right"],
-      }),
-    ],
-  });
-
-  const handleMouseEnter = useCallback(() => {
-    setActiveSuggestionId(anchor.suggestion_id);
-  }, [anchor.suggestion_id, setActiveSuggestionId]);
-
-  const handleMouseLeave = useCallback(() => {
-    if (hoverTimerRef.current) {
-      clearTimeout(hoverTimerRef.current);
-    }
-    hoverTimerRef.current = setTimeout(() => {
-      setActiveSuggestionId(null);
-    }, 100);
-  }, [setActiveSuggestionId]);
-
+  if (status === "applied") {
+    return <AnnotationAppliedPatch box={box} text={text.suggestion} />;
+  }
+  const below = anchor.rect.y < pageHeight * 0.55;
+  const resolve = (next: "applied" | "dismissed") => {
+    setStatus(id, next);
+    setActive(null);
+  };
   return (
     <>
-      {showHighlight && (
-        <div
-          style={{
-            position: "absolute",
-            left: cssRect.left,
-            top: cssRect.top,
-            width: cssRect.width,
-            height: cssRect.height,
-            zIndex: 2,
-            background: color.bg,
-            borderBottom: `2px solid ${color.border}`,
-            borderRadius: "2px",
-            opacity: isDismissed ? 0.0 : 1.0,
-            transition: "opacity 200ms ease",
-            pointerEvents: "none",
-          }}
-          aria-hidden="true"
-          data-suggestion-id={anchor.suggestion_id}
+      <button
+        ref={hitRef}
+        type="button"
+        className={styles.hit}
+        data-suggestion-id={id}
+        aria-expanded={active}
+        aria-label={t("appWorkspace.pdf.suggestion", {
+          text: text.suggestion.slice(0, 60),
+        })}
+        style={{
+          ...box,
+          background: color.bg,
+          borderBottom: `2px solid ${color.border}`,
+        }}
+        onClick={() => setActive(id)}
+      />
+      {active && (
+        <AnnotationCard
+          current={text.current}
+          suggestion={text.suggestion}
+          placement={
+            below
+              ? { top: box.top + box.height + 10 }
+              : { bottom: (pageHeight - anchor.rect.y) * scale + 10 }
+          }
+          apply={() => resolve("applied")}
+          dismiss={() => resolve("dismissed")}
+          close={() => setActive(null)}
+          returnFocus={() => hitRef.current?.focus()}
         />
-      )}
-
-      {showPatch && (
-        <div
-          style={{
-            position: "absolute",
-            left: cssRect.left,
-            minHeight: cssRect.height + 4,
-            zIndex: 10,
-            background: "#ffffff",
-            padding: "2px 4px",
-            color: "#111111",
-            fontFamily: "var(--font-sans), sans-serif",
-            lineHeight: "1.4",
-            boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
-            borderRadius: "3px",
-            pointerEvents: "none",
-            transformOrigin: "top left",
-          }}
-          aria-hidden="true"
-        >
-          {suggestionText}
-        </div>
-      )}
-
-      {!isOriginalMode && (
-        <div
-          ref={refs.setReference}
-          data-suggestion-id={anchor.suggestion_id}
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
-          style={{
-            position: "absolute",
-            left: cssRect.left,
-            top: cssRect.top,
-            width: cssRect.width,
-            height: cssRect.height,
-            zIndex: 3,
-            cursor: isApplied || isDismissed ? "default" : "pointer",
-            opacity: showHighlight ? 1.0 : 0.0,
-            transition: "opacity 200ms ease",
-            pointerEvents: isApplied || isDismissed ? "none" : "auto",
-          }}
-          aria-label={t("appWorkspace.pdf.suggestion", {
-            text: suggestionText.slice(0, 60),
-          })}
-        />
-      )}
-
-      {shouldShowCard && (
-        <FloatingPortal>
-          <div
-            ref={refs.setFloating}
-            style={{
-              ...floatingStyles,
-              zIndex: 9999,
-              borderRadius: 8,
-              background: "var(--app-popover)",
-              border: `1px solid ${color.border}`,
-              padding: "14px 18px",
-              boxShadow: "0 6px 20px rgba(0,0,0,0.2)",
-              minWidth: 260,
-              maxWidth: 320,
-              color: "var(--app-popover-ink)",
-            }}
-          >
-            <div style={{ marginBottom: "12px" }}>
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "8px",
-                  marginBottom: "6px",
-                }}
-              >
-                <span
-                  className="text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded"
-                  style={{
-                    background: color.bg,
-                    color: color.text,
-                  }}
-                >
-                  {getSuggestionPriorityLabel(anchor.priority)}
-                </span>
-                <span
-                  className="text-[11px] font-medium"
-                  style={{ color: "var(--app-popover-ink)", opacity: 0.7 }}
-                >
-                  {anchor.section}
-                </span>
-              </div>
-            </div>
-
-            <p
-              className="text-[13px] leading-snug"
-              style={{
-                color: "var(--app-popover-ink)",
-                marginBottom: suggestion?.text ? "10px" : "16px",
-                lineHeight: "1.5",
-                fontWeight: "500",
-              }}
-            >
-              {suggestionText}
-            </p>
-
-            {suggestion?.text && suggestion.text !== suggestionText && (
-              <div
-                style={{
-                  background: "var(--app-popover-line)",
-                  padding: "8px 10px",
-                  borderRadius: "6px",
-                  marginBottom: "12px",
-                  borderTop: `2px solid ${color.border}`,
-                }}
-              >
-                <p
-                  className="text-[10px] mb-1"
-                  style={{
-                    margin: "0 0 4px 0",
-                    fontWeight: "600",
-                    color: "var(--app-popover-ink)", opacity: 0.7,
-                  }}
-                >
-                  {t("appWorkspace.pdf.current")}
-                </p>
-                <p
-                  className="text-[11px] leading-snug"
-                  style={{
-                    color: "var(--app-popover-ink)", opacity: 0.8,
-                    margin: 0,
-                    fontStyle: "italic",
-                    lineHeight: "1.4",
-                  }}
-                >
-                  {"\u0022"}
-                  {suggestion.text.slice(0, 80)}
-                  {"\u0022"}
-                  {suggestion.text.length > 80 ? "..." : ""}
-                </p>
-              </div>
-            )}
-
-            <AnnotationCardActions
-              accent={color.text}
-              apply={() => {
-                setSuggestionStatus(anchor.suggestion_id, "applied");
-                onApply?.(anchor.suggestion_id);
-                setActiveSuggestionId(null);
-              }}
-              dismiss={() => {
-                setSuggestionStatus(anchor.suggestion_id, "dismissed");
-                onDismiss?.(anchor.suggestion_id);
-                setActiveSuggestionId(null);
-              }}
-            />
-          </div>
-        </FloatingPortal>
       )}
     </>
   );

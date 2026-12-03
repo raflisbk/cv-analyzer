@@ -3,65 +3,55 @@
 import { useMemo } from "react";
 import type { SuggestionAnchorRecord } from "@/lib/workspace";
 import type { SuggestionCard } from "@/lib/types";
-import { AnnotationHitArea } from "./annotation-hit-area";
+import { AnnotationHitArea, type AnnotationText } from "./annotation-hit-area";
 
 interface AnnotationOverlayProps {
   anchors: SuggestionAnchorRecord[];
   pageIndex: number;
-  pageWidth: number;
-  containerWidth: number;
-  scale?: number;
+  pageHeight: number;
+  scale: number;
   suggestions?: SuggestionCard[];
-  onApply?: (suggestionId: string) => void;
-  onDismiss?: (suggestionId: string) => void;
+}
+
+function textsById(suggestions: SuggestionCard[]) {
+  const map = new Map<string, AnnotationText>();
+  for (const card of suggestions) {
+    card.suggestions.forEach((item, index) => {
+      map.set(`${card.section}_${index}_0`, {
+        current: item.originalText ?? "",
+        suggestion: item.afterText || item.explanation || item.text,
+      });
+    });
+  }
+  return map;
 }
 
 export function AnnotationOverlay({
   anchors,
   pageIndex,
-  pageWidth,
-  containerWidth,
-  scale = 1.0,
+  pageHeight,
+  scale,
   suggestions = [],
-  onApply,
-  onDismiss,
 }: AnnotationOverlayProps) {
-  const suggestionsMap = useMemo(() => {
-    const map = new Map<string, { text: string; afterText?: string }>();
-    for (const card of suggestions) {
-      card.suggestions.forEach((item, itemIdx) => {
-        const suggestionId = `${card.section}_${itemIdx}_0`;
-        map.set(suggestionId, {
-          text: item.text,
-          afterText: item.afterText || item.explanation,
-        });
-      });
-    }
-    return map;
-  }, [suggestions]);
-
-  if (!anchors.length || containerWidth === 0 || pageWidth === 0) {
+  const texts = useMemo(() => textsById(suggestions), [suggestions]);
+  if (scale <= 0) {
     return null;
   }
-
-  const pageAnchors = anchors.filter((a) => a.page_index === pageIndex);
-
-  if (!pageAnchors.length) {
-    return null;
-  }
-
-  return (
-    <>
-      {pageAnchors.map((anchor) => (
+  return anchors
+    .filter((anchor) => anchor.page_index === pageIndex)
+    .map((anchor) => {
+      const found = texts.get(anchor.suggestion_id);
+      return (
         <AnnotationHitArea
           key={anchor.suggestion_id}
           anchor={anchor}
           scale={scale}
-          suggestions={suggestionsMap}
-          onApply={onApply}
-          onDismiss={onDismiss}
+          pageHeight={pageHeight}
+          text={{
+            current: found?.current || anchor.text_anchor,
+            suggestion: found?.suggestion || anchor.text_anchor,
+          }}
         />
-      ))}
-    </>
-  );
+      );
+    });
 }
