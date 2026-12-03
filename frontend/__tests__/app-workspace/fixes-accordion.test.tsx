@@ -31,7 +31,7 @@ function header(name: string) {
   return screen.getByRole("button", { name: new RegExp(name) });
 }
 
-it("opens one fix at a time", async () => {
+it("expands and collapses a fix row", async () => {
   const user = userEvent.setup();
   render(<FixesPane fixes={fixes} onApply={() => true} />);
   expect(header("Lead with")).toHaveAttribute("aria-expanded", "false");
@@ -39,11 +39,17 @@ it("opens one fix at a time", async () => {
   await user.click(header("Lead with"));
   expect(header("Lead with")).toHaveAttribute("aria-expanded", "true");
   expect(screen.getByText("Designed the checkout flow")).toBeInTheDocument();
+  await user.click(header("Lead with"));
+  expect(header("Lead with")).toHaveAttribute("aria-expanded", "false");
+});
+
+it("keeps only one fix open at a time", async () => {
+  const user = userEvent.setup();
+  render(<FixesPane fixes={fixes} onApply={() => true} />);
+  await user.click(header("Lead with"));
   await user.click(header("Make the summary"));
   expect(header("Lead with")).toHaveAttribute("aria-expanded", "false");
   expect(header("Make the summary")).toHaveAttribute("aria-expanded", "true");
-  await user.click(header("Make the summary"));
-  expect(header("Make the summary")).toHaveAttribute("aria-expanded", "false");
 });
 
 it("shows the number, points and kind of every fix", () => {
