@@ -1,7 +1,7 @@
 import { useT } from "@/components/i18n/i18n-provider";
 import type { WorkspaceFix, FixInput } from "@/lib/app-workspace/fixes";
 import { fillInputs, fillNumber } from "@/lib/app-workspace/fixes";
-import styles from "../workspace-styles";
+import { Pill } from "@/components/app-ui/pill";
 
 interface Props {
   fix: WorkspaceFix;
@@ -45,24 +45,20 @@ export function FixCardAction({
   };
   if (!fix.after) {
     return (
-      <button
-        type="button"
-        className={`${styles.pill} ${styles.punk}`}
-        onClick={() => onShow(fix.id, fix.section)}
-      >
+      <Pill variant="ink" size="sm" onClick={() => onShow(fix.id, fix.section)}>
         {t("appWorkspacePanel.fixes.editYourself")}
-      </button>
+      </Pill>
     );
   }
   const incomplete = inputs.some(({ token }) => !answers[token]?.trim());
   return (
-    <button
-      type="button"
-      className={`${styles.pill} ${styles.punk}`}
+    <Pill
+      variant="ink"
+      size="sm"
       disabled={incomplete}
       onClick={(event) => apply(event.currentTarget)}
     >
       {t("appWorkspacePanel.fixes.apply")}
-    </button>
+    </Pill>
   );
 }
