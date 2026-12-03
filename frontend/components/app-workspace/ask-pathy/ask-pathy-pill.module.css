@@ -1,0 +1,43 @@
+.pill {
+  composes: tokens from "../../app-ui/tokens.module.css";
+  font-family: var(--ui-body);
+  position: fixed;
+  z-index: 40;
+  transform: translate(-50%, -100%);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 16px 4px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ui-ink);
+  color: var(--ui-snow);
+  font-weight: 700;
+  font-size: 13.5px;
+  box-shadow: 0 14px 30px -18px #3c060080;
+  cursor: pointer;
+}
+:global([data-theme="dark"]) .pill {
+  box-shadow:
+    inset 0 0 0 1.5px #4a2c24,
+    0 14px 30px -18px #000;
+}
+.pill:focus-visible {
+  outline: 3px solid var(--ui-red);
+  outline-offset: 2px;
+}
+.face {
+  width: 30px;
+  height: 35px;
+  margin: -6px 0 -2px;
+  transform: rotate(-6deg);
+  transition: transform 0.2s;
+}
+.pill:hover .face {
+  transform: rotate(4deg) translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .face {
+    transition: none;
+  }
+}
