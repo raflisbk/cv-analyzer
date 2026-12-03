@@ -15,9 +15,12 @@ it("waits for a user number before applying a fix", async () => {
         before: "Led a team.",
         after: "Led [how many?] people.",
         explanation: "Add team size",
-        label: "No number",
+        label: "noNumber",
         points: 3,
       }}
+      index={0}
+      open
+      onToggle={() => {}}
       onApply={onApply}
     />,
   );
@@ -44,13 +47,16 @@ it("asks every backend question before applying the rewrite", async () => {
         before: "Led team",
         after: "Led [team size] people in [timeframe]",
         explanation: "Add scale",
-        label: "No number",
+        label: "noNumber",
         points: 3,
         needsInput: [
           { token: "[team size]", question: "How many people?" },
           { token: "[timeframe]", question: "Over what period?" },
         ],
       }}
+      index={0}
+      open
+      onToggle={() => {}}
       onApply={onApply}
     />,
   );
@@ -82,9 +88,12 @@ it("offers manual editing when the suggestion has no rewrite", async () => {
         before: "Generic summary",
         after: "",
         explanation: "Make the summary specific",
-        label: "Missing section",
+        label: "missingSection",
         points: 1,
       }}
+      index={0}
+      open
+      onToggle={() => {}}
       onApply={onApply}
       onShow={onShow}
     />,

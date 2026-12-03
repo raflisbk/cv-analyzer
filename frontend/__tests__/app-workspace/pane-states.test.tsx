@@ -1,6 +1,7 @@
 import { screen } from "@testing-library/react";
 import { render } from "../i18n/render-with-locale";
 import { expect, it, vi } from "vitest";
+import "./stub-resize-observer";
 import { AtsPane } from "@/components/app-workspace/panel/ats-pane";
 import { GrammarPane } from "@/components/app-workspace/panel/grammar-pane";
 import { HistoryPane } from "@/components/app-workspace/panel/history-pane";
@@ -21,10 +22,12 @@ it("shows a report request failure", () => {
   render(
     <ReportPane
       scores={null}
+      fileName="cv.pdf"
       error
       fixCount={0}
       bonus={0}
       openFixes={() => {}}
+      openReport={() => {}}
     />,
   );
   expect(screen.getByRole("alert")).toHaveTextContent("Report could not load");

@@ -2,7 +2,8 @@ import { useState } from "react";
 import { screen } from "@testing-library/react";
 import { render } from "../i18n/render-with-locale";
 import userEvent from "@testing-library/user-event";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
+import "./stub-resize-observer";
 import { GrammarPane } from "@/components/app-workspace/panel/grammar-pane";
 import type { GrammarData } from "@/lib/app-api/grammar.types";
 
@@ -46,4 +47,68 @@ it("updates the note count and shows the clean state after accepting", async () 
   );
   expect(screen.getByText("Clean copy!")).toBeInTheDocument();
   expect(screen.queryByText("recieve")).not.toBeInTheDocument();
+});
+
+it("ignores a note through its own action", async () => {
+  const user = userEvent.setup();
+  const onResolve = vi.fn(async () => {});
+  render(
+    <GrammarPane data={data} resolved={new Set()} onResolve={onResolve} />,
+  );
+  await user.click(
+    screen.getByRole("button", { name: /Ignore spelling change/ }),
+  );
+  expect(onResolve).toHaveBeenCalledWith("one", "ignore");
+});
+
+it("accepts every spelling and grammar note from the footer", async () => {
+  const user = userEvent.setup();
+  const onResolve = vi.fn(async () => {});
+  const withStyle: GrammarData = {
+    ...data,
+    notes: [
+      ...data.notes,
+      {
+        id: "two",
+        type: "style",
+        location: "Summary",
+        before: "a",
+        after: "b",
+      },
+    ],
+  };
+  render(
+    <GrammarPane data={withStyle} resolved={new Set()} onResolve={onResolve} />,
+  );
+  await user.click(
+    screen.getByRole("button", { name: "Accept all spelling and grammar" }),
+  );
+  expect(onResolve).toHaveBeenCalledTimes(1);
+  expect(onResolve).toHaveBeenCalledWith("one", "accept");
+});
+
+it("filters notes by type", async () => {
+  const user = userEvent.setup();
+  render(<GrammarFixture />);
+  await user.click(screen.getByRole("button", { name: "style 0" }));
+  expect(screen.queryByText("recieve")).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "all 1" }));
+  expect(screen.getByText("recieve")).toBeInTheDocument();
+});
+
+it("reports a failed update", async () => {
+  const user = userEvent.setup();
+  render(
+    <GrammarPane
+      data={data}
+      resolved={new Set()}
+      onResolve={async () => {
+        throw new Error("offline");
+      }}
+    />,
+  );
+  await user.click(
+    screen.getByRole("button", { name: /Accept spelling change/ }),
+  );
+  expect(screen.getByRole("alert")).toHaveTextContent("could not be updated");
 });
