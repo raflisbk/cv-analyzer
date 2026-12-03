@@ -1,7 +1,7 @@
 import { useT } from "@/components/i18n/i18n-provider";
 import type { VersionData } from "@/lib/app-api/history.types";
 import { HistoryVersionCard } from "./history-version-card";
-import styles from "../workspace-styles";
+import pane from "../sidebar/pane.module.css";
 
 export function HistoryTimeline({
   versions,
@@ -15,6 +15,14 @@ export function HistoryTimeline({
   const { t } = useT();
   return (
     <>
+      <section className={pane.box}>
+        <div className={pane.boxHead}>
+          <h3>{t("appWorkspacePanel.history.autosave")}</h3>
+          <span className={pane.muted}>
+            {t("appWorkspacePanel.history.autosaveBody")}
+          </span>
+        </div>
+      </section>
       {versions.length ? (
         versions.map((version) => (
           <HistoryVersionCard
@@ -25,12 +33,8 @@ export function HistoryTimeline({
           />
         ))
       ) : (
-        <p>{t("appWorkspacePanel.history.none")}</p>
+        <p className={pane.box}>{t("appWorkspacePanel.history.none")}</p>
       )}
-      <div className={styles.group}>
-        <strong>{t("appWorkspacePanel.history.autosave")}</strong>
-        <p>{t("appWorkspacePanel.history.autosaveBody")}</p>
-      </div>
     </>
   );
 }

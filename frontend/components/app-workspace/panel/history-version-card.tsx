@@ -1,8 +1,10 @@
 import { useT } from "@/components/i18n/i18n-provider";
+import { Pill } from "@/components/app-ui/pill";
+import { Tag } from "@/components/app-ui/tag";
 import type { VersionData } from "@/lib/app-api/history.types";
 import { versionSummaryText } from "@/lib/app-report/version-summary";
 import { useAppReportFormat } from "@/hooks/use-app-report-format";
-import styles from "../workspace-styles";
+import pane from "../sidebar/pane.module.css";
 
 export function HistoryVersionCard({
   version,
@@ -16,38 +18,30 @@ export function HistoryVersionCard({
   const { t } = useT();
   const { dateTime } = useAppReportFormat();
   return (
-    <article className={styles.group}>
-      <strong>
-        {version.label} · {dateTime(version.at)}
-      </strong>{" "}
-      {version.current && (
-        <span className={styles.eyebrow}>
-          {t("appWorkspacePanel.history.current")}
-        </span>
-      )}
-      <p>
+    <article className={pane.box}>
+      <div className={pane.boxHead}>
+        <h3>
+          {version.label} · {dateTime(version.at)}
+        </h3>
+        {version.current && (
+          <Tag variant="ink">{t("appWorkspacePanel.history.current")}</Tag>
+        )}
+      </div>
+      <p className={pane.muted}>
         {t("appWorkspacePanel.history.score", { score: version.score })}
         {version.delta !== null && ` (+${version.delta})`}.{" "}
         {versionSummaryText(t, version, version.delta)}
       </p>
-      <div className={styles.row}>
-        <button
-          type="button"
-          className={`${styles.pill} ${styles.snow}`}
-          onClick={onCompare}
-        >
+      <div className={pane.actions}>
+        <Pill size="sm" onClick={onCompare}>
           {version.current
             ? t("appWorkspacePanel.history.changes")
             : t("appWorkspacePanel.history.compare")}
-        </button>
+        </Pill>
         {!version.current && (
-          <button
-            type="button"
-            className={`${styles.pill} ${styles.snow}`}
-            onClick={onRestore}
-          >
+          <Pill size="sm" onClick={onRestore}>
             {t("appWorkspacePanel.history.restore")}
-          </button>
+          </Pill>
         )}
       </div>
     </article>
