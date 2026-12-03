@@ -1,3 +1,4 @@
+import asyncio
 import uuid
 from datetime import UTC, datetime
 from io import BytesIO
@@ -99,7 +100,7 @@ async def proxy_job_file(
                 ),
             )
 
-        file_content = storage_service.get_file(job.file_id)
+        file_content = await asyncio.to_thread(storage_service.get_file, job.file_id)
 
         return StreamingResponse(
             BytesIO(file_content),
