@@ -1,10 +1,39 @@
 import { useT } from "@/components/i18n/i18n-provider";
+import { Pill } from "@/components/app-ui/pill";
 import type { AtsData } from "@/lib/app-api/ats.types";
 import LoadingSkeleton from "@/components/app-shell/loading-skeleton";
+import { PaneFrame } from "../sidebar/pane-frame";
+import { PaneError } from "../sidebar/pane-error";
 import { AtsCompat } from "./ats-compat";
 import { AtsChecks } from "./ats-checks";
 import { AtsIntro } from "./ats-intro";
-import styles from "../workspace-styles";
+
+function AtsBody({
+  data,
+  error,
+  retry,
+}: {
+  data?: AtsData;
+  error?: Error | null;
+  retry?: () => void;
+}) {
+  const { t } = useT();
+  if (error) {
+    return (
+      <PaneError message={t("appWorkspacePanel.ats.error")} retry={retry} />
+    );
+  }
+  if (!data) {
+    return <LoadingSkeleton label={t("appWorkspacePanel.ats.loading")} />;
+  }
+  return (
+    <>
+      <AtsIntro data={data} />
+      <AtsChecks data={data} />
+      <AtsCompat data={data} />
+    </>
+  );
+}
 
 export function AtsPane({
   data,
@@ -18,31 +47,21 @@ export function AtsPane({
   onExport: () => void;
 }) {
   const { t } = useT();
-  if (error) {
-    return (
-      <div role="alert">
-        {t("appWorkspacePanel.ats.error")}{" "}
-        <button type="button" onClick={retry}>
-          {t("appWorkspacePanel.retry")}
-        </button>
-      </div>
-    );
-  }
-  if (!data) {
-    return <LoadingSkeleton label={t("appWorkspacePanel.ats.loading")} />;
-  }
   return (
-    <div className={styles.pane}>
-      <AtsIntro score={data.score} summary={data.summary} />
-      <AtsCompat data={data} />
-      <AtsChecks data={data} />
-      <button
-        type="button"
-        className={`${styles.pill} ${styles.punk}`}
-        onClick={onExport}
-      >
-        {t("appWorkspacePanel.ats.switch")}
-      </button>
-    </div>
+    <PaneFrame
+      title={t("appWorkspace.tabs.ats")}
+      subtitle={t("appWorkspacePanel.sidebar.ats.subtitle")}
+      help="ats"
+      footer={
+        data &&
+        !error && (
+          <Pill variant="ink" onClick={onExport}>
+            {t("appWorkspacePanel.ats.switch")}
+          </Pill>
+        )
+      }
+    >
+      <AtsBody data={data} error={error} retry={retry} />
+    </PaneFrame>
   );
 }
