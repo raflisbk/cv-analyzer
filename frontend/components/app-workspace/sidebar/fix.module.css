@@ -55,6 +55,9 @@
   margin-top: 5px;
   flex-wrap: wrap;
 }
+.tags > * {
+  white-space: normal;
+}
 .more {
   padding: 0 14px 14px 56px;
   display: grid;
