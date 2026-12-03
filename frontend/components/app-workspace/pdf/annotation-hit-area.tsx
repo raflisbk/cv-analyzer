@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { useT } from "@/components/i18n/i18n-provider";
 import { useWorkspaceV2Store } from "@/lib/stores/workspace-v2-store";
-import { getAnnotationPriorityColor } from "@/lib/suggestion-priority";
 import type { SuggestionAnchorRecord } from "@/lib/workspace";
 import { AnnotationCard } from "./annotation-card";
 import { AnnotationAppliedPatch } from "./annotation-applied-patch";
@@ -33,7 +32,6 @@ export function AnnotationHitArea({ anchor, scale, pageHeight, text }: Props) {
   if (original || status === "dismissed") {
     return null;
   }
-  const color = getAnnotationPriorityColor(anchor.priority);
   const box = {
     left: anchor.rect.x * scale,
     top: anchor.rect.y * scale,
@@ -59,11 +57,7 @@ export function AnnotationHitArea({ anchor, scale, pageHeight, text }: Props) {
         aria-label={t("appWorkspace.pdf.suggestion", {
           text: text.suggestion.slice(0, 60),
         })}
-        style={{
-          ...box,
-          background: color.bg,
-          borderBottom: `2px solid ${color.border}`,
-        }}
+        style={box}
         onClick={() => setActive(id)}
       />
       {active && (

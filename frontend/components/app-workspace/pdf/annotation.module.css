@@ -3,8 +3,18 @@
   z-index: 3;
   padding: 0;
   border: 0;
-  background: transparent;
+  border-radius: 2px;
+  background: linear-gradient(
+    transparent 55%,
+    #f2ff00 55%,
+    #f2ff00 96%,
+    transparent 96%
+  );
+  mix-blend-mode: multiply;
   cursor: pointer;
+}
+.hit[aria-expanded="true"] {
+  background: #f2ff00;
 }
 .hit:focus-visible {
   outline: 3px solid #f42902;
@@ -13,8 +23,10 @@
 .card {
   composes: tokens from "../../app-ui/tokens.module.css";
   position: absolute;
-  left: 4%;
-  right: 4%;
+  left: 50%;
+  translate: -50% 0;
+  width: max(92%, 300px);
+  max-width: calc(100vw - 32px);
   z-index: 12;
   display: grid;
   gap: 10px;
