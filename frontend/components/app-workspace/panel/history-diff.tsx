@@ -1,6 +1,6 @@
 import { useT } from "@/components/i18n/i18n-provider";
 import type { VersionDiffResult } from "@/lib/app-api/history.types";
-import styles from "../workspace-styles";
+import pane from "../sidebar/pane.module.css";
 
 export function HistoryDiff({ diff }: { diff: VersionDiffResult | null }) {
   const { t } = useT();
@@ -9,15 +9,14 @@ export function HistoryDiff({ diff }: { diff: VersionDiffResult | null }) {
   }
   const changes = Array.isArray(diff) ? diff : [diff];
   return (
-    <section>
-      <h3 className={styles.eyebrow}>
-        {t("appWorkspacePanel.history.diffTitle")}
-      </h3>
+    <section className={pane.box}>
+      <h3>{t("appWorkspacePanel.history.diffTitle")}</h3>
       {changes.map((change, index) => (
-        <div className={styles.card} key={index}>
-          <s>{change.before}</s>
+        <p key={index}>
+          <s className={pane.strike}>{change.before}</s>
+          <br />
           <strong>{change.after}</strong>
-        </div>
+        </p>
       ))}
     </section>
   );

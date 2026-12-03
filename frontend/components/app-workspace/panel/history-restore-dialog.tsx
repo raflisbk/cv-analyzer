@@ -1,8 +1,10 @@
 "use client";
 
 import { useT } from "@/components/i18n/i18n-provider";
+import { Card } from "@/components/app-ui/card";
+import { Pill } from "@/components/app-ui/pill";
 import { useAppWorkspaceFocusTrap } from "@/hooks/use-app-workspace-focus-trap";
-import styles from "../workspace-styles";
+import pane from "../sidebar/pane.module.css";
 
 export function HistoryRestoreDialog({
   versionId,
@@ -20,31 +22,30 @@ export function HistoryRestoreDialog({
   return (
     <div
       ref={dialogRef}
-      className={styles.card}
       role="dialog"
       aria-label={t("appWorkspacePanel.history.restoreLabel")}
     >
-      <p>{t("appWorkspacePanel.history.restoreBody", { id: versionId })}</p>
-      <div className={styles.row}>
-        <button
-          type="button"
-          className={`${styles.pill} ${styles.snow}`}
-          disabled={restoring}
-          onClick={onCancel}
-        >
-          {t("appWorkspacePanel.history.cancel")}
-        </button>
-        <button
-          type="button"
-          className={`${styles.pill} ${styles.punk}`}
-          disabled={restoring}
-          onClick={onRestore}
-        >
-          {restoring
-            ? t("appWorkspacePanel.history.restoring")
-            : t("appWorkspacePanel.history.restoreAction")}
-        </button>
-      </div>
+      <Card tone="blush" className={pane.ink}>
+        <strong>{t("appWorkspacePanel.history.restoreLabel")}</strong>
+        <p className={pane.muted}>
+          {t("appWorkspacePanel.history.restoreBody", { id: versionId })}
+        </p>
+        <div className={pane.actions}>
+          <Pill
+            variant="ink"
+            size="sm"
+            disabled={restoring}
+            onClick={onRestore}
+          >
+            {restoring
+              ? t("appWorkspacePanel.history.restoring")
+              : t("appWorkspacePanel.history.restoreAction")}
+          </Pill>
+          <Pill size="sm" disabled={restoring} onClick={onCancel}>
+            {t("appWorkspacePanel.history.cancel")}
+          </Pill>
+        </div>
+      </Card>
     </div>
   );
 }
