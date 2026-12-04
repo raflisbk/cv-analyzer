@@ -105,8 +105,8 @@
 <!-- CV Sections -->
 {% if cv_document.sections %}
   {% for section in cv_document.sections %}
-    {% set section_title = section.title if section.title is defined else section['title'] %}
-    {% set section_items = section.items if section.items is defined else section.get('items', []) %}
+    {% set section_title = section.get('title', '') %}
+    {% set section_items = section.get('items') or [] %}
     <div class="section-content">
       <h2>{{ section_title }}</h2>
       {% for item in section_items %}
@@ -117,9 +117,9 @@
       {% if cv_document.suggestions %}
         {% set section_suggestions = [] %}
         {% for suggestion_group in cv_document.suggestions %}
-          {% set sg_section = suggestion_group.section if suggestion_group.section is defined else suggestion_group.get('section', '') %}
+          {% set sg_section = suggestion_group.get('section', '') %}
           {% if sg_section | lower == section_title | lower %}
-            {% set sg_items = suggestion_group.suggestions if suggestion_group.suggestions is defined else suggestion_group.get('suggestions', []) %}
+            {% set sg_items = suggestion_group.get('suggestions') or [] %}
             {% for s in sg_items %}
               {% set _ = section_suggestions.append(s) %}
             {% endfor %}

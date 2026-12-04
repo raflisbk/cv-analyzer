@@ -253,3 +253,23 @@ def test_export_returns_safe_json_error_when_pdf_render_fails(app, client, monke
     # Ensure no debug info leaks in production error response
     assert "Traceback" not in payload["error"]["message"]
     assert "TypeError" not in payload["error"]["message"]
+
+
+def test_optimized_export_renders_sections_with_items(app, client):
+    from app.db.session import get_db
+
+    job = _make_completed_job()
+    job.cv_document = {
+        "sections": [{"title": "Experience", "items": ["Built a platform"]}],
+        "suggestions": [
+            {"section": "Experience", "suggestions": [{"text": "Add numbers"}]}
+        ],
+    }
+
+    async def override_get_db():
+        yield _make_mock_session(job)
+
+    app.dependency_overrides[get_db] = override_get_db
+    response = client.post(f"/api/v1/jobs/{job.id}/export/optimized")
+    assert response.status_code == 200
+    assert response.content.startswith(b"%PDF")
