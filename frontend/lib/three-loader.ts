@@ -36,7 +36,7 @@ export function loadThree() {
 const IDLE_TIMEOUT_MS = 2500;
 let preloadScheduled = false;
 
-function whenIdle(run: () => void) {
+export function whenIdle(run: () => void) {
   if (typeof window.requestIdleCallback === "function") {
     window.requestIdleCallback(run, { timeout: IDLE_TIMEOUT_MS });
   } else {
