@@ -1,8 +1,14 @@
-import { loadThree, preloadThree, type ThreeKit } from "@/lib/three-loader";
+import {
+  loadThree,
+  preloadThree,
+  whenIdle,
+  type ThreeKit,
+} from "@/lib/three-loader";
 import { whenIntroDone } from "@/components/landing/scroll-lock/guards";
 import { containScreen, screenSize } from "@/lib/landing-laptop-screen";
 import type { Fit } from "@/lib/landing-laptop-camera";
 import { LAPTOP_PROGRESS_EVENT } from "./progress-event";
+import { isCompact } from "./renderer";
 import type { LaptopRenderer } from "./scene";
 
 export type LaptopStatus = "ready" | "failed";
@@ -149,17 +155,19 @@ export function mountLaptopController(
     onStatus("ready");
   };
   let started = false;
+  const begin = () => {
+    if (started || state.disposed) {
+      return;
+    }
+    started = true;
+    Promise.all([loadThree(), import("./scene")])
+      .then(build)
+      .catch(() => !state.disposed && onStatus("failed"));
+  };
   const preload = observeIntersection(
     panel,
     { rootMargin: PRELOAD_MARGIN },
-    (near) => {
-      if (near && !started) {
-        started = true;
-        Promise.all([loadThree(), import("./scene")])
-          .then(build)
-          .catch(() => !state.disposed && onStatus("failed"));
-      }
-    },
+    (near) => near && begin(),
   );
   const watch = observeIntersection(panel, {}, (visible) => {
     state.visible = visible;
@@ -169,7 +177,12 @@ export function mountLaptopController(
     }
   });
   panel.addEventListener(LAPTOP_PROGRESS_EVENT, onProgress);
-  const cancelPreload = whenIntroDone(preloadThree);
+  const cancelPreload = whenIntroDone(() => {
+    preloadThree();
+    if (!isCompact(window.innerWidth)) {
+      whenIdle(begin);
+    }
+  });
   return () => {
     state.disposed = true;
     cancelPreload();

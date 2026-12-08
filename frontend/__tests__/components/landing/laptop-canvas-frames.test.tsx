@@ -4,8 +4,13 @@ import { intersectionObservers, stubNavBrowser } from "./nav-browser-stubs";
 
 const loadThree = vi.hoisted(() => vi.fn());
 const preloadThree = vi.hoisted(() => vi.fn());
+const whenIdle = vi.hoisted(() => vi.fn());
 const createLaptopRenderer = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/three-loader", () => ({ loadThree, preloadThree }));
+vi.mock("@/lib/three-loader", () => ({
+  loadThree,
+  preloadThree,
+  whenIdle,
+}));
 vi.mock("@/components/landing/sections/laptop/three/scene", () => ({
   createLaptopRenderer,
 }));

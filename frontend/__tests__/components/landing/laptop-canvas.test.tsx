@@ -4,8 +4,13 @@ import { intersectionObservers, stubNavBrowser } from "./nav-browser-stubs";
 
 const loadThree = vi.hoisted(() => vi.fn());
 const preloadThree = vi.hoisted(() => vi.fn());
+const whenIdle = vi.hoisted(() => vi.fn());
 const createLaptopRenderer = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/three-loader", () => ({ loadThree, preloadThree }));
+vi.mock("@/lib/three-loader", () => ({
+  loadThree,
+  preloadThree,
+  whenIdle,
+}));
 vi.mock("@/components/landing/sections/laptop/three/scene", () => ({
   createLaptopRenderer,
 }));
@@ -46,6 +51,7 @@ beforeEach(() => {
   stubNavBrowser();
   Object.values(stub).forEach((fn) => fn.mockClear());
   preloadThree.mockReset();
+  whenIdle.mockReset();
   loadThree.mockReset().mockResolvedValue({});
   createLaptopRenderer.mockReset().mockReturnValue(stub);
 });
@@ -119,6 +125,24 @@ describe("laptop canvas lifecycle", () => {
   it("preloads three right away when the intro was already skipped", () => {
     mountSection();
     expect(preloadThree).toHaveBeenCalledOnce();
+  });
+
+  it("builds the scene on idle after the intro so it never builds mid-scroll", async () => {
+    whenIdle.mockImplementation((run: () => void) => run());
+    mountSection();
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(loadThree).toHaveBeenCalledOnce();
+    expect(createLaptopRenderer).toHaveBeenCalledOnce();
+  });
+
+  it("keeps building on proximity only for compact screens", () => {
+    whenIdle.mockImplementation((run: () => void) => run());
+    vi.stubGlobal("innerWidth", 390);
+    mountSection();
+    expect(whenIdle).not.toHaveBeenCalled();
+    expect(loadThree).not.toHaveBeenCalled();
   });
 
   it("does not preload three under reduced motion", () => {
