@@ -5,6 +5,7 @@ import { applyProgress } from "./animation";
 import { planSceneBuild, shaderCompiles, textureUploads } from "./build-steps";
 import { createRenderer, pixelRatioFor } from "./renderer";
 import { frameClock, runSlices, type SliceClock } from "./slices";
+import { warmRender } from "./warm-render";
 
 export interface LaptopRenderer {
   render: (progress: number, fit: Fit) => void;
@@ -56,6 +57,8 @@ export async function createLaptopRenderer(
     throw error;
   }
   const { parts, textKeys, surface, environment } = plan.finish();
+  applyProgress(parts, textKeys, 0);
+  warmRender(renderer, scene, camera);
   let size = { width: 1, height: 1 };
   return {
     render(progress, fit) {
