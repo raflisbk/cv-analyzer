@@ -8,6 +8,7 @@ import { whenIntroDone } from "@/components/landing/scroll-lock/guards";
 import { containScreen, screenSize } from "@/lib/landing-laptop-screen";
 import type { Fit } from "@/lib/landing-laptop-camera";
 import { LAPTOP_PROGRESS_EVENT } from "./progress-event";
+import { idleClock } from "./idle-clock";
 import { isCompact } from "./renderer";
 import type { LaptopRenderer } from "./scene";
 
@@ -95,6 +96,7 @@ async function attachRenderer(
     canvas,
     host.clientWidth,
     request,
+    idleClock,
   );
   if (state.disposed) {
     renderer?.dispose();
