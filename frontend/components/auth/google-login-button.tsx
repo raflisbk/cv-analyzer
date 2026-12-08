@@ -1,7 +1,7 @@
 "use client";
 
 import { useT } from "@/components/i18n/i18n-provider";
-import { useGoogleLogin } from "@react-oauth/google";
+import { GoogleOAuthProvider, useGoogleLogin } from "@react-oauth/google";
 import { useState } from "react";
 import { toast } from "sonner";
 import { loginWithGoogle } from "@/lib/auth";
@@ -9,13 +9,23 @@ import { useAuthStore } from "@/stores/auth-store";
 import { cn } from "@/lib/utils";
 import styles from "./login-dialog.module.css";
 
+const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
+
 interface GoogleLoginButtonProps {
   onSuccess?: () => void;
   className?: string;
   variant?: "default" | "landing";
 }
 
-export function GoogleLoginButton({
+export function GoogleLoginButton(props: GoogleLoginButtonProps) {
+  return (
+    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID || "no-client-id"}>
+      <GoogleLoginAction {...props} />
+    </GoogleOAuthProvider>
+  );
+}
+
+function GoogleLoginAction({
   onSuccess,
   className,
   variant = "default",

@@ -6,10 +6,6 @@ import { RefreshFailure } from "@/lib/auth-refresh";
 import { useAuthStore } from "@/stores/auth-store";
 
 const { refreshSession } = vi.hoisted(() => ({ refreshSession: vi.fn() }));
-vi.mock("@react-oauth/google", () => ({
-  GoogleOAuthProvider: ({ children }: { children: React.ReactNode }) =>
-    children,
-}));
 vi.mock("@/hooks/use-auth-refresh", () => ({ useAuthRefresh: vi.fn() }));
 vi.mock("@/lib/auth-refresh", async (importActual) => ({
   ...(await importActual<typeof import("@/lib/auth-refresh")>()),

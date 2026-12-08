@@ -1,6 +1,6 @@
 export const WHEEL_INTENT_PX = 40;
 export const INTENT_IDLE_MS = 180;
-export const INERTIA_COOLDOWN_MS = 600;
+export const INERTIA_COOLDOWN_MS = 200;
 export const MOVE_SECONDS = 0.7;
 export const STEP_SECONDS = 0.35;
 export const EDGE_EPSILON = 2;
