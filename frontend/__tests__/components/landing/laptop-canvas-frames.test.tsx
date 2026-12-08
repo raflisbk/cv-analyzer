@@ -111,4 +111,30 @@ describe("laptop frame scheduling", () => {
     await scrollTo(panel, 0.5);
     expect(stub.render).toHaveBeenCalledOnce();
   });
+
+  it("redraws in the same task as a resize so the cleared canvas never paints blank", async () => {
+    let onResize: () => void = () => {};
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        constructor(callback: () => void) {
+          onResize = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(400);
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(300);
+    const panel = await mountSection();
+    await setIntersecting(VISIBILITY, true);
+    await scrollTo(panel, 0.4);
+    vi.stubGlobal(
+      "requestAnimationFrame",
+      vi.fn(() => 1),
+    );
+    stub.render.mockClear();
+    onResize();
+    expect(stub.render).toHaveBeenCalledOnce();
+  });
 });

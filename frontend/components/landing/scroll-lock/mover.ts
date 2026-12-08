@@ -23,7 +23,7 @@ export function createMover(gsap: Gsap) {
       tween = gsap.to(cursor, {
         y: to,
         duration: seconds,
-        ease: "power3.out",
+        ease: "power2.inOut",
         onUpdate: () => place(cursor.y),
         onComplete: () => {
           place(to);

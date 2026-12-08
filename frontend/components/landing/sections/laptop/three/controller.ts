@@ -126,7 +126,7 @@ export function mountLaptopController(
     if (state.renderer && host.clientWidth > 0 && host.clientHeight > 0) {
       state.renderer.resize(host.clientWidth, host.clientHeight);
       state.renderedKey = "";
-      request();
+      drawFrame(state, host, panel);
     }
   };
   const resizeObserver = new ResizeObserver(resize);
