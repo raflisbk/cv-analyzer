@@ -15,6 +15,7 @@ import type { LaptopRenderer } from "./scene";
 export type LaptopStatus = "ready" | "failed";
 
 const PRELOAD_MARGIN = "200% 0px 200% 0px";
+const PREBUILD_DELAY_MS = 1000;
 const SCREEN_ASPECT = screenSize.width / screenSize.height;
 
 function measureFit(host: HTMLElement, panel: HTMLElement): Fit | null {
@@ -179,12 +180,17 @@ export function mountLaptopController(
     }
   });
   panel.addEventListener(LAPTOP_PROGRESS_EVENT, onProgress);
-  const cancelPreload = whenIntroDone(() => {
+  let startTimer: ReturnType<typeof setTimeout> | undefined;
+  const cancelIntroWait = whenIntroDone(() => {
     preloadThree();
     if (!isCompact(window.innerWidth)) {
-      whenIdle(begin);
+      startTimer = setTimeout(() => whenIdle(begin), PREBUILD_DELAY_MS);
     }
   });
+  const cancelPreload = () => {
+    cancelIntroWait();
+    clearTimeout(startTimer);
+  };
   return () => {
     state.disposed = true;
     cancelPreload();

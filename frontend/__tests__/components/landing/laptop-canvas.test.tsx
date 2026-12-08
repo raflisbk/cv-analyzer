@@ -128,11 +128,14 @@ describe("laptop canvas lifecycle", () => {
   });
 
   it("builds the scene on idle after the intro so it never builds mid-scroll", async () => {
+    vi.useFakeTimers();
     whenIdle.mockImplementation((run: () => void) => run());
     mountSection();
+    expect(loadThree).not.toHaveBeenCalled();
     await act(async () => {
-      await Promise.resolve();
+      await vi.advanceTimersByTimeAsync(1000);
     });
+    vi.useRealTimers();
     expect(loadThree).toHaveBeenCalledOnce();
     expect(createLaptopRenderer).toHaveBeenCalledOnce();
   });
