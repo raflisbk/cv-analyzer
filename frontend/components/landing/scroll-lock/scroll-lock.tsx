@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { mountScrollLock } from "./mount";
+import "./snap.css";
 
 export default function ScrollLock() {
   useEffect(() => {

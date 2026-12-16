@@ -1,0 +1,32 @@
+html[data-landing-snap="css"] {
+  --landing-snap-strictness: mandatory;
+  scroll-snap-type: y var(--landing-snap-strictness);
+}
+
+html[data-landing-snap="css"] [data-landing-snap-layer] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 0;
+  pointer-events: none;
+}
+
+html[data-landing-snap="css"] [data-landing-snap-layer] > div {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  scroll-snap-stop: always;
+}
+
+html[data-landing-snap="css"]
+  [data-landing-snap-layer]
+  > [data-snap-edge="start"] {
+  scroll-snap-align: start;
+}
+
+html[data-landing-snap="css"]
+  [data-landing-snap-layer]
+  > [data-snap-edge="end"] {
+  scroll-snap-align: end;
+}
