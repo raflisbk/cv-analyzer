@@ -1,5 +1,5 @@
 import { paintLaptopScene } from "./laptop-scene";
-import { paintLaptopScreen } from "./laptop-screen";
+import { paintLaptopScreen, writeStyles } from "./laptop-screen";
 import { LAPTOP_PROGRESS_EVENT } from "@/components/landing/sections/laptop/three/progress-event";
 import { laptopProgress } from "@/lib/landing-laptop";
 
@@ -30,12 +30,13 @@ export function paintLaptop(
     return;
   }
   const { scene, zoom, content } = laptopProgress(progress);
-  copy.style.opacity = String(1 - Math.min(1, zoom * 2.2));
-  copy.style.transform = `translateY(${-30 * zoom}px)`;
+  paintLaptopScreen(panel, screen, zoom, staticView);
+  writeStyles(copy, {
+    opacity: String(1 - Math.min(1, zoom * 2.2)),
+    transform: `translateY(${-30 * zoom}px)`,
+  });
   panel.dataset.laptopScene = scene.toFixed(4);
   screen.dataset.contentProgress = content.toFixed(3);
-  screen.style.setProperty("--laptop-content-progress", String(content));
-  paintLaptopScreen(panel, screen, zoom, staticView);
   paintLaptopScene(screen, content, staticView);
   panel.dispatchEvent(
     new CustomEvent(LAPTOP_PROGRESS_EVENT, { detail: { scene } }),

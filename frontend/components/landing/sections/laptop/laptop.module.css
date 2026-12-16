@@ -99,11 +99,10 @@
 }
 .poster {
   position: absolute;
-  top: var(--laptop-poster-top, 0px);
-  left: var(--laptop-poster-left, 0px);
-  width: var(--laptop-poster-width, 100%);
+  top: 0;
+  left: 0;
+  width: 100%;
   height: auto;
-  opacity: var(--laptop-poster-alpha, 1);
 }
 .screenLayer {
   position: absolute;
@@ -121,9 +120,8 @@
   overflow: hidden;
   border-radius: 6px;
   background: #ffd9cf;
-  opacity: var(--laptop-screen-alpha, 0);
-  transform: translate(var(--laptop-screen-x, 0px), var(--laptop-screen-y, 0px))
-    scale(var(--laptop-screen-scale, 0.5));
+  opacity: 0;
+  transform: scale(0.5);
   transform-origin: 50% 50%;
 }
 @media (max-width: 860px) {
