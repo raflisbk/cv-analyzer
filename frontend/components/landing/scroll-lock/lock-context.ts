@@ -75,3 +75,5 @@ export function createLockContext(gsap: Gsap) {
 }
 
 export type LockContext = ReturnType<typeof createLockContext>;
+
+export type SectionNavigator = Pick<LockContext, "goTo">;

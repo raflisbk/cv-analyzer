@@ -1,8 +1,8 @@
-import type { GoToOptions, LockContext } from "./lock-context";
+import type { GoToOptions, SectionNavigator } from "./lock-context";
 
-let active: LockContext | null = null;
+let active: SectionNavigator | null = null;
 
-export function registerLock(context: LockContext) {
+export function registerLock(context: SectionNavigator) {
   active = context;
   return () => {
     if (active === context) {

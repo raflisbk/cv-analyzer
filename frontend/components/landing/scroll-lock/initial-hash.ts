@@ -1,12 +1,12 @@
 import type { loadGsap } from "@/lib/gsap-loader";
 import { whenIntroDone } from "./guards";
-import type { LockContext } from "./lock-context";
+import type { SectionNavigator } from "./lock-context";
 import { HASH_SETTLE_MS } from "./thresholds";
 
 type ScrollTriggerApi = Awaited<ReturnType<typeof loadGsap>>["ScrollTrigger"];
 
 export function alignInitialHash(
-  context: LockContext,
+  context: SectionNavigator,
   ScrollTrigger: ScrollTriggerApi,
 ) {
   const id = decodeURIComponent(window.location.hash.slice(1));

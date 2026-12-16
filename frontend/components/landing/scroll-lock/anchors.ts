@@ -1,4 +1,4 @@
-import type { LockContext } from "./lock-context";
+import type { SectionNavigator } from "./lock-context";
 
 function sameDocumentHash(link: HTMLAnchorElement) {
   const url = new URL(link.href, window.location.href);
@@ -16,7 +16,7 @@ function plainPrimaryClick(event: MouseEvent) {
   );
 }
 
-export function attachAnchors(context: LockContext) {
+export function attachAnchors(context: SectionNavigator) {
   const onClick = (event: MouseEvent) => {
     const link =
       event.target instanceof Element
