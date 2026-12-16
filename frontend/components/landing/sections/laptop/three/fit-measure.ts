@@ -3,9 +3,12 @@ import type { Fit } from "@/lib/landing-laptop-camera";
 
 const SCREEN_ASPECT = screenSize.width / screenSize.height;
 
-export function measureFit(host: HTMLElement, panel: HTMLElement): Fit | null {
+export function measureFit(
+  surface: HTMLElement,
+  panel: HTMLElement,
+): Fit | null {
   const anchor = panel.querySelector<HTMLElement>("[data-laptop-anchor]");
-  const canvas = host.getBoundingClientRect();
+  const canvas = surface.getBoundingClientRect();
   if (!anchor || canvas.width === 0 || canvas.height === 0) {
     return null;
   }
