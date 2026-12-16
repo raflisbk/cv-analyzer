@@ -5,6 +5,7 @@ import { whenIntroDone } from "./guards";
 import { alignInitialHash } from "./initial-hash";
 import { createSnapContext } from "./snap-context";
 import { createSnapMarkers } from "./snap-markers";
+import { attachTravelGuards } from "./snap-travel";
 
 const SNAP_ATTRIBUTE = "data-landing-snap";
 
@@ -12,12 +13,16 @@ export async function mountNativeSnap() {
   const { ScrollTrigger } = await loadGsap();
   const context = createSnapContext();
   const markers = createSnapMarkers();
-  const rebuild = () => markers.build();
+  const rebuild = () => {
+    markers.build();
+    context.resumeTravel();
+  };
   const cancelIntroWait = whenIntroDone(() => {
     markers.build();
     document.documentElement.setAttribute(SNAP_ATTRIBUTE, "css");
     ScrollTrigger.addEventListener("refresh", rebuild);
   });
+  const detachTravelGuards = attachTravelGuards(context);
   const unregister = registerLock(context);
   const detachAnchors = attachAnchors(context);
   const releaseHash = alignInitialHash(context, ScrollTrigger);
@@ -26,6 +31,7 @@ export async function mountNativeSnap() {
     ScrollTrigger.removeEventListener("refresh", rebuild);
     document.documentElement.removeAttribute(SNAP_ATTRIBUTE);
     markers.remove();
+    detachTravelGuards();
     unregister();
     detachAnchors();
     releaseHash();
