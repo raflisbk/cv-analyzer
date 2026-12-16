@@ -35,13 +35,18 @@ interface LaptopState {
   frame: number;
   progress: number;
   renderedKey: string;
+  renderedSize: string;
   renderer: LaptopRenderer | null;
   canvas: HTMLCanvasElement | null;
 }
 
+function drawingSurface(state: LaptopState, host: HTMLElement) {
+  return state.canvas ?? host;
+}
+
 function drawFrame(state: LaptopState, host: HTMLElement, panel: HTMLElement) {
   state.frame = 0;
-  const fit = measureFit(host, panel);
+  const fit = measureFit(drawingSurface(state, host), panel);
   if (!state.renderer || !state.visible || !fit) {
     return;
   }
@@ -73,7 +78,7 @@ async function attachRenderer(
   const renderer = await scene.createLaptopRenderer(
     kit,
     canvas,
-    host.clientWidth,
+    canvas.clientWidth,
     request,
     idleClock,
   );
@@ -101,6 +106,7 @@ export function mountLaptopController(
     frame: 0,
     progress: Number(panel.dataset.laptopScene || 0),
     renderedKey: "",
+    renderedSize: "",
     renderer: null,
     canvas: null,
   };
@@ -110,11 +116,20 @@ export function mountLaptopController(
     }
   };
   const resize = () => {
-    if (state.renderer && host.clientWidth > 0 && host.clientHeight > 0) {
-      state.renderer.resize(host.clientWidth, host.clientHeight);
-      state.renderedKey = "";
-      drawFrame(state, host, panel);
+    const { clientWidth, clientHeight } = drawingSurface(state, host);
+    const size = `${clientWidth}x${clientHeight}`;
+    if (
+      !state.renderer ||
+      clientWidth === 0 ||
+      clientHeight === 0 ||
+      size === state.renderedSize
+    ) {
+      return;
     }
+    state.renderedSize = size;
+    state.renderer.resize(clientWidth, clientHeight);
+    state.renderedKey = "";
+    drawFrame(state, host, panel);
   };
   const resizeObserver = new ResizeObserver(resize);
   const onProgress = (event: Event) => {
@@ -132,7 +147,7 @@ export function mountLaptopController(
       return;
     }
     resize();
-    resizeObserver.observe(host);
+    resizeObserver.observe(drawingSurface(state, host));
     onStatus("ready");
   };
   let started = false;

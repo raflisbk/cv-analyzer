@@ -58,6 +58,41 @@ async function scrollTo(panel: HTMLElement, scene: number) {
   });
 }
 
+function captureResizeObserver() {
+  const observer = { callback: () => {} };
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      constructor(callback: () => void) {
+        observer.callback = callback;
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
+  return () => observer.callback();
+}
+
+function stubElementSizes() {
+  const sizes = {
+    host: { width: 400, height: 300 },
+    canvas: { width: 400, height: 300 },
+  };
+  const sizeOf = (element: HTMLElement) =>
+    element instanceof HTMLCanvasElement ? sizes.canvas : sizes.host;
+  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(
+    function (this: HTMLElement) {
+      return sizeOf(this).width;
+    },
+  );
+  vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockImplementation(
+    function (this: HTMLElement) {
+      return sizeOf(this).height;
+    },
+  );
+  return sizes;
+}
+
 beforeEach(() => {
   stubNavBrowser();
   Object.values(stub).forEach((fn) => fn.mockClear());
@@ -118,19 +153,8 @@ describe("laptop frame scheduling", () => {
   });
 
   it("redraws in the same task as a resize so the cleared canvas never paints blank", async () => {
-    let onResize: () => void = () => {};
-    vi.stubGlobal(
-      "ResizeObserver",
-      class {
-        constructor(callback: () => void) {
-          onResize = callback;
-        }
-        observe() {}
-        disconnect() {}
-      },
-    );
-    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(400);
-    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(300);
+    const onResize = captureResizeObserver();
+    const sizes = stubElementSizes();
     const panel = await mountSection();
     await setIntersecting(VISIBILITY, true);
     await scrollTo(panel, 0.4);
@@ -139,7 +163,28 @@ describe("laptop frame scheduling", () => {
       vi.fn(() => 1),
     );
     stub.render.mockClear();
+    sizes.canvas = { width: 500, height: 300 };
     onResize();
     expect(stub.render).toHaveBeenCalledOnce();
+  });
+
+  it("does not resize the renderer when only the panel around the canvas widens", async () => {
+    const onResize = captureResizeObserver();
+    const sizes = stubElementSizes();
+    await mountSection();
+    stub.resize.mockClear();
+    sizes.host = { width: 420, height: 300 };
+    onResize();
+    expect(stub.resize).not.toHaveBeenCalled();
+  });
+
+  it("resizes the renderer when the canvas itself changes size", async () => {
+    const onResize = captureResizeObserver();
+    const sizes = stubElementSizes();
+    await mountSection();
+    stub.resize.mockClear();
+    sizes.canvas = { width: 1280, height: 720 };
+    onResize();
+    expect(stub.resize).toHaveBeenCalledWith(1280, 720);
   });
 });
