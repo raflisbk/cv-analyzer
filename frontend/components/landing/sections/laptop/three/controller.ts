@@ -5,10 +5,9 @@ import {
   type ThreeKit,
 } from "@/lib/three-loader";
 import { whenIntroDone } from "@/components/landing/scroll-lock/guards";
-import { containScreen, screenSize } from "@/lib/landing-laptop-screen";
-import type { Fit } from "@/lib/landing-laptop-camera";
 import { LAPTOP_PROGRESS_EVENT } from "./progress-event";
 import { idleClock } from "./idle-clock";
+import { measureFit } from "./fit-measure";
 import { isCompact } from "./renderer";
 import type { LaptopRenderer } from "./scene";
 
@@ -16,27 +15,6 @@ export type LaptopStatus = "ready" | "failed";
 
 const PRELOAD_MARGIN = "200% 0px 200% 0px";
 const PREBUILD_DELAY_MS = 1000;
-const SCREEN_ASPECT = screenSize.width / screenSize.height;
-
-function measureFit(host: HTMLElement, panel: HTMLElement): Fit | null {
-  const anchor = panel.querySelector<HTMLElement>("[data-laptop-anchor]");
-  const canvas = host.getBoundingClientRect();
-  if (!anchor || canvas.width === 0 || canvas.height === 0) {
-    return null;
-  }
-  const rest = anchor.getBoundingClientRect();
-  return {
-    canvas: { width: canvas.width, height: canvas.height },
-    rest: {
-      x: rest.left - canvas.left,
-      y: rest.top - canvas.top,
-      width: rest.width,
-      height: rest.height,
-    },
-    screenWidth: containScreen(canvas.width, canvas.height, SCREEN_ASPECT)
-      .width,
-  };
-}
 
 function observeIntersection(
   panel: HTMLElement,
