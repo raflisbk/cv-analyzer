@@ -1,7 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { goTo } from "@/components/landing/scroll-lock/go-to";
 import { mountScrollLock } from "@/components/landing/scroll-lock/mount";
-import { harness, installPage, press, wheel } from "./page-harness";
+import {
+  harness,
+  installPage,
+  press,
+  scrollTrigger,
+  wheel,
+} from "./page-harness";
 
 vi.mock("@/lib/gsap-loader", async () => {
   const h = await import("./page-harness");
@@ -21,6 +27,7 @@ let release = () => {};
 
 async function mountSnap(hash = "", body = "") {
   installPage(0);
+  scrollTrigger.addEventListener.mockClear();
   document.body.innerHTML = body;
   window.localStorage.setItem("landing-snap", "css");
   window.history.replaceState(null, "", `/${hash}`);
@@ -39,6 +46,17 @@ function markers() {
     marker.style.height,
     marker.dataset.snapEdge,
   ]);
+}
+
+function refreshScrollTrigger() {
+  scrollTrigger.addEventListener.mock.calls
+    .filter(([type]) => type === "refresh")
+    .forEach(([, listener]) => (listener as () => void)());
+}
+
+function travelInterruptedAt(y: number) {
+  harness.y = y;
+  vi.mocked(window.scrollTo).mockClear();
 }
 
 afterEach(() => {
@@ -136,5 +154,41 @@ describe("goTo in native snap mode", () => {
   it("aligns an initial hash instantly", async () => {
     await mountSnap("#how");
     expect(lastScroll()).toEqual({ top: 13500, behavior: "instant" });
+  });
+});
+
+describe("native smooth travel across ScrollTrigger refreshes", () => {
+  it("resumes the travel when a refresh interrupts it", async () => {
+    await mountSnap();
+    goTo("how");
+    travelInterruptedAt(7000);
+    refreshScrollTrigger();
+    expect(lastScroll()).toEqual({ top: 13500, behavior: "smooth" });
+  });
+
+  it("stops resuming once the travel reached its section", async () => {
+    await mountSnap();
+    goTo("how");
+    window.dispatchEvent(new Event("scroll"));
+    travelInterruptedAt(13500);
+    refreshScrollTrigger();
+    expect(window.scrollTo).not.toHaveBeenCalled();
+  });
+
+  it("lets the user take over with the wheel", async () => {
+    await mountSnap();
+    goTo("how");
+    wheel(-100);
+    travelInterruptedAt(7000);
+    refreshScrollTrigger();
+    expect(window.scrollTo).not.toHaveBeenCalled();
+  });
+
+  it("never resumes an instant jump", async () => {
+    await mountSnap();
+    goTo("how", { instant: true });
+    travelInterruptedAt(7000);
+    refreshScrollTrigger();
+    expect(window.scrollTo).not.toHaveBeenCalled();
   });
 });
