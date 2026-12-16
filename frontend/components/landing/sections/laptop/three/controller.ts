@@ -61,6 +61,27 @@ function drawFrame(state: LaptopState, host: HTMLElement, panel: HTMLElement) {
   host.dataset.glTextures = String(textures);
 }
 
+function resizeToSurface(
+  state: LaptopState,
+  host: HTMLElement,
+  panel: HTMLElement,
+) {
+  const { clientWidth, clientHeight } = drawingSurface(state, host);
+  const size = `${clientWidth}x${clientHeight}`;
+  if (
+    !state.renderer ||
+    clientWidth === 0 ||
+    clientHeight === 0 ||
+    size === state.renderedSize
+  ) {
+    return;
+  }
+  state.renderedSize = size;
+  state.renderer.resize(clientWidth, clientHeight);
+  state.renderedKey = "";
+  drawFrame(state, host, panel);
+}
+
 type SceneModule = typeof import("./scene");
 
 async function attachRenderer(
@@ -115,22 +136,7 @@ export function mountLaptopController(
       state.frame = requestAnimationFrame(() => drawFrame(state, host, panel));
     }
   };
-  const resize = () => {
-    const { clientWidth, clientHeight } = drawingSurface(state, host);
-    const size = `${clientWidth}x${clientHeight}`;
-    if (
-      !state.renderer ||
-      clientWidth === 0 ||
-      clientHeight === 0 ||
-      size === state.renderedSize
-    ) {
-      return;
-    }
-    state.renderedSize = size;
-    state.renderer.resize(clientWidth, clientHeight);
-    state.renderedKey = "";
-    drawFrame(state, host, panel);
-  };
+  const resize = () => resizeToSurface(state, host, panel);
   const resizeObserver = new ResizeObserver(resize);
   const onProgress = (event: Event) => {
     state.progress = (event as CustomEvent<{ scene: number }>).detail.scene;
