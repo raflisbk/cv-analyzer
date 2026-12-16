@@ -4,9 +4,14 @@ import { alignInitialHash } from "./initial-hash";
 import { createKeyHandler } from "./keys";
 import { registerLock } from "./go-to";
 import { createLockContext } from "./lock-context";
+import { mountNativeSnap } from "./mount-snap";
+import { nativeSnapRequested } from "./snap-flag";
 import { createWheelHandler } from "./wheel";
 
 export async function mountScrollLock() {
+  if (nativeSnapRequested()) {
+    return mountNativeSnap();
+  }
   const { gsap, ScrollTrigger } = await loadGsap();
   const context = createLockContext(gsap);
   const onWheel = createWheelHandler(context);
