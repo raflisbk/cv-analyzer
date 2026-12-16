@@ -82,6 +82,7 @@
   overflow: clip;
   border-radius: inherit;
   pointer-events: none;
+  contain: layout style;
 }
 .canvasHost canvas {
   display: block;
@@ -111,6 +112,7 @@
   overflow: clip;
   border-radius: inherit;
   pointer-events: none;
+  contain: layout style;
 }
 .screen {
   position: absolute;
@@ -123,6 +125,7 @@
   opacity: 0;
   transform: scale(0.5);
   transform-origin: 50% 50%;
+  contain: layout style;
 }
 @media (max-width: 860px) {
   .section {
