@@ -49,6 +49,10 @@ function markers() {
 }
 
 function refreshScrollTrigger() {
+  vi.spyOn(window, "requestAnimationFrame").mockImplementation((frame) => {
+    frame(0);
+    return 0;
+  });
   scrollTrigger.addEventListener.mock.calls
     .filter(([type]) => type === "refresh")
     .forEach(([, listener]) => (listener as () => void)());
