@@ -55,6 +55,14 @@ function pressTrackpad(trackpad: Mesh, pressed: boolean) {
   material.emissive.setRGB(pressed ? 0.25 : 0, pressed ? 0.06 : 0, 0);
 }
 
+export function shadowKey(progress: number) {
+  return [
+    lidAngleDegrees(progress),
+    typingState(progress).held,
+    clickState(progress).pressed,
+  ].join("|");
+}
+
 export function applyProgress(
   parts: AnimatedParts,
   textKeys: (KeyEntry | undefined)[],

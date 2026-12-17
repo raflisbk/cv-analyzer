@@ -25,6 +25,7 @@ export function createRenderer(
     renderer.toneMappingExposure = 0.95;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.VSMShadowMap;
+    renderer.shadowMap.autoUpdate = false;
     return renderer;
   } catch {
     return null;

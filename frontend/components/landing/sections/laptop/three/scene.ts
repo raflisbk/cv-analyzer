@@ -1,7 +1,7 @@
 import type { Material, Mesh, Texture } from "three";
 import type { ThreeKit } from "@/lib/three-loader";
 import { cameraPose, type Fit } from "@/lib/landing-laptop-camera";
-import { applyProgress } from "./animation";
+import { applyProgress, shadowKey } from "./animation";
 import { planSceneBuild, shaderCompiles, textureUploads } from "./build-steps";
 import { createRenderer, pixelRatioFor } from "./renderer";
 import { frameClock, runSlices, type SliceClock } from "./slices";
@@ -58,11 +58,17 @@ export async function createLaptopRenderer(
   }
   const { parts, textKeys, surface, environment } = plan.finish();
   applyProgress(parts, textKeys, 0);
+  renderer.shadowMap.needsUpdate = true;
   warmRender(renderer, scene, camera);
+  let shadow = shadowKey(0);
   let size = { width: 1, height: 1 };
   return {
     render(progress, fit) {
       applyProgress(parts, textKeys, progress);
+      if (shadowKey(progress) !== shadow) {
+        shadow = shadowKey(progress);
+        renderer.shadowMap.needsUpdate = true;
+      }
       const pose = cameraPose(progress, fit);
       camera.position.set(...pose.position);
       camera.lookAt(...pose.target);
