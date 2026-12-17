@@ -5,6 +5,7 @@ import {
   type ThreeKit,
 } from "@/lib/three-loader";
 import { whenIntroDone } from "@/components/landing/scroll-lock/guards";
+import { laptopProgress } from "@/lib/landing-laptop";
 import { LAPTOP_PROGRESS_EVENT } from "./progress-event";
 import { idleClock } from "./idle-clock";
 import { measureFit } from "./fit-measure";
@@ -125,7 +126,7 @@ export function mountLaptopController(
     disposed: false,
     visible: false,
     frame: 0,
-    progress: Number(panel.dataset.laptopScene || 0),
+    progress: laptopProgress(Number(panel.dataset.laptopProgress || 0)).scene,
     renderedKey: "",
     renderedSize: "",
     renderer: null,

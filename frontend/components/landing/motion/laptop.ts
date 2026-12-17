@@ -35,8 +35,6 @@ export function paintLaptop(
     opacity: String(1 - Math.min(1, zoom * 2.2)),
     transform: `translateY(${-30 * zoom}px)`,
   });
-  panel.dataset.laptopScene = scene.toFixed(4);
-  screen.dataset.contentProgress = content.toFixed(3);
   paintLaptopScene(screen, content, staticView);
   panel.dispatchEvent(
     new CustomEvent(LAPTOP_PROGRESS_EVENT, { detail: { scene } }),
