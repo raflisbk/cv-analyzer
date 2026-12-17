@@ -114,6 +114,16 @@ describe("navbar flight and the section lock", () => {
     expect(lastScrollTop()).toBe(2000);
   });
 
+  it("ignores the anchor scroll margin so the flight ends on the snap point", () => {
+    goTo.mockReturnValue(false);
+    click(
+      "report",
+      layout('<section id="report" style="scroll-margin-top: 68px"></section>'),
+    );
+    runFrames(60);
+    expect(lastScrollTop()).toBe(2000);
+  });
+
   it("lands on the pin spacer of a pinned section", () => {
     goTo.mockReturnValue(false);
     startAt(9000);
