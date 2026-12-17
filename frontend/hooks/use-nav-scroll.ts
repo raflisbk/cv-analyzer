@@ -63,6 +63,13 @@ function runFlight(
   };
 }
 
+function lockedBodyShift() {
+  const { body } = document;
+  const position = getComputedStyle(body).position;
+  if (!["relative", "absolute", "fixed", "sticky"].includes(position)) return 0;
+  return body.getBoundingClientRect().top + window.scrollY;
+}
+
 function startFlight(
   section: HTMLElement,
   anchor: HTMLAnchorElement,
@@ -71,7 +78,7 @@ function startFlight(
 ) {
   const target = section.closest<HTMLElement>(".pin-spacer") ?? section;
   const destination = Math.min(
-    layoutTop(target),
+    layoutTop(target) + lockedBodyShift(),
     document.documentElement.scrollHeight - window.innerHeight,
   );
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
