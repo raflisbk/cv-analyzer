@@ -111,14 +111,19 @@
         max(36px, env(safe-area-inset-bottom))
     );
     padding-block: calc(72px + var(--screen-pad)) var(--screen-pad);
+    container-type: size;
   }
 }
-@media (min-width: 861px) and (max-height: 820px) {
+@container (max-height: 370px), (max-width: 960px) and (max-height: 440px) {
   .copy {
     gap: 12px;
   }
+  .tag {
+    font-size: 22px;
+    padding: 6px 18px;
+  }
   .copy h2 {
-    font-size: clamp(34px, 6.4svh, 68px);
+    font-size: clamp(28px, 13cqh, 68px);
   }
   .copy p {
     font-size: 17px;
