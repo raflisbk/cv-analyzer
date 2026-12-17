@@ -12,40 +12,48 @@ afterEach(() => {
 });
 
 describe("nativeSnapRequested", () => {
-  it("is off when neither the query nor storage asks for it", () => {
-    expect(nativeSnapRequested()).toBe(false);
-  });
-
-  it("turns on from ?snap=css and remembers the choice", () => {
-    visit("?snap=css");
+  it("is on by default with no query and no stored choice", () => {
     expect(nativeSnapRequested()).toBe(true);
-    visit("");
-    expect(nativeSnapRequested()).toBe(true);
-    expect(window.localStorage.getItem("landing-snap")).toBe("css");
-  });
-
-  it("turns on from storage alone", () => {
-    window.localStorage.setItem("landing-snap", "css");
-    expect(nativeSnapRequested()).toBe(true);
-  });
-
-  it("ignores any other stored value", () => {
-    window.localStorage.setItem("landing-snap", "lock");
-    expect(nativeSnapRequested()).toBe(false);
-  });
-
-  it("forgets the choice when the query names another mode", () => {
-    window.localStorage.setItem("landing-snap", "css");
-    visit("?snap=lock");
-    expect(nativeSnapRequested()).toBe(false);
     expect(window.localStorage.getItem("landing-snap")).toBeNull();
   });
 
-  it("still honours the query when storage is unavailable", () => {
+  it("falls back to the lock from ?snap=off and remembers it", () => {
+    visit("?snap=off");
+    expect(nativeSnapRequested()).toBe(false);
+    visit("");
+    expect(nativeSnapRequested()).toBe(false);
+    expect(window.localStorage.getItem("landing-snap")).toBe("off");
+  });
+
+  it("falls back to the lock from storage alone", () => {
+    window.localStorage.setItem("landing-snap", "off");
+    expect(nativeSnapRequested()).toBe(false);
+  });
+
+  it("treats any other stored value as snap", () => {
+    window.localStorage.setItem("landing-snap", "css");
+    expect(nativeSnapRequested()).toBe(true);
+  });
+
+  it("clears the stored opt-out when the query names snap", () => {
+    window.localStorage.setItem("landing-snap", "off");
+    visit("?snap=css");
+    expect(nativeSnapRequested()).toBe(true);
+    expect(window.localStorage.getItem("landing-snap")).toBeNull();
+  });
+
+  it("still honours ?snap=off when storage is unavailable", () => {
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new Error("blocked");
     });
-    visit("?snap=css");
+    visit("?snap=off");
+    expect(nativeSnapRequested()).toBe(false);
+  });
+
+  it("stays on when storage is unavailable and no query is given", () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("blocked");
+    });
     expect(nativeSnapRequested()).toBe(true);
   });
 });
