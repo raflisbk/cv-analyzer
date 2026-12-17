@@ -11,11 +11,14 @@ const FRAME_MS = 16;
 let clock = 0;
 let frames: FrameRequestCallback[] = [];
 
-function layout(sectionMarkup = '<section id="report"></section>') {
+function layout(
+  sectionMarkup = '<section id="report"></section>',
+  offsetTop = 2000,
+) {
   document.body.innerHTML = `<a id="link" href="#report">r</a>${sectionMarkup}`;
   const section = document.getElementById("report")!;
   const outer = section.closest<HTMLElement>(".pin-spacer") ?? section;
-  Object.defineProperty(outer, "offsetTop", { value: 2000 });
+  Object.defineProperty(outer, "offsetTop", { value: offsetTop });
   section.getBoundingClientRect = () =>
     ({ top: 2064 - window.scrollY }) as DOMRect;
   return document.getElementById("link") as HTMLAnchorElement;
@@ -70,6 +73,7 @@ beforeEach(() => {
   });
 });
 afterEach(() => {
+  document.body.removeAttribute("style");
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
 });
@@ -120,6 +124,18 @@ describe("navbar flight and the section lock", () => {
       "report",
       layout('<section id="report" style="scroll-margin-top: 68px"></section>'),
     );
+    runFrames(60);
+    expect(lastScrollTop()).toBe(2000);
+  });
+
+  it("adds the body offset while an open menu locks the body as the offset parent", () => {
+    goTo.mockReturnValue(false);
+    startAt(10_000);
+    const anchor = layout(undefined, 1984);
+    document.body.style.position = "relative";
+    document.body.getBoundingClientRect = () =>
+      ({ top: 16 - window.scrollY }) as DOMRect;
+    click("report", anchor);
     runFrames(60);
     expect(lastScrollTop()).toBe(2000);
   });
