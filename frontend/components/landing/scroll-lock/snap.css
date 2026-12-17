@@ -3,6 +3,12 @@ html[data-landing-snap="css"] {
   scroll-snap-type: y var(--landing-snap-strictness);
 }
 
+@media (pointer: coarse) {
+  html[data-landing-snap="css"] {
+    --landing-snap-strictness: proximity;
+  }
+}
+
 html[data-landing-snap="css"] [data-landing-snap-layer] {
   position: absolute;
   top: 0;
