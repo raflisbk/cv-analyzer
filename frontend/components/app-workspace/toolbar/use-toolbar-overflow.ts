@@ -41,6 +41,7 @@ export function useToolbarOverflow(ref: React.RefObject<HTMLElement | null>) {
     const observer =
       typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
     observer?.observe(node);
+    Array.from(node.children).forEach((child) => observer?.observe(child));
     node.addEventListener("scroll", update, { passive: true });
     return () => {
       observer?.disconnect();
