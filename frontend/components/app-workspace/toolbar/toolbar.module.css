@@ -182,7 +182,6 @@
     overflow-x: auto;
     scrollbar-width: none;
     border-radius: 16px;
-    margin: 0 8px 8px;
   }
   .toolbar > * {
     flex: none;

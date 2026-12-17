@@ -19,7 +19,7 @@ import { ColorControl } from "./toolbar/color-control";
 import { ToolbarEnd } from "./toolbar/toolbar-end";
 import { FindBar } from "./toolbar/find-bar";
 import { LinkBar } from "./toolbar/link-bar";
-import tb from "./toolbar/toolbar.module.css";
+import { ToolbarScroller } from "./toolbar/toolbar-scroller";
 
 const ALL_TOOLS = [
   ...HISTORY_TOOLS,
@@ -47,7 +47,7 @@ export function EditorToolbar({ editor, ...end }: Props) {
   const label = (key: string) => t(`appWorkspace.toolbar.${key}`);
   return (
     <>
-      <div className={tb.toolbar} role="toolbar" aria-label={label("label")}>
+      <ToolbarScroller label={label("label")}>
         <ToolGroup editor={editor} state={state} tools={HISTORY_TOOLS} />
         <BlockControls editor={editor} state={state} />
         <ToolGroup editor={editor} state={state} tools={FORMAT_TOOLS}>
@@ -89,7 +89,7 @@ export function EditorToolbar({ editor, ...end }: Props) {
           />
         </ToolGroup>
         <ToolbarEnd words={state?.words ?? 0} {...end} />
-      </div>
+      </ToolbarScroller>
       {editor && bar === "find" && (
         <FindBar editor={editor} onClose={() => setBar(null)} />
       )}

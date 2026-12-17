@@ -1,0 +1,53 @@
+.frame {
+  display: contents;
+}
+.fade {
+  display: none;
+}
+@media (max-width: 760px) {
+  .frame {
+    display: block;
+    position: relative;
+    margin: 0 8px 8px;
+  }
+  .frame > .scroller {
+    margin: 0;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 10px;
+  }
+  .scroller::-webkit-scrollbar {
+    display: none;
+  }
+  .scroller > * {
+    scroll-snap-align: start;
+  }
+  .fade {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 40px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .fade[data-side="start"] {
+    left: 0;
+    border-radius: 16px 0 0 16px;
+    background: linear-gradient(to right, var(--surface) 25%, transparent);
+  }
+  .fade[data-side="end"] {
+    right: 0;
+    border-radius: 0 16px 16px 0;
+    background: linear-gradient(to left, var(--surface) 25%, transparent);
+  }
+  .fade[data-visible="true"] {
+    opacity: 1;
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .fade {
+    transition: none;
+  }
+}
