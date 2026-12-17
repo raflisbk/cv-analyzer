@@ -70,9 +70,8 @@ function startFlight(
   stop: () => void,
 ) {
   const target = section.closest<HTMLElement>(".pin-spacer") ?? section;
-  const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
   const destination = Math.min(
-    layoutTop(target) - margin,
+    layoutTop(target),
     document.documentElement.scrollHeight - window.innerHeight,
   );
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
