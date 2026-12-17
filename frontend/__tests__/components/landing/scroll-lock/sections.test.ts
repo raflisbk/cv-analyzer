@@ -15,11 +15,14 @@ function mountPage(frames: Frame[]) {
       outer.appendChild(section);
     }
     document.body.appendChild(outer);
-    const rect = (y: number, h: number) =>
-      ({ top: y, bottom: y + h, height: h }) as DOMRect;
-    section.getBoundingClientRect = () => rect(top, height);
-    outer.getBoundingClientRect = () => rect(top, spacer ?? height);
+    layout(section, top, height);
+    layout(outer, top, spacer ?? height);
   });
+}
+
+function layout(element: HTMLElement, top: number, height: number) {
+  Object.defineProperty(element, "offsetTop", { value: top });
+  Object.defineProperty(element, "offsetHeight", { value: height });
 }
 
 beforeEach(() => {
@@ -63,6 +66,26 @@ describe("collectBlocks", () => {
   it("skips sections missing from the page", () => {
     mountPage([{ id: "faq", top: 500, height: 600 }]);
     expect(collectBlocks().map((block) => block.id)).toEqual(["faq"]);
+  });
+
+  it("measures the layout box, not a transformed entrance pose", () => {
+    mountPage([{ id: "products", top: 1056, height: 1679 }]);
+    const section = document.getElementById("products")!;
+    section.getBoundingClientRect = () =>
+      ({ top: 1162, bottom: 2757, height: 1595 }) as DOMRect;
+    expect(collectBlocks()[0]).toMatchObject({ top: 1056, bottom: 2735 });
+  });
+
+  it("adds the offsets of positioned ancestors", () => {
+    mountPage([{ id: "faq", top: 40, height: 600 }]);
+    const wrapper = document.createElement("main");
+    layout(wrapper, 2000, 5000);
+    wrapper.appendChild(document.getElementById("faq")!);
+    document.body.appendChild(wrapper);
+    Object.defineProperty(document.getElementById("faq")!, "offsetParent", {
+      value: wrapper,
+    });
+    expect(collectBlocks()[0].top).toBe(2040);
   });
 
   it("pins the first block to the page top", () => {

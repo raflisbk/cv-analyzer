@@ -19,20 +19,31 @@ const SECTION_IDS = [
   "footer",
 ];
 
+function layoutTop(element: HTMLElement) {
+  let top = 0;
+  for (
+    let node: HTMLElement | null = element;
+    node;
+    node = node.offsetParent instanceof HTMLElement ? node.offsetParent : null
+  ) {
+    top += node.offsetTop;
+  }
+  return top;
+}
+
 function measure(id: string): Block | null {
   const section = document.getElementById(id);
   if (!section) {
     return null;
   }
-  const spacer = section.closest(".pin-spacer");
-  const rect = (spacer ?? section).getBoundingClientRect();
-  const pinSpan = spacer
-    ? rect.height - section.getBoundingClientRect().height
-    : 0;
+  const spacer = section.closest<HTMLElement>(".pin-spacer");
+  const outer = spacer ?? section;
+  const top = layoutTop(outer);
+  const pinSpan = spacer ? outer.offsetHeight - section.offsetHeight : 0;
   return {
     id,
-    top: Math.round(rect.top + window.scrollY),
-    bottom: Math.round(rect.bottom + window.scrollY),
+    top,
+    bottom: top + outer.offsetHeight,
     scrolls:
       !spacer || pinSpan > ENTRANCE_PIN_MAX_VIEWPORTS * window.innerHeight,
   };
