@@ -53,6 +53,7 @@ export function installPage(startY = 0) {
   harness.media = { reduced: false, coarse: false };
   document.body.innerHTML = "";
   document.body.removeAttribute("data-scroll-locked");
+  window.localStorage.setItem("landing-snap", "off");
   Object.defineProperty(window, "scrollY", {
     configurable: true,
     get: () => harness.y,

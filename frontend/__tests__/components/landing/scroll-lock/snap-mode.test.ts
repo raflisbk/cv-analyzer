@@ -29,7 +29,7 @@ async function mountSnap(hash = "", body = "") {
   installPage(0);
   scrollTrigger.addEventListener.mockClear();
   document.body.innerHTML = body;
-  window.localStorage.setItem("landing-snap", "css");
+  window.localStorage.removeItem("landing-snap");
   window.history.replaceState(null, "", `/${hash}`);
   release = await mountScrollLock();
 }
@@ -77,6 +77,18 @@ describe("native snap mode", () => {
     expect(press("PageDown")).toBe(false);
     expect(press(" ")).toBe(false);
     expect(harness.y).toBe(0);
+  });
+
+  it("mounts the old lock instead when the visitor opted out", async () => {
+    await mountSnap();
+    release();
+    window.localStorage.setItem("landing-snap", "off");
+    release = await mountScrollLock();
+    expect(document.documentElement.hasAttribute("data-landing-snap")).toBe(
+      false,
+    );
+    expect(markers()).toEqual([]);
+    expect(wheel(100)).toBe(true);
   });
 
   it("turns on document snapping once the intro is done", async () => {

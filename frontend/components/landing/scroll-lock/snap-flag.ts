@@ -1,9 +1,9 @@
 const STORAGE_KEY = "landing-snap";
-const NATIVE_SNAP = "css";
+const LOCK_FALLBACK = "off";
 
 function rememberQueryChoice(choice: string | null) {
-  if (choice === NATIVE_SNAP) {
-    window.localStorage.setItem(STORAGE_KEY, NATIVE_SNAP);
+  if (choice === LOCK_FALLBACK) {
+    window.localStorage.setItem(STORAGE_KEY, LOCK_FALLBACK);
   } else if (choice !== null) {
     window.localStorage.removeItem(STORAGE_KEY);
   }
@@ -13,8 +13,8 @@ export function nativeSnapRequested() {
   const choice = new URLSearchParams(window.location.search).get("snap");
   try {
     rememberQueryChoice(choice);
-    return window.localStorage.getItem(STORAGE_KEY) === NATIVE_SNAP;
+    return window.localStorage.getItem(STORAGE_KEY) !== LOCK_FALLBACK;
   } catch {
-    return choice === NATIVE_SNAP;
+    return choice !== LOCK_FALLBACK;
   }
 }
