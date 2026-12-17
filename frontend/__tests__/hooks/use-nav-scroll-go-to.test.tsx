@@ -11,12 +11,26 @@ const FRAME_MS = 16;
 let clock = 0;
 let frames: FrameRequestCallback[] = [];
 
-function layout() {
-  document.body.innerHTML =
-    '<a id="link" href="#report">r</a><section id="report"></section>';
+function layout(sectionMarkup = '<section id="report"></section>') {
+  document.body.innerHTML = `<a id="link" href="#report">r</a>${sectionMarkup}`;
   const section = document.getElementById("report")!;
-  section.getBoundingClientRect = () => ({ top: 2000 }) as DOMRect;
+  const outer = section.closest<HTMLElement>(".pin-spacer") ?? section;
+  Object.defineProperty(outer, "offsetTop", { value: 2000 });
+  section.getBoundingClientRect = () =>
+    ({ top: 2064 - window.scrollY }) as DOMRect;
   return document.getElementById("link") as HTMLAnchorElement;
+}
+
+function lastScrollTop() {
+  const calls = vi.mocked(window.scrollTo).mock.calls;
+  return (calls[calls.length - 1][0] as ScrollToOptions).top;
+}
+
+function startAt(scrollY: number) {
+  Object.defineProperty(window, "scrollY", {
+    configurable: true,
+    value: scrollY,
+  });
 }
 
 function click(sectionId: string, anchor: HTMLAnchorElement) {
@@ -49,6 +63,11 @@ beforeEach(() => {
   vi.stubGlobal("cancelAnimationFrame", vi.fn());
   vi.stubGlobal("matchMedia", () => ({ matches: false }));
   window.scrollTo = vi.fn() as typeof window.scrollTo;
+  startAt(0);
+  Object.defineProperty(document.documentElement, "scrollHeight", {
+    configurable: true,
+    value: 30_000,
+  });
 });
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -85,5 +104,35 @@ describe("navbar flight and the section lock", () => {
     const event = click("missing", layout());
     expect(event.preventDefault).not.toHaveBeenCalled();
     expect(goTo).not.toHaveBeenCalled();
+  });
+
+  it("lands on the layout top while the section still wears its entrance transform", () => {
+    goTo.mockReturnValue(false);
+    startAt(500);
+    click("report", layout());
+    runFrames(60);
+    expect(lastScrollTop()).toBe(2000);
+  });
+
+  it("lands on the pin spacer of a pinned section", () => {
+    goTo.mockReturnValue(false);
+    startAt(9000);
+    click(
+      "report",
+      layout('<div class="pin-spacer"><section id="report"></section></div>'),
+    );
+    runFrames(60);
+    expect(lastScrollTop()).toBe(2000);
+  });
+
+  it("stops at the end of the page for a section below the last screen", () => {
+    goTo.mockReturnValue(false);
+    Object.defineProperty(document.documentElement, "scrollHeight", {
+      configurable: true,
+      value: 2400,
+    });
+    click("report", layout());
+    runFrames(60);
+    expect(lastScrollTop()).toBe(2400 - window.innerHeight);
   });
 });

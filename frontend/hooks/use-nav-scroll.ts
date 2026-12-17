@@ -7,6 +7,7 @@ import {
 } from "@/lib/landing-nav-scroll";
 import type { FlightPath } from "@/lib/landing-nav-scroll";
 import { goTo } from "@/components/landing/scroll-lock/go-to";
+import { layoutTop } from "@/components/landing/scroll-lock/sections";
 import {
   bounceHeading,
   createFlight,
@@ -68,10 +69,12 @@ function startFlight(
   active: RefObject<Flight | null>,
   stop: () => void,
 ) {
-  const target = section.closest(".pin-spacer") ?? section;
+  const target = section.closest<HTMLElement>(".pin-spacer") ?? section;
   const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
-  const destination =
-    target.getBoundingClientRect().top + window.scrollY - margin;
+  const destination = Math.min(
+    layoutTop(target) - margin,
+    document.documentElement.scrollHeight - window.innerHeight,
+  );
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     target.scrollIntoView({ behavior: "instant" });
     return;
