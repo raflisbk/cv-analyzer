@@ -83,8 +83,9 @@ it("moves the fades to the side that still hides tools as it scrolls", () => {
   expect(fade("end")).toHaveAttribute("data-visible", "false");
 });
 
-it("re-measures when the toolbar is resized", () => {
+it("re-measures when the toolbar or one of its tools is resized", () => {
   const callbacks: (() => void)[] = [];
+  const observed: Element[] = [];
   const disconnect = vi.fn();
   vi.stubGlobal(
     "ResizeObserver",
@@ -92,7 +93,9 @@ it("re-measures when the toolbar is resized", () => {
       constructor(callback: () => void) {
         callbacks.push(callback);
       }
-      observe() {}
+      observe(target: Element) {
+        observed.push(target);
+      }
       disconnect = disconnect;
     },
   );
@@ -101,6 +104,10 @@ it("re-measures when the toolbar is resized", () => {
       <button type="button">Bold</button>
     </ToolbarScroller>,
   );
+  expect(observed).toEqual([
+    screen.getByRole("toolbar"),
+    screen.getByRole("button", { name: "Bold" }),
+  ]);
   expect(fade("end")).toHaveAttribute("data-visible", "false");
   setMetrics(screen.getByRole("toolbar"), 300, 1000);
   act(() => callbacks.forEach((callback) => callback()));
