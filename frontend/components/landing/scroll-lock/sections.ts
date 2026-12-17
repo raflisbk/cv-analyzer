@@ -19,7 +19,7 @@ const SECTION_IDS = [
   "footer",
 ];
 
-function layoutTop(element: HTMLElement) {
+export function layoutTop(element: HTMLElement) {
   let top = 0;
   for (
     let node: HTMLElement | null = element;
