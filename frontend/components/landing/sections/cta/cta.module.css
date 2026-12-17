@@ -114,7 +114,7 @@
     container-type: size;
   }
 }
-@container (max-height: 370px), (max-width: 960px) and (max-height: 440px) {
+@container (max-height: 370px) or ((max-width: 960px) and (max-height: 440px)) {
   .copy {
     gap: 12px;
   }
