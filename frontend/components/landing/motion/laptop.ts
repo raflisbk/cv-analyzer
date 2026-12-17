@@ -7,12 +7,12 @@ function expandPanel(panel: HTMLElement, progress: number) {
   if (window.innerWidth <= 860) {
     return;
   }
+  const pinned = getComputedStyle(panel).position === "fixed";
   const wide = Math.min(1600, window.innerWidth - 32);
   const amount = Math.min(1, progress / 0.12);
   const width = wide + (window.innerWidth - wide) * amount;
   panel.style.width = `${width}px`;
   panel.style.maxWidth = `${width}px`;
-  const pinned = getComputedStyle(panel).position === "fixed";
   panel.style.left = pinned ? `${(window.innerWidth - width) / 2}px` : "0px";
   panel.style.borderRadius = `${48 * (1 - amount)}px`;
 }
