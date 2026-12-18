@@ -22,8 +22,9 @@ export default function CvsList() {
   const [view, setView] = useCvsView();
   const filter = useVisibleCvs(cvs);
   const showTools = isLoading || cvs.length > 0;
+  const empty = !isLoading && !isError && cvs.length === 0;
   return (
-    <section className={styles.page}>
+    <section className={styles.page} data-empty={empty || undefined}>
       <CvsHeader summary={summarize(cvs)} />
       {showTools && (
         <CvsToolbar

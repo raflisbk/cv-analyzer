@@ -101,6 +101,35 @@ describe("CvsList header", () => {
   });
 });
 
+describe("CvsList empty heading state", () => {
+  function page(container: HTMLElement) {
+    return container.querySelector("section");
+  }
+  it("marks the page empty once an empty list has loaded", async () => {
+    vi.mocked(listCvs).mockResolvedValue([]);
+    const { container } = show();
+    await screen.findByRole("heading", { name: "Your first CV starts here" });
+    expect(page(container)).toHaveAttribute("data-empty", "true");
+  });
+  it("leaves the page unmarked when CVs exist", async () => {
+    vi.mocked(listCvs).mockResolvedValue([makeCv()]);
+    const { container } = show();
+    await screen.findByText("one.pdf");
+    expect(page(container)).not.toHaveAttribute("data-empty");
+  });
+  it("leaves the page unmarked while loading", () => {
+    vi.mocked(listCvs).mockReturnValue(new Promise(() => undefined));
+    const { container } = show();
+    expect(page(container)).not.toHaveAttribute("data-empty");
+  });
+  it("leaves the page unmarked when loading fails", async () => {
+    vi.mocked(listCvs).mockRejectedValue(new Error("offline"));
+    const { container } = show();
+    await screen.findByRole("alert");
+    expect(page(container)).not.toHaveAttribute("data-empty");
+  });
+});
+
 describe("CvsList cards", () => {
   it("shows a scored card with both workspace links", async () => {
     vi.mocked(listCvs).mockResolvedValue([makeCv({ score: 77 })]);
