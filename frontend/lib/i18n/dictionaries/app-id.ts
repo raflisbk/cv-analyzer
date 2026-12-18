@@ -147,7 +147,6 @@ const appId = {
     emptyDropTitle: "Taruh CV kamu di sini",
     emptyDropHint: "PDF atau DOCX · CV kamu tetap milikmu",
     emptySample: "Lihat contoh laporan Samuel",
-    emptyPathyNote: "Hai, aku Pathy!",
     emptyPathyAlt: "Pathy melambaikan tangan",
     emptyScoreChip: "Skor keluar dalam beberapa menit",
     statusProcessing: "Menganalisis",
