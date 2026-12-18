@@ -51,6 +51,13 @@ describe("CvsEmpty", () => {
     expect(cloud).toHaveAttribute("alt", "");
   });
 
+  it("draws the orbit behind Pathy as a hidden decoration", () => {
+    const { container } = render(withLocale(<CvsEmpty />));
+    const orbit = container.querySelector("figure svg");
+    expect(orbit).toHaveAttribute("aria-hidden", "true");
+    expect(orbit?.nextElementSibling).toHaveAttribute("alt", "Pathy waving");
+  });
+
   it.each(["en", "id"] as const)(
     "shows Pathy without the %s score chip or handwritten note",
     (locale) => {
