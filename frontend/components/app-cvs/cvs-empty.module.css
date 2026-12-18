@@ -1,0 +1,174 @@
+.empty {
+  composes: tokens from "../app-ui/tokens.module.css";
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  align-items: center;
+  gap: 24px 48px;
+  padding: 12px 0 8px;
+}
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  min-width: 0;
+}
+.copy h2 {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--ui-display);
+  font-weight: 800;
+  font-size: clamp(34px, 5vw, 48px);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.copy p {
+  margin: 0;
+  max-width: 46ch;
+  font-family: var(--ui-body);
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.drop {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 540px;
+  margin-top: 18px;
+  padding: 16px 20px 16px 16px;
+  background: var(--ui-blush-soft);
+  border: 2px dashed var(--paper-line);
+  border-radius: 20px;
+}
+.drop[data-active] {
+  background: var(--ui-blush);
+  border-color: var(--accent);
+}
+.cloud {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+.dropText {
+  display: grid;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--ui-body);
+}
+.dropText b {
+  font-size: 17px;
+  font-weight: 700;
+}
+.dropText span {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.drop > button {
+  flex: none;
+}
+.sample {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-family: var(--ui-body);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--ui-punk);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 5px;
+}
+@media (hover: hover) {
+  .drop:hover {
+    border-color: var(--text);
+  }
+  .drop[data-active]:hover {
+    border-color: var(--accent);
+  }
+  .sample:hover {
+    color: var(--accent-deep);
+    text-decoration-thickness: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drop {
+    transition:
+      border-color 0.18s ease-out,
+      background 0.18s ease-out;
+  }
+  .sample {
+    transition:
+      color 0.18s ease-out,
+      text-decoration-thickness 0.18s ease-out;
+  }
+}
+.pathy {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  margin: 0;
+}
+.circle {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ui-blush);
+}
+.pathyImage {
+  position: absolute;
+  top: 7%;
+  left: 13.6%;
+  width: 72.7%;
+  height: auto;
+  filter: drop-shadow(0 26px 22px rgba(120, 30, 10, 0.28));
+}
+.hand {
+  position: absolute;
+  top: -11%;
+  right: -2%;
+  font-family: var(--ui-hand);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--accent-deep);
+  transform: rotate(-6deg);
+}
+@media (max-width: 860px) {
+  .empty {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pathy {
+    width: 200px;
+    margin-top: 28px;
+  }
+  .hand {
+    top: -14%;
+    right: -30%;
+    font-size: 26px;
+  }
+}
+@media (max-width: 520px) {
+  .drop {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 14px;
+  }
+  .cloud {
+    width: 64px;
+    height: 64px;
+  }
+  .drop > button {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}

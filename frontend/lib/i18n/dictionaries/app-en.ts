@@ -140,6 +140,11 @@ const appEn = {
     emptyTitle: "Your first CV starts here",
     emptyBody:
       "Upload one PDF or DOCX file. The score and fixes arrive in a few minutes.",
+    emptyDropTitle: "Drop your CV here",
+    emptyDropHint: "PDF or DOCX · your CV stays yours",
+    emptySample: "View Samuel's sample report",
+    emptyPathyNote: "Hi, I'm Pathy!",
+    emptyPathyAlt: "Pathy waving",
     statusProcessing: "Analysing",
     statusFailed: "Failed",
     tryAgain: "Try again",

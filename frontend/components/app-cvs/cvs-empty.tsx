@@ -1,22 +1,25 @@
 "use client";
 
+import Link from "next/link";
 import { useT } from "@/components/i18n/i18n-provider";
-import UploadCvButton from "@/components/app-shell/upload-cv-button";
-import CvsIcon from "./cvs-icon";
-import toolbar from "./cvs-toolbar.module.css";
-import styles from "./cvs.module.css";
+import CvsEmptyDropzone from "./cvs-empty-dropzone";
+import CvsEmptyPathy from "./cvs-empty-pathy";
+import styles from "./cvs-empty.module.css";
 
 export default function CvsEmpty() {
   const { t } = useT();
   return (
     <div className={styles.empty}>
-      <h2>{t("app.cvs.emptyTitle")}</h2>
-      <p>{t("app.cvs.emptyBody")}</p>
-      <UploadCvButton
-        variant="bare"
-        className={toolbar.upload}
-        icon={<CvsIcon name="up" />}
-      />
+      <div className={styles.copy}>
+        <h2>{t("app.cvs.emptyTitle")}</h2>
+        <p>{t("app.cvs.emptyBody")}</p>
+        <CvsEmptyDropzone />
+        <Link className={styles.sample} href="/#report">
+          {t("app.cvs.emptySample")}
+          <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+      <CvsEmptyPathy />
     </div>
   );
 }
