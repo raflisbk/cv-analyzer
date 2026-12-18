@@ -34,13 +34,22 @@
 }
 .vertical .item {
   min-height: 42px;
-  padding: 0 14px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  padding: 6px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  white-space: normal;
   text-align: left;
 }
-.item:hover {
-  color: var(--ui-text);
+.vertical .value {
+  margin-left: auto;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .item:hover {
+    color: var(--ui-text);
+  }
 }
 .item:focus-visible {
   outline: 3px solid var(--ui-red);
