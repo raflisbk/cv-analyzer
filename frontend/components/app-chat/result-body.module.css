@@ -1,0 +1,7 @@
+.summary dl {
+  grid-template-columns: max-content 1fr;
+}
+.summary dl > div {
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
