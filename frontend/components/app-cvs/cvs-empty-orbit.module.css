@@ -53,7 +53,7 @@
   fill: var(--ui-red);
 }
 .floor {
-  fill: rgba(120, 30, 10, 0.2);
+  fill: var(--ui-indicator-edge);
 }
 @media (max-width: 600px) {
   .compactHidden {
