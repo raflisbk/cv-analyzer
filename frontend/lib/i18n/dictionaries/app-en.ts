@@ -70,6 +70,7 @@ const appEn = {
   conversation: {
     loading: "Loading conversation",
     loadError: "Could not load this conversation.",
+    loadErrorBody: "Check your connection, then try again.",
     retry: "Try again",
     empty: "No messages yet. Start the conversation below.",
   },

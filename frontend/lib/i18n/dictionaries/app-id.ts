@@ -73,6 +73,7 @@ const appId = {
   conversation: {
     loading: "Memuat percakapan",
     loadError: "Percakapan ini belum bisa dimuat.",
+    loadErrorBody: "Cek koneksi kamu, lalu coba lagi.",
     retry: "Coba lagi",
     empty: "Belum ada pesan. Mulai ngobrol di bawah, yuk.",
   },
