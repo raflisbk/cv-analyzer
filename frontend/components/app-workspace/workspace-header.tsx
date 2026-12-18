@@ -7,6 +7,7 @@ import { WorkspaceTitle } from "./workspace-title";
 import { WorkspaceLockup } from "./bar/workspace-lockup";
 import { WorkspaceExportButton } from "./bar/workspace-export-button";
 import { WorkspaceAccount } from "./bar/workspace-account";
+import type { WorkspaceLock } from "./workspace-lock";
 import bar from "./bar/workspace-bar.module.css";
 
 export type WorkspaceView = "editor" | "pdf" | "report";
@@ -19,7 +20,9 @@ export function WorkspaceHeader({
   view,
   setView,
   onExport,
-}: {
+  ready = true,
+  lockedViews = [],
+}: Partial<WorkspaceLock> & {
   name: string;
   role: string;
   version?: string;
@@ -38,13 +41,13 @@ export function WorkspaceHeader({
           name={name}
           role={role}
           version={version}
-          saveState={saveState}
+          saveState={ready ? saveState : undefined}
         />
       </div>
-      <ViewSwitch view={view} setView={setView} />
+      <ViewSwitch view={view} setView={setView} locked={lockedViews} />
       <div className={`${bar.side} ${bar.end}`}>
         <HelpButton helpKey="views" />
-        <WorkspaceExportButton onExport={onExport} />
+        <WorkspaceExportButton onExport={onExport} disabled={!ready} />
         <WorkspaceAccount />
       </div>
     </header>

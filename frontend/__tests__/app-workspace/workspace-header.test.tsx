@@ -2,10 +2,18 @@ import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { render } from "../i18n/render-with-locale";
 import { WorkspaceHeader } from "@/components/app-workspace/workspace-header";
+import {
+  workspaceLock,
+  type WorkspaceLock,
+} from "@/components/app-workspace/workspace-lock";
 
 afterEach(cleanup);
 
-function renderHeader(saveState = "idle", locale: "en" | "id" = "en") {
+function renderHeader(
+  saveState = "idle",
+  locale: "en" | "id" = "en",
+  lock: Partial<WorkspaceLock> = {},
+) {
   const props = {
     name: "Mira Analyst CV.pdf",
     role: "Analyst",
@@ -14,6 +22,7 @@ function renderHeader(saveState = "idle", locale: "en" | "id" = "en") {
     view: "editor" as const,
     setView: vi.fn(),
     onExport: vi.fn(),
+    ...lock,
   };
   render(<WorkspaceHeader {...props} />, locale);
   return props;
@@ -69,4 +78,44 @@ it("translates the bar to Indonesian", () => {
   expect(screen.getByText("Analyst · v3 · Menyimpan…")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Laporan lengkap" })).toBeVisible();
   expect(screen.getByRole("button", { name: "Ekspor" })).toBeVisible();
+});
+
+it("hides the save state and disables export and the report tab while running", () => {
+  const props = renderHeader("saved", "en", workspaceLock("preparing"));
+  expect(screen.getByText("Analyst · v3")).toBeInTheDocument();
+  expect(screen.queryByText(/Saved/)).not.toBeInTheDocument();
+  const exportButton = screen.getByRole("button", { name: "Export" });
+  const report = screen.getByRole("button", { name: "Full report" });
+  expect(exportButton).toHaveAttribute("aria-disabled", "true");
+  expect(report).toHaveAttribute("aria-disabled", "true");
+  expect(screen.getByRole("button", { name: "PDF" })).not.toHaveAttribute(
+    "aria-disabled",
+  );
+  fireEvent.click(exportButton);
+  fireEvent.click(report);
+  expect(props.onExport).not.toHaveBeenCalled();
+  expect(props.setView).not.toHaveBeenCalled();
+});
+
+it("disables the editor and report tabs when the analysis failed", () => {
+  const props = renderHeader("saved", "id", workspaceLock("failed"));
+  expect(screen.queryByText(/Tersimpan/)).not.toBeInTheDocument();
+  for (const name of ["Editor", "Laporan lengkap", "Ekspor"]) {
+    expect(screen.getByRole("button", { name })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+  }
+  fireEvent.click(screen.getByRole("button", { name: "Editor" }));
+  expect(props.setView).not.toHaveBeenCalled();
+});
+
+it("keeps every control enabled once the job is ready", () => {
+  renderHeader("saved", "en", workspaceLock("ready"));
+  expect(screen.getByText("Analyst · v3 · Saved")).toBeInTheDocument();
+  for (const name of ["Editor", "PDF", "Full report", "Export"]) {
+    expect(screen.getByRole("button", { name })).not.toHaveAttribute(
+      "aria-disabled",
+    );
+  }
 });

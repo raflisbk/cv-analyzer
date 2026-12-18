@@ -3,6 +3,7 @@ import type { useAppWorkspaceData } from "@/hooks/use-app-workspace-data";
 import type { useAppWorkspaceNavigation } from "@/hooks/use-app-workspace-navigation";
 import type { useDraftSave } from "@/hooks/use-draft-save";
 import { WorkspaceHeader } from "./workspace-header";
+import { workspaceLock } from "./workspace-lock";
 
 export function WorkspacePageHeader({
   data,
@@ -27,6 +28,7 @@ export function WorkspacePageHeader({
       view={navigation.view}
       setView={(next) => navigation.navigate("view", next)}
       onExport={onExport}
+      {...workspaceLock(hydration?.status)}
     />
   );
 }

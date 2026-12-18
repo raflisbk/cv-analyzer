@@ -37,6 +37,11 @@
 .flat:hover {
   box-shadow: inset 0 0 0 1.5px var(--app-red);
 }
+.flat[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: inset 0 0 0 1.5px var(--ws-line);
+}
 .flat:focus-visible {
   outline: 3px solid var(--app-red);
   outline-offset: 2px;
@@ -104,6 +109,10 @@
   background: var(--surface-raised);
   color: var(--text);
   box-shadow: inset 0 -3px #781e0a33;
+}
+.nav button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
 }
 .nav button:focus-visible {
   outline: 3px solid var(--app-red);

@@ -2,7 +2,13 @@ import { ArrowUpRight } from "lucide-react";
 import { useT } from "@/components/i18n/i18n-provider";
 import bar from "./workspace-bar.module.css";
 
-export function WorkspaceExportButton({ onExport }: { onExport: () => void }) {
+export function WorkspaceExportButton({
+  onExport,
+  disabled = false,
+}: {
+  onExport: () => void;
+  disabled?: boolean;
+}) {
   const { t } = useT();
   return (
     <button
@@ -10,7 +16,8 @@ export function WorkspaceExportButton({ onExport }: { onExport: () => void }) {
       data-tour="workspace-export"
       className={bar.flat}
       aria-label={t("appWorkspace.export")}
-      onClick={onExport}
+      aria-disabled={disabled || undefined}
+      onClick={disabled ? undefined : onExport}
     >
       <ArrowUpRight
         className={bar.exportIcon}
