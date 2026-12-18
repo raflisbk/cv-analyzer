@@ -13,6 +13,7 @@ const appWorkspaceEn = {
     editor: "Editor",
     pdf: "PDF",
     report: "Full report",
+    reportShort: "Full report",
   },
   toolbar: {
     label: "Formatting",
@@ -75,7 +76,12 @@ const appWorkspaceEn = {
   },
   state: {
     loading: "Loading workspace",
-    failed: "Analysis failed. Please try another CV.",
+    loadingHome: "Loading your workspace",
+    failedTitle: "This analysis didn't finish",
+    failedBody:
+      "We couldn't finish analysing this CV. Try another file, or head back to your CVs.",
+    tryAnother: "Try another CV",
+    backToCvs: "Back to my CVs",
     loadError: "Workspace could not load.",
     retry: "Try again",
     loadingFile: "Loading original file…",
