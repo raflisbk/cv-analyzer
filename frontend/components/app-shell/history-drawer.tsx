@@ -1,7 +1,7 @@
 "use client";
 
+import { useId } from "react";
 import { useAppShellHistoryDrawer } from "@/hooks/use-app-shell-history-drawer";
-import { useT } from "@/components/i18n/i18n-provider";
 import HistoryDrawerBody from "./history-drawer-body";
 import drawerStyles from "./drawer.module.css";
 
@@ -14,28 +14,36 @@ export default function HistoryDrawer({
   close: () => void;
   newChat: () => void;
 }) {
-  const { t } = useT();
   const state = useAppShellHistoryDrawer(open, close);
+  const titleId = useId();
   return (
     <>
       {open && (
         <button
           className={drawerStyles.scrim}
           type="button"
-          aria-label={t("app.drawer.close")}
+          tabIndex={-1}
+          aria-hidden="true"
           onClick={close}
         />
       )}
-      <aside
+      <section
         ref={state.ref}
         className={drawerStyles.drawer}
         data-open={open}
         inert={!open}
         aria-hidden={!open}
-        aria-label={t("app.drawer.title")}
+        role={open ? "dialog" : undefined}
+        aria-modal={open ? true : undefined}
+        aria-labelledby={open ? titleId : undefined}
       >
-        <HistoryDrawerBody state={state} close={close} newChat={newChat} />
-      </aside>
+        <HistoryDrawerBody
+          state={state}
+          close={close}
+          newChat={newChat}
+          titleId={titleId}
+        />
+      </section>
     </>
   );
 }
