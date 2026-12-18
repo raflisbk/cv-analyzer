@@ -1,7 +1,7 @@
 .empty {
   composes: tokens from "../app-ui/tokens.module.css";
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   align-items: center;
   gap: 24px 48px;
   padding: 12px 0 8px;
@@ -33,6 +33,7 @@
 }
 .drop {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 18px;
   width: 100%;
@@ -56,7 +57,7 @@
 .dropText {
   display: grid;
   gap: 3px;
-  flex: 1;
+  flex: 1 1 180px;
   min-width: 0;
   font-family: var(--ui-body);
 }
@@ -109,7 +110,7 @@
 }
 .pathy {
   position: relative;
-  justify-self: center;
+  justify-self: end;
   width: min(100%, 440px);
   aspect-ratio: 1;
   margin: 0;
@@ -145,6 +146,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .pathy {
+    justify-self: center;
     width: 200px;
     margin-top: 28px;
   }
@@ -156,7 +158,6 @@
 }
 @media (max-width: 520px) {
   .drop {
-    flex-wrap: wrap;
     gap: 14px;
     padding: 14px;
   }
