@@ -138,17 +138,23 @@
 }
 @media (max-width: 720px) {
   .bar {
-    flex-wrap: wrap;
-  }
-  .field {
-    flex-basis: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .tools {
-    width: 100%;
-    min-width: 0;
+    display: contents;
+  }
+  .field {
+    grid-area: 1 / 1;
+  }
+  .viewSwitch {
+    grid-area: 1 / 2;
   }
   .select {
-    flex: 1;
+    grid-area: 2 / 1;
     min-width: 0;
+  }
+  .upload {
+    grid-area: 2 / 2;
   }
 }
