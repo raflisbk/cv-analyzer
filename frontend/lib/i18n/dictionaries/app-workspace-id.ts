@@ -17,6 +17,7 @@ const appWorkspaceId = {
     editor: "Editor",
     pdf: "PDF",
     report: "Laporan lengkap",
+    reportShort: "Laporan",
   },
   toolbar: {
     label: "Format teks",
@@ -79,7 +80,12 @@ const appWorkspaceId = {
   },
   state: {
     loading: "Memuat workspace",
-    failed: "Analisis gagal. Coba CV lain, ya.",
+    loadingHome: "Memuat workspace kamu",
+    failedTitle: "Analisisnya belum selesai",
+    failedBody:
+      "Kami belum bisa menyelesaikan analisis CV ini. Coba file lain, atau kembali ke CV kamu.",
+    tryAnother: "Coba CV lain",
+    backToCvs: "Kembali ke CV kamu",
     loadError: "Workspace belum bisa dimuat.",
     retry: "Coba lagi",
     loadingFile: "Memuat file asli…",
