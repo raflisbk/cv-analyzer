@@ -6,6 +6,7 @@ import { useT } from "@/components/i18n/i18n-provider";
 import { pathyPoseSrc, type PathyPose } from "@/lib/pathy/pose";
 import { useAuthStore } from "@/stores/auth-store";
 import styles from "./home.module.css";
+import heroStyles from "./home-hero.module.css";
 
 const QUIPS: [PathyPose, string][] = [
   ["idea", "app.home.quipJob"],
@@ -50,7 +51,7 @@ export default function HomeHero() {
       <p className={styles.hand} aria-live="polite">
         {quip ? t(quip[1]) : t("app.home.note")}
       </p>
-      <h1>
+      <h1 className={heroStyles.greeting}>
         {name
           ? t("app.chat.greetingNamed", { name })
           : t("app.chat.greetingAnon")}{" "}
