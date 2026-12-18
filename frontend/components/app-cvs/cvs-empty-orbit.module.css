@@ -1,0 +1,62 @@
+.orbit {
+  position: absolute;
+  top: calc(var(--pathy-w) * 0.139);
+  left: 0;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+.haloCore {
+  stop-color: var(--ui-blush-soft);
+}
+.haloMid {
+  stop-color: color-mix(in srgb, var(--ui-blush-soft) 45%, var(--ui-blush));
+}
+.haloEdge {
+  stop-color: var(--ui-blush);
+  stop-opacity: 0;
+}
+.outerRing {
+  fill: none;
+  stroke: var(--ui-surface);
+  stroke-opacity: 0.75;
+  stroke-width: 3;
+}
+.dottedRing {
+  fill: none;
+  stroke: var(--ui-red);
+  stroke-opacity: 0.28;
+  stroke-width: 2.5;
+  stroke-dasharray: 1 11;
+  stroke-linecap: round;
+}
+.ringDot {
+  fill: var(--ui-surface);
+  stroke: var(--ui-red);
+  stroke-width: 2;
+}
+.sparkleSun,
+.sparkleSnow {
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.sparkleSun {
+  fill: var(--ui-punk);
+  stroke: var(--ui-ink);
+}
+.sparkleSnow {
+  fill: var(--ui-snow);
+  stroke: var(--ui-red);
+}
+.sparkleRed {
+  fill: var(--ui-red);
+}
+.floor {
+  fill: rgba(120, 30, 10, 0.2);
+}
+@media (max-width: 600px) {
+  .compactHidden {
+    display: none;
+  }
+}
