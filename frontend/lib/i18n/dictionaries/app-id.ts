@@ -140,6 +140,7 @@ const appId = {
     legendFail: "Gagal",
     shown: "{count} CV ditampilkan",
     noMatch: 'Tidak ada CV yang cocok dengan "{query}". Coba kata lain.',
+    emptyKicker: "Mulai di sini",
     emptyTitle: "CV pertamamu mulai di sini",
     emptyBody:
       "Unggah satu file PDF atau DOCX. Skor dan saran perbaikan keluar dalam beberapa menit.",
@@ -148,6 +149,7 @@ const appId = {
     emptySample: "Lihat contoh laporan Samuel",
     emptyPathyNote: "Hai, aku Pathy!",
     emptyPathyAlt: "Pathy melambaikan tangan",
+    emptyScoreChip: "Skor keluar dalam beberapa menit",
     statusProcessing: "Menganalisis",
     statusFailed: "Gagal",
     tryAgain: "Coba lagi",

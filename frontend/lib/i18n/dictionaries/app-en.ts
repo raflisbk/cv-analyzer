@@ -137,6 +137,7 @@ const appEn = {
     legendFail: "Failed",
     shown: "{count} CVs shown",
     noMatch: 'No CV matches "{query}". Try another word.',
+    emptyKicker: "Start here",
     emptyTitle: "Your first CV starts here",
     emptyBody:
       "Upload one PDF or DOCX file. The score and fixes arrive in a few minutes.",
@@ -145,6 +146,7 @@ const appEn = {
     emptySample: "View Samuel's sample report",
     emptyPathyNote: "Hi, I'm Pathy!",
     emptyPathyAlt: "Pathy waving",
+    emptyScoreChip: "Score in a few minutes",
     statusProcessing: "Analysing",
     statusFailed: "Failed",
     tryAgain: "Try again",
