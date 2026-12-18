@@ -50,6 +50,14 @@ describe("app header hover states", () => {
     ).toHaveLength(1);
   });
 
+  it("keeps every header press state under (hover: hover)", () => {
+    expect(outside(header, "(hover: hover)")).not.toMatch(/:active/);
+    const hover = mediaBlocks(header, "(hover: hover)").join("\n");
+    expect(hover).toMatch(
+      /\.logo:hover:active,\s*\.nav a:not\(\[aria-current="page"\]\):hover:active\s*\{[^}]*translate:\s*0 1px/,
+    );
+  });
+
   it("gives the hamburger and avatar a ringed chip with a bottom edge that presses 1px", () => {
     const hover = mediaBlocks(header, "(hover: hover)").join("\n");
     expect(hover).toMatch(
