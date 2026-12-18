@@ -120,6 +120,7 @@ const appEn = {
   cvs: {
     loading: "Loading CVs",
     loadError: "Could not load your CVs.",
+    loadErrorBody: "Check your connection, then try again.",
     retry: "Try again",
     report: "Report",
     edit: "Edit",

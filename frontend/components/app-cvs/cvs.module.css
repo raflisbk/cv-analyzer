@@ -104,25 +104,6 @@
   font-weight: 600;
   color: var(--text-muted);
 }
-.error {
-  margin: 0;
-  font-weight: 600;
-}
-.error button {
-  font: inherit;
-  font-weight: 700;
-  text-decoration: underline;
-  background: none;
-  border: 0;
-  color: var(--accent-deep);
-  cursor: pointer;
-}
-@media (hover: hover) {
-  .error button:hover {
-    color: var(--text);
-    text-decoration-thickness: 3px;
-  }
-}
 @media (max-width: 720px) {
   .note {
     display: none;

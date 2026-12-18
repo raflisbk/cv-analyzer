@@ -41,6 +41,22 @@ describe("CvsList states", () => {
       screen.getByRole("button", { name: "Try again" }),
     ).toBeInTheDocument();
   });
+  it("shows the error as a card with Pathy and a retry that refetches", async () => {
+    vi.mocked(listCvs).mockRejectedValueOnce(new Error("offline"));
+    vi.mocked(listCvs).mockResolvedValueOnce([makeCv()]);
+    const { container } = show();
+    const title = await screen.findByRole("heading", {
+      name: "Could not load your CVs.",
+    });
+    expect(title.closest("section")).toHaveTextContent(
+      "Check your connection, then try again.",
+    );
+    expect(container.querySelector("img[src*='sad']")).not.toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(listCvs).toHaveBeenCalledTimes(2);
+    expect(await screen.findByText(makeCv().fileName)).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
   it("shows a loading status with skeleton cards", () => {
     vi.mocked(listCvs).mockReturnValue(new Promise(() => undefined));
     show();
