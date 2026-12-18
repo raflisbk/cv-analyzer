@@ -76,8 +76,38 @@
   color: var(--text);
   box-shadow: inset 0 0 0 2px var(--line);
 }
-.ghost:hover {
-  box-shadow: inset 0 0 0 2px var(--text);
+@media (hover: hover) {
+  .ghost:hover {
+    background: var(--surface-tint);
+    box-shadow:
+      inset 0 0 0 2px var(--text),
+      inset 0 -4px var(--text);
+  }
+  .solid:hover {
+    box-shadow: inset 0 -4px rgba(26, 11, 7, 0.35);
+  }
+  .solid:not(.destructive):hover {
+    background: var(--accent-red-deep);
+    color: var(--surface);
+  }
+  .ghost:hover:active,
+  .solid:hover:active {
+    box-shadow: inset 0 0 0 2px transparent;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ghost,
+  .solid {
+    transition:
+      background 0.15s ease-out,
+      color 0.15s ease-out,
+      box-shadow 0.15s ease-out,
+      transform 0.12s ease-out;
+  }
+  .ghost:active,
+  .solid:active {
+    transform: translateY(1px);
+  }
 }
 .solid {
   background: var(--text);
