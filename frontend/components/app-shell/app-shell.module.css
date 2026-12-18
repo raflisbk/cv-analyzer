@@ -98,6 +98,11 @@
   background-image: radial-gradient(var(--app-dots) 1.5px, transparent 1.5px);
   background-size: 24px 24px;
 }
+@media (max-width: 860px) {
+  .app:not([data-chat="true"]) .main {
+    padding-bottom: var(--app-fab-clearance);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .pill {
     transition: none;
