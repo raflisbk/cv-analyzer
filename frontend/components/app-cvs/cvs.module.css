@@ -136,6 +136,12 @@
   color: var(--accent-deep);
   cursor: pointer;
 }
+@media (hover: hover) {
+  .error button:hover {
+    color: var(--text);
+    text-decoration-thickness: 3px;
+  }
+}
 @media (max-width: 720px) {
   .note {
     display: none;
