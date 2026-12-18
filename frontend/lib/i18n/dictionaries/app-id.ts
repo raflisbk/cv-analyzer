@@ -124,6 +124,7 @@ const appId = {
   cvs: {
     loading: "Memuat CV",
     loadError: "CV kamu belum bisa dimuat.",
+    loadErrorBody: "Cek koneksi kamu, lalu coba lagi.",
     retry: "Coba lagi",
     report: "Laporan",
     edit: "Edit",

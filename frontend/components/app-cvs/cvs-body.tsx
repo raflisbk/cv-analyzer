@@ -7,12 +7,15 @@ import CvAddTile from "./cv-add-tile";
 import CvCard from "./cv-card";
 import CvRows from "./cv-rows";
 import CvsEmpty from "./cvs-empty";
+import CvsError from "./cvs-error";
 import CvsSkeleton from "./cvs-skeleton";
 import styles from "./cvs.module.css";
 
 interface Props {
   loading: boolean;
   failed: boolean;
+  retrying: boolean;
+  onRetry: () => void;
   total: number;
   visible: CvSummary[];
   query: string;
@@ -22,6 +25,8 @@ interface Props {
 export default function CvsBody({
   loading,
   failed,
+  retrying,
+  onRetry,
   total,
   visible,
   query,
@@ -32,7 +37,7 @@ export default function CvsBody({
     return <CvsSkeleton view={view} />;
   }
   if (failed) {
-    return null;
+    return <CvsError retrying={retrying} onRetry={onRetry} />;
   }
   if (total === 0) {
     return <CvsEmpty />;
