@@ -12,6 +12,7 @@
   --app-font-hand: var(--font-hand), cursive;
   --app-gutter-left: max(16px, env(safe-area-inset-left, 0px));
   --app-gutter-right: max(16px, env(safe-area-inset-right, 0px));
+  --app-gutter-bottom: max(8px, env(safe-area-inset-bottom, 0px));
   min-height: 100dvh;
   background: var(--app-red);
   color: var(--app-ink);
