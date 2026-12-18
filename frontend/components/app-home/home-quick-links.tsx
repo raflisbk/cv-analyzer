@@ -27,7 +27,7 @@ export default function HomeQuickLinks({
           );
         })}
       </div>
-      {latest && (
+      {latest ? (
         <Link
           className={styles.resume}
           href={`/app/cvs/${latest.jobId}?view=editor`}
@@ -37,6 +37,13 @@ export default function HomeQuickLinks({
           <span>{t("app.home.continue")}</span>
           <small>{latest.fileName}</small>
         </Link>
+      ) : (
+        <div
+          className={`${styles.resume} ${styles.reserved}`}
+          aria-hidden="true"
+        >
+          <b />
+        </div>
       )}
     </div>
   );

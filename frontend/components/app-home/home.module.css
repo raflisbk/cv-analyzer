@@ -97,6 +97,9 @@
   font: 600 14px var(--app-font-body);
   text-decoration: none;
 }
+.reserved {
+  visibility: hidden;
+}
 .resume b {
   display: grid;
   place-items: center;
