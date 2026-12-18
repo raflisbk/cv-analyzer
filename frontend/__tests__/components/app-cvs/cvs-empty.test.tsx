@@ -14,13 +14,13 @@ const copy: Record<Locale, string[]> = {
   en: [
     "Your first CV starts here",
     "Drop your CV here",
-    "PDF or DOCX · your CV stays yours",
+    "PDF, DOC or DOCX · your CV stays yours",
     "Start here",
   ],
   id: [
     "CV pertamamu mulai di sini",
     "Taruh CV kamu di sini",
-    "PDF atau DOCX · CV kamu tetap milikmu",
+    "PDF, DOC, atau DOCX · CV kamu tetap milikmu",
     "Mulai di sini",
   ],
 };
