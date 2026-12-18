@@ -110,3 +110,51 @@
     transition: none;
   }
 }
+.header .menu:active,
+.avatarButton:active,
+.logo:active,
+.nav a:not([aria-current="page"]):active {
+  translate: 0 1px;
+}
+@media (hover: hover) {
+  .header .menu:hover,
+  .avatarButton:hover {
+    translate: none;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow:
+      inset 0 0 0 2px var(--text),
+      inset 0 -4px var(--text);
+  }
+  .header .menu:hover:active,
+  .avatarButton:hover:active {
+    translate: 0 1px;
+    box-shadow:
+      inset 0 0 0 2px var(--text),
+      inset 0 -1px var(--text);
+  }
+  .logo:hover {
+    border-radius: 10px;
+    outline: 2px solid var(--text);
+    outline-offset: 5px;
+  }
+  .nav a:not([aria-current="page"]):hover {
+    border-radius: 999px;
+    background: var(--nav-hover-bg, var(--surface-tint));
+    color: var(--text);
+    box-shadow: inset 0 0 0 2px var(--text);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .header .menu,
+  .avatarButton,
+  .logo,
+  .nav a {
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s,
+      color 0.15s,
+      outline-color 0.15s,
+      translate 0.12s;
+  }
+}
