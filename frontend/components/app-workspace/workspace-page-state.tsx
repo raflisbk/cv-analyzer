@@ -6,6 +6,8 @@ import type { useAppWorkspaceEdits } from "@/hooks/use-app-workspace-edits";
 import type { useAppWorkspaceNavigation } from "@/hooks/use-app-workspace-navigation";
 import type { useDraftSave } from "@/hooks/use-draft-save";
 import { WorkspaceBody } from "./workspace-body";
+import { WorkspaceFailed } from "./workspace-failed";
+import state from "./workspace-state.module.css";
 
 interface Props {
   jobId: string;
@@ -27,17 +29,22 @@ export function WorkspacePageState({
   onComplete,
 }: Props) {
   const { t } = useT();
-  const status = data.hydration.data?.status;
+  const hydration = data.hydration.data;
+  const status = hydration?.status;
   return (
     <>
       {data.hydration.isLoading && (
         <LoadingSkeleton label={t("appWorkspace.state.loading")} />
       )}
       {status === "preparing" && (
-        <AnalysisProgress jobId={jobId} onComplete={onComplete} />
+        <div className={state.center}>
+          <AnalysisProgress jobId={jobId} onComplete={onComplete} />
+        </div>
       )}
       {status === "failed" && (
-        <p role="alert">{t("appWorkspace.state.failed")}</p>
+        <div className={state.center}>
+          <WorkspaceFailed error={hydration?.error} />
+        </div>
       )}
       {status === "ready" && (
         <WorkspaceBody
