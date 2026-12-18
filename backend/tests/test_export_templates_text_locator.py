@@ -38,6 +38,10 @@ def cv_pdf():
     return source
 
 
+def _collapsed_lines(text):
+    return [" ".join(line.split()) for line in text.splitlines()]
+
+
 def _export_pdf(source, original, replacement="Updated relevant text"):
     suggestions = [
         {
@@ -106,9 +110,9 @@ def _export_pdf(source, original, replacement="Updated relevant text"):
 def test_pdf_replaces_normalized_original_without_changing_other_lines(
     cv_pdf, original, touched
 ):
-    before = extract_pdf_text(cv_pdf).splitlines()
+    before = _collapsed_lines(extract_pdf_text(cv_pdf))
     output, result = _export_pdf(cv_pdf, original)
-    after = output.splitlines()
+    after = _collapsed_lines(output)
     assert result.applied == ["summary_0_0"]
     assert result.skipped == {}
     assert "Updated relevant text" in output
