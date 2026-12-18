@@ -29,7 +29,7 @@ export default function AppHeader({
   return (
     <header className={headerStyles.header}>
       <button
-        className={`${styles.pill} ${styles.snow} ${styles.round}`}
+        className={`${styles.pill} ${styles.snow} ${styles.round} ${headerStyles.menu}`}
         type="button"
         aria-label={t("app.header.history")}
         aria-expanded={drawerOpen}
