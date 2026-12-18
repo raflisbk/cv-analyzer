@@ -73,9 +73,6 @@
   flex: none;
 }
 .sample {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   margin-top: 8px;
   font-family: var(--ui-body);
   font-size: 15px;
@@ -134,7 +131,7 @@
 .hand {
   position: absolute;
   top: -11%;
-  right: -2%;
+  right: 2%;
   font-family: var(--ui-hand);
   font-weight: 700;
   font-size: 34px;

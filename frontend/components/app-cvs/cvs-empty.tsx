@@ -16,7 +16,7 @@ export default function CvsEmpty() {
         <CvsEmptyDropzone />
         <Link className={styles.sample} href="/#report">
           {t("app.cvs.emptySample")}
-          <span aria-hidden="true">→</span>
+          <span aria-hidden="true"> →</span>
         </Link>
       </div>
       <CvsEmptyPathy />
