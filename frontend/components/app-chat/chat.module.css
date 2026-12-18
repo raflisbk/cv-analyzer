@@ -51,6 +51,17 @@
   background: linear-gradient(transparent, var(--surface) 24px);
   pointer-events: none;
 }
+.page[data-empty="true"] .left {
+  justify-content: flex-end;
+}
+.page[data-empty="true"] .scroll {
+  padding-bottom: 24px;
+}
+.page[data-empty="true"] .bottom {
+  position: relative;
+  flex: none;
+  order: 1;
+}
 .bottomInner {
   box-sizing: border-box;
   width: min(740px, 100%);

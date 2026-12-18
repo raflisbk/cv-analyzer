@@ -46,7 +46,7 @@ export default function ChatLayout({
         <div
           className={styles.scroll}
           ref={scroll}
-          style={{ paddingBottom: padding }}
+          style={empty ? undefined : { paddingBottom: padding }}
         >
           <div className={styles.content} ref={content}>
             {children}
