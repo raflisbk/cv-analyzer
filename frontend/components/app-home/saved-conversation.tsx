@@ -17,6 +17,7 @@ import {
 import { restoredAnalysis } from "@/lib/chat-analysis";
 import { writeActiveConversation } from "@/lib/active-conversation";
 import LoadingSkeleton from "@/components/app-shell/loading-skeleton";
+import SavedConversationError from "./saved-conversation-error";
 
 export default function SavedConversation({ id }: { id: string }) {
   const { t } = useT();
@@ -56,12 +57,7 @@ export default function SavedConversation({ id }: { id: string }) {
         <LoadingSkeleton label={t("app.conversation.loading")} />
       )}
       {thread.isError && (
-        <p role="alert">
-          {t("app.conversation.loadError")}{" "}
-          <button onClick={() => thread.refetch()}>
-            {t("app.conversation.retry")}
-          </button>
-        </p>
+        <SavedConversationError onRetry={() => thread.refetch()} />
       )}
       {thread.messages && (
         <ChatConversation
