@@ -13,9 +13,7 @@ const latest = {
 } as CvSummary;
 
 it("reserves a hidden continue slot while no CV is known", () => {
-  const { container } = render(
-    withLocale(<HomeQuickLinks send={vi.fn()} />),
-  );
+  const { container } = render(withLocale(<HomeQuickLinks send={vi.fn()} />));
   const slot = container.querySelector('[aria-hidden="true"]');
   expect(slot?.className).toMatch(/resume/);
   expect(slot?.className).toMatch(/reserved/);
