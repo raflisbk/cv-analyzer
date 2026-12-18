@@ -149,9 +149,9 @@ const appId = {
     emptyKicker: "Mulai di sini",
     emptyTitle: "CV pertamamu mulai di sini",
     emptyBody:
-      "Unggah satu file PDF atau DOCX. Skor dan saran perbaikan keluar dalam beberapa menit.",
+      "Unggah satu file PDF, DOC, atau DOCX. Skor dan saran perbaikan keluar dalam beberapa menit.",
     emptyDropTitle: "Taruh CV kamu di sini",
-    emptyDropHint: "PDF atau DOCX · CV kamu tetap milikmu",
+    emptyDropHint: "PDF, DOC, atau DOCX · CV kamu tetap milikmu",
     emptySample: "Lihat contoh laporan Samuel",
     emptyPathyAlt: "Pathy melambaikan tangan",
     statusProcessing: "Menganalisis",

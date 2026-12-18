@@ -146,9 +146,9 @@ const appEn = {
     emptyKicker: "Start here",
     emptyTitle: "Your first CV starts here",
     emptyBody:
-      "Upload one PDF or DOCX file. The score and fixes arrive in a few minutes.",
+      "Upload one PDF, DOC or DOCX file. The score and fixes arrive in a few minutes.",
     emptyDropTitle: "Drop your CV here",
-    emptyDropHint: "PDF or DOCX · your CV stays yours",
+    emptyDropHint: "PDF, DOC or DOCX · your CV stays yours",
     emptySample: "View Samuel's sample report",
     emptyPathyAlt: "Pathy waving",
     statusProcessing: "Analysing",
