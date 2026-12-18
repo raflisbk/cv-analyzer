@@ -1,21 +1,28 @@
 .pathy {
+  --ring-room: 32px;
   position: relative;
-  width: calc(var(--pathy-w) * 4 / 3);
+  width: var(--pathy-w);
   justify-self: center;
-  margin: calc(-1 * (var(--pad-y) + var(--pathy-rise))) 0 0;
+  margin: calc(-1 * (var(--pad-y) + var(--pathy-rise)))
+    max(0px, calc(var(--pathy-w) / 6 - var(--ring-room))) 0;
 }
 .pathyImage {
   position: relative;
   display: block;
-  width: var(--pathy-w);
+  width: 100%;
   height: auto;
-  margin-inline: auto;
   filter: drop-shadow(0 28px 20px rgba(120, 30, 10, 0.3));
+}
+@media (max-width: 860px) {
+  .pathy {
+    --ring-room: 24px;
+  }
 }
 @media (max-width: 600px) {
   .pathy {
     order: -1;
     justify-self: start;
+    margin-left: calc(var(--pathy-w) / 6);
     margin-bottom: calc(var(--pathy-w) * 0.2);
   }
 }
