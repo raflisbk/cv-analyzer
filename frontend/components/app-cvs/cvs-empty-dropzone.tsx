@@ -24,7 +24,7 @@ export default function CvsEmptyDropzone() {
         alt=""
         width={760}
         height={833}
-        sizes="84px"
+        sizes="78px"
       />
       <div className={styles.dropText}>
         <b>{t("app.cvs.emptyDropTitle")}</b>

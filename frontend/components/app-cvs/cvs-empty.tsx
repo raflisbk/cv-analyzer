@@ -11,6 +11,7 @@ export default function CvsEmpty() {
   return (
     <div className={styles.empty}>
       <div className={styles.copy}>
+        <span className={styles.kicker}>{t("app.cvs.emptyKicker")}</span>
         <h2>{t("app.cvs.emptyTitle")}</h2>
         <p>{t("app.cvs.emptyBody")}</p>
         <CvsEmptyDropzone />

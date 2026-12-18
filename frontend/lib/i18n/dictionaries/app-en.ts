@@ -144,7 +144,6 @@ const appEn = {
     emptyDropTitle: "Drop your CV here",
     emptyDropHint: "PDF or DOCX · your CV stays yours",
     emptySample: "View Samuel's sample report",
-    emptyPathyNote: "Hi, I'm Pathy!",
     emptyPathyAlt: "Pathy waving",
     emptyScoreChip: "Score in a few minutes",
     statusProcessing: "Analysing",
