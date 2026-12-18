@@ -1,17 +1,21 @@
 .pathy {
   position: relative;
-  width: var(--pathy-w);
+  width: calc(var(--pathy-w) * 4 / 3);
+  justify-self: center;
   margin: calc(-1 * (var(--pad-y) + var(--pathy-rise))) 0 0;
 }
 .pathyImage {
+  position: relative;
   display: block;
-  width: 100%;
+  width: var(--pathy-w);
   height: auto;
+  margin-inline: auto;
   filter: drop-shadow(0 28px 20px rgba(120, 30, 10, 0.3));
 }
 @media (max-width: 600px) {
   .pathy {
     order: -1;
-    margin-bottom: 4px;
+    justify-self: start;
+    margin-bottom: calc(var(--pathy-w) * 0.2);
   }
 }
