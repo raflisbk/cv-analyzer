@@ -7,6 +7,7 @@ import ResultActions from "./result-actions";
 import ScoreDimensions from "./score-dimensions";
 import ScoreRing from "./score-ring";
 import scoreStyles from "./score.module.css";
+import bodyStyles from "./result-body.module.css";
 import styles from "./result-card.module.css";
 
 const ringSize = { "--score-ring-size": "84px" } as CSSProperties;
@@ -31,7 +32,10 @@ export default function ResultBody({
   return (
     <div className={styles.fold}>
       <div className={styles.inner}>
-        <div className={scoreStyles.summary} style={ringSize}>
+        <div
+          className={`${scoreStyles.summary} ${bodyStyles.summary}`}
+          style={ringSize}
+        >
           <ScoreRing score={scores.overall} label={sentence} />
           <ScoreDimensions
             dimensions={DIMENSIONS.map((key) => ({ key, score: scores[key] }))}
