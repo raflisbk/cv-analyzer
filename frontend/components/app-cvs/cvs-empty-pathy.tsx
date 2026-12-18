@@ -18,10 +18,6 @@ export default function CvsEmptyPathy() {
         sizes="(max-width: 600px) 140px, (max-width: 1200px) 30vw, 360px"
         priority
       />
-      <figcaption className={styles.chip}>
-        <Image src="/app/icons/report.webp" alt="" width={76} height={76} />
-        {t("app.cvs.emptyScoreChip")}
-      </figcaption>
     </figure>
   );
 }
