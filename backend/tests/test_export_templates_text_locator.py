@@ -1,17 +1,18 @@
 from io import BytesIO
+from typing import Any
 
 import fitz
 import pytest
 from docx import Document
 
-from app.services.export_templates.apply_fixes import apply_fixes
+from app.services.export_templates.apply_fixes import FixResult, apply_fixes
 from app.services.export_templates.html_pdf import extract_pdf_text
 from app.services.export_templates.original_docx import render_original_docx
 from app.services.export_templates.original_pdf import render_original_pdf
 
 
 @pytest.fixture
-def cv_pdf():
+def cv_pdf() -> bytes:
     document = fitz.open()
     page = document.new_page()
     lines = (
@@ -38,12 +39,14 @@ def cv_pdf():
     return source
 
 
-def _collapsed_lines(text):
+def _collapsed_lines(text: str) -> list[str]:
     return [" ".join(line.split()) for line in text.splitlines()]
 
 
-def _export_pdf(source, original, replacement="Updated relevant text"):
-    suggestions = [
+def _export_pdf(
+    source: bytes, original: str, replacement: str = "Updated relevant text"
+) -> tuple[str, FixResult]:
+    suggestions: list[dict[str, Any]] = [
         {
             "section": "summary",
             "suggestions": [{"original_text": original, "after_text": replacement}],
@@ -108,8 +111,8 @@ def _export_pdf(source, original, replacement="Updated relevant text"):
     ],
 )
 def test_pdf_replaces_normalized_original_without_changing_other_lines(
-    cv_pdf, original, touched
-):
+    cv_pdf: bytes, original: str, touched: tuple[str, ...]
+) -> None:
     before = _collapsed_lines(extract_pdf_text(cv_pdf))
     output, result = _export_pdf(cv_pdf, original)
     after = _collapsed_lines(output)
@@ -130,14 +133,16 @@ def test_pdf_replaces_normalized_original_without_changing_other_lines(
         "This sentence is absent from the CV.",
     ],
 )
-def test_pdf_skips_unmatched_text_without_changing_cv(cv_pdf, original):
+def test_pdf_skips_unmatched_text_without_changing_cv(
+    cv_pdf: bytes, original: str
+) -> None:
     output, result = _export_pdf(cv_pdf, original)
     assert output == extract_pdf_text(cv_pdf)
     assert result.applied == []
     assert result.skipped == {"summary_0_0": "text_not_found"}
 
 
-def test_docx_replaces_normalized_text_across_runs():
+def test_docx_replaces_normalized_text_across_runs() -> None:
     source = Document()
     paragraph = source.add_paragraph()
     paragraph.add_run("Keep ")
@@ -146,7 +151,7 @@ def test_docx_replaces_normalized_text_across_runs():
     paragraph.add_run(" Keep this")
     stream = BytesIO()
     source.save(stream)
-    suggestions = [
+    suggestions: list[dict[str, Any]] = [
         {
             "section": "summary",
             "suggestions": [
