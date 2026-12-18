@@ -69,6 +69,17 @@
     transform: scale(0.8);
   }
 }
+@media (pointer: coarse) {
+  .button::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--toggle-size, 36px) / 2 - 20px);
+    bottom: calc(var(--toggle-size, 36px) / 2 - 20px);
+    left: calc(var(--toggle-size, 36px) - 37.5px);
+    right: -2.5px;
+    border-radius: 999px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .button,
   .layer {
