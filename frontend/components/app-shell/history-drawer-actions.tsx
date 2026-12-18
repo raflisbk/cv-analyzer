@@ -11,16 +11,18 @@ export default function HistoryDrawerActions({
   close,
   newChat,
   search,
+  titleId,
 }: {
   close: () => void;
   newChat: () => void;
   search: ReturnType<typeof useHistorySearch>;
+  titleId: string;
 }) {
   const { t } = useT();
   return (
     <>
       <div className={styles.drawerTop}>
-        <strong>{t("app.history.title")}</strong>
+        <strong id={titleId}>{t("app.history.title")}</strong>
         <button
           type="button"
           className={styles.iconButton}

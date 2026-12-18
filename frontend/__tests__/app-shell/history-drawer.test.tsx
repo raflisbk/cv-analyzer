@@ -35,7 +35,7 @@ afterEach(() => {
 describe("HistoryDrawer", () => {
   it("is inert when closed", () => {
     const { container } = show(false);
-    expect(container.querySelector("aside")).toHaveAttribute("inert");
+    expect(container.querySelector("[data-open]")).toHaveAttribute("inert");
   });
 
   it("shows CV history links, traps focus and closes on Escape", async () => {

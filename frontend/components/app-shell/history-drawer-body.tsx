@@ -14,6 +14,7 @@ interface HistoryDrawerBodyProps {
   state: Drawer;
   close: () => void;
   newChat: () => void;
+  titleId: string;
 }
 
 function activeConversationId(pathname: string | null) {
@@ -25,6 +26,7 @@ export default function HistoryDrawerBody({
   state,
   close,
   newChat,
+  titleId,
 }: HistoryDrawerBodyProps) {
   const { t } = useT();
   const activeId = activeConversationId(usePathname());
@@ -32,7 +34,12 @@ export default function HistoryDrawerBody({
   const { user, search, logOut } = state;
   return (
     <>
-      <HistoryDrawerActions close={close} newChat={newChat} search={search} />
+      <HistoryDrawerActions
+        close={close}
+        newChat={newChat}
+        search={search}
+        titleId={titleId}
+      />
       <HistoryList
         state={state}
         activeId={activeId}
