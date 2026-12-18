@@ -10,6 +10,21 @@ interface Props {
   locked?: readonly WorkspaceView[];
 }
 
+function ViewLabel({ item }: { item: WorkspaceView }) {
+  const { t } = useT();
+  if (item !== "report") {
+    return t(`appWorkspace.views.${item}`);
+  }
+  return (
+    <>
+      <span className={bar.labelLong}>{t("appWorkspace.views.report")}</span>
+      <span className={bar.labelShort} aria-hidden="true">
+        {t("appWorkspace.views.reportShort")}
+      </span>
+    </>
+  );
+}
+
 export function ViewSwitch({ view, setView, locked = [] }: Props) {
   const { t } = useT();
   return (
@@ -24,11 +39,12 @@ export function ViewSwitch({ view, setView, locked = [] }: Props) {
           <button
             key={item}
             type="button"
+            aria-label={t(`appWorkspace.views.${item}`)}
             aria-pressed={view === item}
             aria-disabled={isLocked || undefined}
             onClick={isLocked ? undefined : () => setView(item)}
           >
-            {t(`appWorkspace.views.${item}`)}
+            <ViewLabel item={item} />
           </button>
         );
       })}
