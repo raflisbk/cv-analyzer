@@ -9,6 +9,7 @@ const stylesheets = [
   "components/app-cvs/cvs-toolbar.module.css",
   "components/app-cvs/cvs.module.css",
   "components/app-cvs/cvs-empty.module.css",
+  "components/app-cvs/cvs-empty-pathy.module.css",
 ];
 
 function hoverMediaBlocks(css: string): string[] {
