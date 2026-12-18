@@ -3,6 +3,7 @@
 import { useT } from "@/components/i18n/i18n-provider";
 import type { ReportsData } from "@/lib/app-api/reports.types";
 import DimensionBars from "./dimension-bars";
+import { dimensionLabel } from "./dimension-label";
 import insightStyles from "./report-insights.module.css";
 
 export default function ReportInsights({
@@ -18,7 +19,7 @@ export default function ReportInsights({
         {aggregate.recurringFixes.map((fix) => (
           <div className={insightStyles.fix} key={fix.dimension}>
             <strong>
-              {fix.dimension} ·{" "}
+              {dimensionLabel(fix.dimension, t)} ·{" "}
               {t("app.reports.cvCount", { count: fix.cvCount })}
             </strong>
             <span>{fix.text}</span>
