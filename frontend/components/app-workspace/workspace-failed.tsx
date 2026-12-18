@@ -27,6 +27,7 @@ export function WorkspaceFailed({ error }: { error?: string | null }) {
         alt=""
         width={132}
         height={186}
+        priority
       />
       <h2 id="workspace-failed-title" className={state.title}>
         {t("appWorkspace.state.failedTitle")}
