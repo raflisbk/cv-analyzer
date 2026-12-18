@@ -101,28 +101,6 @@
   font-weight: 600;
   color: var(--text-muted);
 }
-.empty {
-  display: grid;
-  justify-items: start;
-  gap: 14px;
-  padding: 12px 0 8px;
-}
-.empty h2 {
-  margin: 0;
-  max-width: 14ch;
-  font-family: var(--app-font-display);
-  font-weight: 800;
-  font-size: clamp(34px, 6vw, 56px);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-.empty p {
-  margin: 0;
-  max-width: 46ch;
-  font-weight: 500;
-  color: var(--text-muted);
-}
 .error {
   margin: 0;
   font-weight: 600;
