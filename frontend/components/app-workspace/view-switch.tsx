@@ -17,7 +17,7 @@ function ViewLabel({ item }: { item: WorkspaceView }) {
   }
   return (
     <>
-      <span className={bar.labelLong}>{t("appWorkspace.views.report")}</span>
+      {t("appWorkspace.views.report")}
       <span className={bar.labelShort} aria-hidden="true">
         {t("appWorkspace.views.reportShort")}
       </span>
@@ -39,9 +39,9 @@ export function ViewSwitch({ view, setView, locked = [] }: Props) {
           <button
             key={item}
             type="button"
-            aria-label={t(`appWorkspace.views.${item}`)}
             aria-pressed={view === item}
             aria-disabled={isLocked || undefined}
+            data-short-label={item === "report" || undefined}
             onClick={isLocked ? undefined : () => setView(item)}
           >
             <ViewLabel item={item} />
