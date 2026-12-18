@@ -19,10 +19,10 @@ export function WorkspaceTitle({
   name: string;
   role: string;
   version?: string;
-  saveState: string;
+  saveState?: string;
 }) {
   const { t } = useT();
-  const status = t(saveStateKey(saveState));
+  const status = saveState ? t(saveStateKey(saveState)) : undefined;
   return (
     <div className={bar.name}>
       <h1 className={bar.title} title={name}>
