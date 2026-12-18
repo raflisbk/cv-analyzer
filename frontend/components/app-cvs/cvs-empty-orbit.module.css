@@ -1,8 +1,8 @@
 .orbit {
   position: absolute;
   top: calc(var(--pathy-w) * 0.139);
-  left: 0;
-  width: 100%;
+  left: calc(var(--pathy-w) / -6);
+  width: calc(var(--pathy-w) * 4 / 3);
   height: auto;
   overflow: visible;
   pointer-events: none;

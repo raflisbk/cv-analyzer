@@ -4,7 +4,7 @@
   --pathy-w: clamp(200px, 30vw, 360px);
   --pathy-rise: calc(var(--pathy-w) * 0.22);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr);
+  grid-template-columns: minmax(0, 560px) minmax(max-content, 1fr);
   align-items: start;
   gap: 24px 32px;
   min-height: 500px;
