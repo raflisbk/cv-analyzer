@@ -80,6 +80,15 @@ it("translates the bar to Indonesian", () => {
   expect(screen.getByRole("button", { name: "Ekspor" })).toBeVisible();
 });
 
+it("keeps the full report label as the accessible name next to the short one", () => {
+  renderHeader("idle", "id");
+  const report = screen.getByRole("button", { name: "Laporan lengkap" });
+  expect(report).toHaveTextContent("Laporan");
+  expect(report.querySelector("[aria-hidden='true']")).toHaveTextContent(
+    /^Laporan$/,
+  );
+});
+
 it("hides the save state and disables export and the report tab while running", () => {
   const props = renderHeader("saved", "en", workspaceLock("preparing"));
   expect(screen.getByText("Analyst · v3")).toBeInTheDocument();
