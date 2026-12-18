@@ -233,6 +233,8 @@ main[data-landing] {
   }
   body {
     @apply bg-background text-foreground;
+  }
+  body:not(:has(.app-root)) {
     padding-bottom: max(36px, env(safe-area-inset-bottom));
   }
   html:not(:has([data-landing])) {

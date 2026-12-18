@@ -5,7 +5,8 @@
   gap: 14px;
   position: relative;
   isolation: isolate;
-  padding: 16px var(--app-gutter-right) 8px var(--app-gutter-left);
+  padding: 16px var(--app-gutter-right) var(--app-gutter-bottom)
+    var(--app-gutter-left);
   box-sizing: border-box;
   overflow: hidden;
   background: var(--shell-bg, var(--app-page));
