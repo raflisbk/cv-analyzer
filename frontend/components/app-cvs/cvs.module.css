@@ -46,6 +46,9 @@
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
+.page[data-empty] .title {
+  font-size: clamp(44px, 6vw, 76px);
+}
 .dot {
   color: var(--accent);
 }
