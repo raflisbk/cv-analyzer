@@ -110,12 +110,6 @@
     transition: none;
   }
 }
-.header .menu:active,
-.avatarButton:active,
-.logo:active,
-.nav a:not([aria-current="page"]):active {
-  translate: 0 1px;
-}
 @media (hover: hover) {
   .header .menu:hover,
   .avatarButton:hover {
@@ -132,6 +126,10 @@
     box-shadow:
       inset 0 0 0 2px var(--text),
       inset 0 -1px var(--text);
+  }
+  .logo:hover:active,
+  .nav a:not([aria-current="page"]):hover:active {
+    translate: 0 1px;
   }
   .logo:hover {
     border-radius: 10px;
