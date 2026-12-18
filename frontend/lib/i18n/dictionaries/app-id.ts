@@ -38,6 +38,11 @@ const appId = {
     reportsTitle: "Belum ada laporan",
     body: "Unggah CV dulu, nanti muncul di sini.",
   },
+  notFound: {
+    title: "Halaman tidak ketemu",
+    body: "Halaman ini nggak ada di ruang kerja kamu.",
+    back: "Balik ke beranda",
+  },
   list: {
     cvsTitle: "CV kamu",
     reportsTitle: "Laporan",

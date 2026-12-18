@@ -35,6 +35,11 @@ const appEn = {
     reportsTitle: "No reports yet",
     body: "Upload a CV to see it here.",
   },
+  notFound: {
+    title: "Page not found",
+    body: "This page does not exist in your workspace.",
+    back: "Back to home",
+  },
   list: {
     cvsTitle: "My CVs",
     reportsTitle: "Reports",
