@@ -17,6 +17,7 @@
   --ui-muted: #5a2a20;
   --ui-faint: #8c6f67;
   --ui-points: #b81d00;
+  --ui-attention: #b81d00;
   --ui-indicator: #fdfdff;
   --ui-indicator-text: #1a0b07;
   --ui-indicator-edge: #781e0a33;
@@ -41,6 +42,7 @@
   --ui-muted: #e6b8ab;
   --ui-faint: #b0908a;
   --ui-points: #ff8a73;
+  --ui-attention: #ff8a73;
   --ui-indicator: #4a2c24;
   --ui-indicator-text: #fdfdff;
   --ui-ink-pill: #fdfdff;

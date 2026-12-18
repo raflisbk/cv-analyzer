@@ -57,5 +57,5 @@
   font-variant-numeric: tabular-nums;
 }
 .attention {
-  color: var(--ui-red);
+  color: var(--ui-attention);
 }
