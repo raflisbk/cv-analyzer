@@ -6,6 +6,7 @@
   --nav-fg-active: var(--text);
   --nav-pill: var(--surface-raised);
   --nav-pill-shadow: 0 1px 0 var(--line);
+  --nav-hover-bg: var(--surface);
   --pill-bg: var(--surface-raised);
   --pill-shadow: 0 0 0 1.5px var(--line);
   color: var(--text);

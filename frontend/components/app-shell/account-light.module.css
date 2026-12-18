@@ -27,7 +27,6 @@
   --outh: var(--l-ring);
   --outhfg: var(--accent-red-deep);
   --sh: inset 0 0 0 2px var(--l-ring), 0 1px 2px var(--app-shadow);
-  --shh: inset 0 0 0 2px var(--app-red), 0 1px 2px var(--app-shadow);
   --sho: inset 0 0 0 2px var(--l-ring);
   --wrap-shadow: drop-shadow(0 14px 14px var(--app-shadow));
   --hdsh: 0 8px 10px -8px var(--app-shadow);
@@ -46,13 +45,35 @@
   color: var(--l-ink);
   box-shadow: inset 0 0 0 2px var(--l-ring);
 }
-.scope [data-surface="light"] [data-toggles] button:hover {
-  box-shadow: inset 0 0 0 2px var(--app-red);
-}
 .scope [data-surface="light"] [data-toggles] button:active {
   background: var(--app-red-deep);
   color: var(--app-on-red);
 }
 .scope [data-surface="light"] [data-toggles] button:focus-visible {
   outline-color: var(--app-red);
+}
+@media (hover: hover) {
+  .scope [data-surface="light"] [data-toggles] button:hover {
+    box-shadow: inset 0 0 0 2px var(--app-red);
+  }
+  .scope button[aria-haspopup="menu"][aria-expanded="false"]:hover {
+    border-radius: 999px;
+    box-shadow:
+      0 0 0 2px var(--sfg, var(--text)),
+      0 3px 0 2px var(--sfg, var(--text));
+  }
+  .scope button[aria-haspopup="menu"][aria-expanded="false"]:hover:active {
+    translate: 0 1px;
+    box-shadow:
+      0 0 0 2px var(--sfg, var(--text)),
+      0 1px 0 2px var(--sfg, var(--text));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scope button[aria-haspopup="menu"] {
+    transition:
+      height 0.4s,
+      box-shadow 0.15s,
+      translate 0.12s;
+  }
 }
