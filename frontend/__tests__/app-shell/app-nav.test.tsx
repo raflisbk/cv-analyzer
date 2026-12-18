@@ -12,7 +12,10 @@ it("keeps the active navigation label inside an equal-width indicator cell", () 
     "aria-current",
     "page",
   );
-  const css = readFileSync("components/app-shell/app-shell.module.css", "utf8");
+  const css = readFileSync(
+    "components/app-shell/app-header.module.css",
+    "utf8",
+  );
   expect(css).toMatch(/\.nav a\s*\{[^}]*width:\s*96px/);
   expect(css).toMatch(/\.indicator\s*\{[^}]*width:\s*96px/);
 });

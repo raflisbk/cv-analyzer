@@ -3,7 +3,7 @@
 import { useT } from "@/components/i18n/i18n-provider";
 import AccountAvatar from "@/components/landing/navbar/account-avatar";
 import type { AuthUser } from "@/stores/auth-store";
-import styles from "./app-shell.module.css";
+import styles from "./app-header.module.css";
 
 export default function AppHeaderAvatar({
   user,

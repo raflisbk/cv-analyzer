@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useT } from "@/components/i18n/i18n-provider";
 import { useChatHref } from "@/hooks/use-chat-href";
-import styles from "./app-shell.module.css";
+import styles from "./app-header.module.css";
 
 export default function AppNav() {
   const pathname = usePathname();

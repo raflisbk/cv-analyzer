@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useT } from "@/components/i18n/i18n-provider";
-import styles from "./app-shell.module.css";
+import styles from "./app-header.module.css";
 import chatStyles from "./app-shell-chat.module.css";
 
 const LOGO = "/landing/logo/pathkr-lockup-on-";
