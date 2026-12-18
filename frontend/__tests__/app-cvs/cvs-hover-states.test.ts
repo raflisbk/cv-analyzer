@@ -8,6 +8,7 @@ const stylesheets = [
   "components/app-cvs/cv-card.module.css",
   "components/app-cvs/cvs-toolbar.module.css",
   "components/app-cvs/cvs.module.css",
+  "components/app-cvs/cvs-empty.module.css",
 ];
 
 function hoverMediaBlocks(css: string): string[] {
