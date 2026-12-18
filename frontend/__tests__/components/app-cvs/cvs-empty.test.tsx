@@ -15,13 +15,15 @@ const copy: Record<Locale, string[]> = {
     "Your first CV starts here",
     "Drop your CV here",
     "PDF or DOCX · your CV stays yours",
-    "Hi, I'm Pathy!",
+    "Start here",
+    "Score in a few minutes",
   ],
   id: [
     "CV pertamamu mulai di sini",
     "Taruh CV kamu di sini",
     "PDF atau DOCX · CV kamu tetap milikmu",
-    "Hai, aku Pathy!",
+    "Mulai di sini",
+    "Skor keluar dalam beberapa menit",
   ],
 };
 
@@ -42,12 +44,22 @@ describe("CvsEmpty", () => {
     expect(screen.getByRole("button")).toHaveTextContent("Upload CV");
   });
 
-  it("names Pathy and keeps the cloud decorative", () => {
+  it("names Pathy and keeps the cloud and chip icon decorative", () => {
     const { container } = render(withLocale(<CvsEmpty />, "id"));
     expect(
       screen.getByRole("img", { name: "Pathy melambaikan tangan" }),
     ).toBeInTheDocument();
     const cloud = container.querySelector('img[src*="cloud-upload"]');
     expect(cloud).toHaveAttribute("alt", "");
+    const chipIcon = container.querySelector('img[src*="report.webp"]');
+    expect(chipIcon).toHaveAttribute("alt", "");
+  });
+
+  it("captions Pathy with the score chip and no handwritten note", () => {
+    const { container } = render(withLocale(<CvsEmpty />));
+    expect(container.querySelector("figcaption")).toHaveTextContent(
+      "Score in a few minutes",
+    );
+    expect(screen.queryByText("Hi, I'm Pathy!")).not.toBeInTheDocument();
   });
 });
