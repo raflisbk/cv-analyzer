@@ -43,23 +43,25 @@
   color: var(--pill-snow-text, var(--ui-text));
   box-shadow: inset 0 0 0 1.5px var(--pill-snow-ring, var(--ui-line));
 }
-.white:hover:not(:disabled) {
-  box-shadow: inset 0 0 0 1.5px var(--pill-snow-hover, var(--ui-red));
-}
 .ink {
   background: var(--ui-ink-pill);
   color: var(--ui-ink-pill-text);
-}
-.ink:hover:not(:disabled) {
-  background: var(--ui-ink-pill-hover);
 }
 .punk {
   background: var(--ui-punk);
   color: var(--ui-ink);
   font-weight: 800;
 }
-.punk:hover:not(:disabled) {
-  background: var(--ui-punk-hover);
+@media (hover: hover) {
+  .white:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1.5px var(--pill-snow-hover, var(--ui-red));
+  }
+  .ink:hover:not(:disabled) {
+    background: var(--ui-ink-pill-hover);
+  }
+  .punk:hover:not(:disabled) {
+    background: var(--ui-punk-hover);
+  }
 }
 .pill svg {
   width: 16px;
