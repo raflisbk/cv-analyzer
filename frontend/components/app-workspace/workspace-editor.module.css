@@ -197,3 +197,9 @@
     display: none;
   }
 }
+@media (max-width: 860px) {
+  .desk,
+  .panelSlot {
+    padding-bottom: var(--app-fab-clearance);
+  }
+}

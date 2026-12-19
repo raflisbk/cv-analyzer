@@ -77,6 +77,11 @@
     transform: none;
   }
 }
+@media (max-width: 860px) {
+  .scroll {
+    padding-bottom: var(--app-fab-clearance);
+  }
+}
 @media (max-width: 760px) {
   .page {
     --ws-bar: 116px;
