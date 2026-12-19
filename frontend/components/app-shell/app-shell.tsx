@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import AppHeader from "./app-header";
 import HistoryDrawer from "./history-drawer";
+import { useHistoryDrawerOpen } from "@/hooks/use-app-shell-history-drawer";
 import PathyProvider from "@/components/pathy/pathy-provider";
 import PathyGenie from "@/components/pathy/genie/pathy-genie";
 import { clearActiveConversation } from "@/lib/active-conversation";
@@ -16,7 +17,8 @@ import styles from "./app-shell.module.css";
 import chatStyles from "./app-shell-chat.module.css";
 
 export default function AppShell({ children }: { children: ReactNode }) {
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const drawerOpen = useHistoryDrawerOpen((state) => state.open);
+  const setDrawerOpen = useHistoryDrawerOpen((state) => state.setOpen);
   const [chatKey, setChatKey] = useState(0);
   const pathname = usePathname();
   const chat = isChatRoute(pathname);
