@@ -51,11 +51,7 @@ export default function CvsToolbar(props: Props) {
           ))}
         </select>
         <CvsViewSwitch view={props.view} onView={props.onView} />
-        <UploadCvButton
-          variant="bare"
-          className={styles.upload}
-          icon={<CvsIcon name="up" />}
-        />
+        <UploadCvButton className={styles.upload} />
       </div>
     </div>
   );

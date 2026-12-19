@@ -36,11 +36,7 @@ export function WorkspaceFailed({ error }: { error?: string | null }) {
         {failureReason(error) ?? t("appWorkspace.state.failedBody")}
       </p>
       <div className={state.actions}>
-        <UploadCvButton
-          variant="bare"
-          className={`${common.pill} ${common.punk} ${state.action}`}
-          label={t("appWorkspace.state.tryAnother")}
-        />
+        <UploadCvButton label={t("appWorkspace.state.tryAnother")} />
         <Link
           href="/app/cvs"
           className={`${common.pill} ${common.snow} ${state.action}`}
