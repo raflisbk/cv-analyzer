@@ -103,6 +103,13 @@ describe("upload CV button style", () => {
     }
   });
 
+  it("keeps the pill shape and an ink ring on keyboard focus", () => {
+    expect(declarations(".button:focus-visible:not(:disabled)")).toMatchObject({
+      outline: "3px solid var(--app-ink)",
+      "border-radius": "999px",
+    });
+  });
+
   it("rings the button on the dark surface", () => {
     const dark = customProperties(rules, /data-theme="dark"/);
     expect(dark.get("--upload-ring")).toBe("0 0 0 1.5px #ff8a7355");

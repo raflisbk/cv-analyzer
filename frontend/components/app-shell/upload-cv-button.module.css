@@ -35,9 +35,10 @@
 :global([data-theme="dark"]) .button {
   --upload-ring: 0 0 0 1.5px #ff8a7355;
 }
-.button:focus-visible {
-  outline: 3px solid var(--app-punk);
+.button:focus-visible:not(:disabled) {
+  outline: 3px solid var(--app-ink);
   outline-offset: 2px;
+  border-radius: 999px;
 }
 .button:active:not(:disabled) {
   --upload-lip: inset 0 -1px #1a0b0759;
