@@ -140,6 +140,7 @@
   .bar {
     flex-wrap: wrap;
     row-gap: 0;
+    reading-flow: flex-visual;
   }
   .bar::after {
     content: "";
