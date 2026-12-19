@@ -24,6 +24,12 @@ const appEn = {
     general: "General",
     account: "Account",
     logout: "Log out",
+    theme: "Theme",
+    themes: {
+      light: "Light",
+      dark: "Dark",
+    },
+    language: "Language",
   },
   upload: {
     label: "Upload CV",

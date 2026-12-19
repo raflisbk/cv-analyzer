@@ -27,6 +27,12 @@ const appId = {
     general: "Umum",
     account: "Akun",
     logout: "Keluar",
+    theme: "Tema",
+    themes: {
+      light: "Terang",
+      dark: "Gelap",
+    },
+    language: "Bahasa",
   },
   upload: {
     label: "Unggah CV",

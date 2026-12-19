@@ -1,7 +1,7 @@
 "use client";
 
-import LanguageSwitch from "@/components/landing/navbar/language-switch";
 import { useT } from "@/components/i18n/i18n-provider";
+import DrawerToggles from "./drawer-toggles";
 import styles from "./drawer.module.css";
 
 export default function DrawerAccountFooter({
@@ -13,12 +13,14 @@ export default function DrawerAccountFooter({
 }) {
   const { t } = useT();
   return (
-    <div className={styles.drawerFooter}>
-      <span>{name}</span>
-      <LanguageSwitch />
-      <button type="button" className={styles.footerButton} onClick={logOut}>
-        {t("app.drawer.logout")}
-      </button>
-    </div>
+    <>
+      <DrawerToggles />
+      <div className={styles.drawerFooter}>
+        <span>{name}</span>
+        <button type="button" className={styles.footerButton} onClick={logOut}>
+          {t("app.drawer.logout")}
+        </button>
+      </div>
+    </>
   );
 }
