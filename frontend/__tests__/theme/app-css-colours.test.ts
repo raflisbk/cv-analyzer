@@ -72,6 +72,12 @@ const allowances: Allowance[] = [
     reason: "translucent red tint readable on both",
   },
   {
+    file: "app-shell/upload-cv-button.module.css",
+    selector: ".button",
+    reason:
+      "fixed deep red pill, same fill, text and shadow tints in both themes for AA contrast",
+  },
+  {
     file: "app-ui/tokens.module.css",
     selector: "",
     reason: "defines the shared pathkr palette tokens for both themes",
