@@ -136,8 +136,13 @@
 }
 @media (max-width: 1100px) {
   .lockup,
-  .sep {
+  .sep,
+  .exportLabel {
     display: none;
+  }
+  .compact {
+    width: 40px;
+    padding: 0;
   }
 }
 @media (max-width: 760px) {
