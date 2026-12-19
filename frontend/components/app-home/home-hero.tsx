@@ -51,7 +51,7 @@ export default function HomeHero() {
       <p className={styles.hand} aria-live="polite">
         {quip ? t(quip[1]) : t("app.home.note")}
       </p>
-      <h1 className={heroStyles.greeting}>
+      <h1 key={name ? "named" : "anonymous"} className={heroStyles.greeting}>
         {name
           ? t("app.chat.greetingNamed", { name })
           : t("app.chat.greetingAnon")}{" "}
