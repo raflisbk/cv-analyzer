@@ -1,5 +1,13 @@
 import { act, render } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 import type { loadGsap } from "@/lib/gsap-loader";
 import { useLandingIntro } from "@/hooks/use-landing-intro";
 
@@ -38,6 +46,11 @@ function stalledIntro(gsap: Gsap) {
 }
 
 describe("landing intro failsafe", () => {
+  beforeAll(async () => {
+    await import("gsap");
+    await import("gsap/ScrollTrigger");
+  });
+
   beforeEach(() => {
     sessionStorage.clear();
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
@@ -61,7 +74,9 @@ describe("landing intro failsafe", () => {
   it("finishes a stalled intro so the hero and navbar end visible", async () => {
     mocks.playIntro.mockImplementation(stalledIntro);
     const { container, unmount } = render(<Probe />);
-    await vi.waitFor(() => expect(mocks.playIntro).toHaveBeenCalled());
+    await vi.waitFor(() => expect(mocks.playIntro).toHaveBeenCalled(), {
+      timeout: 4000,
+    });
     expect(
       container.querySelector<HTMLElement>("[data-hero-word]")!.style.opacity,
     ).toBe("0");
