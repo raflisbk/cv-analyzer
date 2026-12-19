@@ -14,7 +14,7 @@ export function WorkspaceExportButton({
     <button
       type="button"
       data-tour="workspace-export"
-      className={bar.flat}
+      className={`${bar.flat} ${bar.compact}`}
       aria-label={t("appWorkspace.export")}
       aria-disabled={disabled || undefined}
       onClick={disabled ? undefined : onExport}

@@ -1,6 +1,6 @@
 .bar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(max-content, 1fr);
   align-items: center;
   gap: 16px;
   padding: 0 20px;
@@ -34,8 +34,10 @@
   cursor: pointer;
   transition: box-shadow 0.15s;
 }
-.flat:hover {
-  box-shadow: inset 0 0 0 1.5px var(--app-red);
+@media (hover: hover) {
+  .flat:hover {
+    box-shadow: inset 0 0 0 1.5px var(--app-red);
+  }
 }
 .flat[aria-disabled="true"] {
   opacity: 0.45;
@@ -50,8 +52,16 @@
   width: 40px;
   padding: 0;
 }
-.exportIcon {
+.exportIcon,
+.historyIcon {
   color: var(--app-red);
+}
+.flat[aria-pressed="true"] {
+  background: var(--ws-blush);
+  box-shadow: inset 0 0 0 1.5px var(--app-red);
+}
+.flat[aria-pressed="true"] .historyIcon {
+  color: var(--app-red-deep);
 }
 .lockup {
   display: flex;
@@ -159,5 +169,19 @@
   }
   .exportLabel {
     display: none;
+  }
+  .compact {
+    position: relative;
+    width: 36px;
+    min-height: 36px;
+    padding: 0;
+  }
+}
+@media (max-width: 760px) and (pointer: coarse) {
+  .compact::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
   }
 }

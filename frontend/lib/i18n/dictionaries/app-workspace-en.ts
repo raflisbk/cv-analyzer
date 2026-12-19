@@ -6,6 +6,7 @@ const appWorkspaceEn = {
   saved: "Saved",
   back: "Back to My CVs",
   export: "Export",
+  chatHistory: "Chat history",
   more: "More ↓",
   editor: "CV editor",
   views: {
