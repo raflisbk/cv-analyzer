@@ -28,4 +28,19 @@ describe("phone CV toolbar", () => {
     });
     expect(declarations(".upload").order).toBe("2");
   });
+
+  it("moves keyboard focus in the visual row order instead of the DOM order", () => {
+    expect(declarations(".bar")["reading-flow"]).toBe("flex-visual");
+  });
+
+  it("keeps the desktop toolbar in DOM order", () => {
+    const desktop = parseRules(
+      css.slice(0, css.lastIndexOf("@media (max-width: 720px)")),
+    );
+    expect(
+      desktop.some((rule) =>
+        rule.declarations.some(([name]) => name === "reading-flow"),
+      ),
+    ).toBe(false);
+  });
 });
