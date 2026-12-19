@@ -5,6 +5,7 @@ import { playHeroScroll } from "@/components/landing/intro/play-hero-scroll";
 import { playHeroEntrance } from "@/components/landing/intro/play-hero-entrance";
 import { lockScroll } from "@/components/landing/intro/lock-scroll";
 import { revealHeroTargets } from "@/components/landing/intro/reveal-hero-targets";
+import { whenDocumentVisible } from "@/components/landing/intro/when-document-visible";
 import {
   hasSeenLandingIntro,
   markLandingIntroSeen,
@@ -125,14 +126,18 @@ function startUnseenVisit(state: IntroState, loader: HTMLElement) {
   markLandingIntroSeen();
   const { top, unlock, restore } = lockScroll();
   const hide = finishIntro(state, loader, top, unlock);
-  state.failsafe = window.setTimeout(hide, 5500);
+  let stopWaiting: () => void = () => undefined;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     hide();
   } else {
-    void startAnimation(state, loader, hide, unlock).catch(hide);
+    stopWaiting = whenDocumentVisible(() => {
+      state.failsafe = window.setTimeout(hide, 5500);
+      void startAnimation(state, loader, hide, unlock).catch(hide);
+    });
   }
   return () => {
     state.cancelled = true;
+    stopWaiting();
     window.clearTimeout(state.failsafe);
     restore();
     state.intro?.kill();
