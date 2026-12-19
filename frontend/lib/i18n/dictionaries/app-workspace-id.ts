@@ -10,6 +10,7 @@ const appWorkspaceId = {
   saved: "Tersimpan",
   back: "Kembali ke CV kamu",
   export: "Ekspor",
+  chatHistory: "Riwayat chat",
   more: "Selengkapnya ↓",
   editor: "Editor CV",
   views: {

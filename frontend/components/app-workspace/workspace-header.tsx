@@ -6,6 +6,7 @@ import { WorkspaceBack } from "./workspace-back";
 import { WorkspaceTitle } from "./workspace-title";
 import { WorkspaceLockup } from "./bar/workspace-lockup";
 import { WorkspaceExportButton } from "./bar/workspace-export-button";
+import { WorkspaceHistoryButton } from "./bar/workspace-history-button";
 import { WorkspaceAccount } from "./bar/workspace-account";
 import type { WorkspaceLock } from "./workspace-lock";
 import bar from "./bar/workspace-bar.module.css";
@@ -47,6 +48,7 @@ export function WorkspaceHeader({
       <ViewSwitch view={view} setView={setView} locked={lockedViews} />
       <div className={`${bar.side} ${bar.end}`}>
         <HelpButton helpKey="views" />
+        <WorkspaceHistoryButton />
         <WorkspaceExportButton onExport={onExport} disabled={!ready} />
         <WorkspaceAccount />
       </div>
