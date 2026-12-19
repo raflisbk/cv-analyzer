@@ -4,6 +4,7 @@ import { playIntro } from "@/components/landing/intro/play-intro";
 import { playHeroScroll } from "@/components/landing/intro/play-hero-scroll";
 import { playHeroEntrance } from "@/components/landing/intro/play-hero-entrance";
 import { lockScroll } from "@/components/landing/intro/lock-scroll";
+import { revealHeroTargets } from "@/components/landing/intro/reveal-hero-targets";
 import {
   hasSeenLandingIntro,
   markLandingIntroSeen,
@@ -18,6 +19,13 @@ type IntroState = {
   entrance: gsap.core.Timeline | null;
 };
 
+function finishTimeline(timeline: gsap.core.Timeline | null) {
+  if (timeline && timeline.progress() < 1) {
+    timeline.progress(1);
+  }
+  timeline?.kill();
+}
+
 function finishIntro(
   state: IntroState,
   loader: HTMLElement,
@@ -30,7 +38,8 @@ function finishIntro(
     }
     state.finished = true;
     window.clearTimeout(state.failsafe);
-    state.intro?.kill();
+    finishTimeline(state.intro);
+    revealHeroTargets();
     top();
     unlock();
     loader.style.display = "none";
