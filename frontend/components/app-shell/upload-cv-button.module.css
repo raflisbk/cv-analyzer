@@ -1,0 +1,73 @@
+.button {
+  --upload-fill: #b81d00;
+  --upload-fill-hover: #9a1700;
+  --upload-text: #fdfdff;
+  --upload-ring: 0 0 0 0 transparent;
+  --upload-lip: inset 0 -4px #1a0b0759;
+  --upload-drop: 0 8px 16px -8px #3c0600a0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--height, 48px);
+  padding: 0 20px 0 16px;
+  font-family: var(--app-font-body, inherit);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--upload-text);
+  background: var(--upload-fill);
+  border: 0;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 2px #ffffff38,
+    var(--upload-lip),
+    var(--upload-drop),
+    var(--upload-ring);
+  cursor: pointer;
+}
+.button svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+:global([data-theme="dark"]) .button {
+  --upload-ring: 0 0 0 1.5px #ff8a7355;
+}
+.button:focus-visible {
+  outline: 3px solid var(--app-punk);
+  outline-offset: 2px;
+}
+.button:active:not(:disabled) {
+  --upload-lip: inset 0 -1px #1a0b0759;
+}
+.button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    --upload-drop: 0 12px 18px -8px #3c0600a0;
+    background: var(--upload-fill-hover);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      translate 0.2s,
+      background 0.18s ease-out,
+      box-shadow 0.18s ease-out;
+  }
+  .button:active:not(:disabled) {
+    translate: 0 2px;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button:hover:not(:disabled) {
+    translate: 0 -2px;
+  }
+  .button:hover:active:not(:disabled) {
+    translate: 0 2px;
+  }
+}

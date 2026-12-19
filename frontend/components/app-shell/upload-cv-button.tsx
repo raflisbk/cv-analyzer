@@ -2,8 +2,9 @@
 
 import type { ReactNode } from "react";
 import { useT } from "@/components/i18n/i18n-provider";
+import CvsIcon from "@/components/app-cvs/cvs-icon";
 import { useAppShellUploadButton } from "@/hooks/use-app-shell-upload-button";
-import styles from "./app-shell.module.css";
+import styles from "./upload-cv-button.module.css";
 
 export default function UploadCvButton({
   label,
@@ -26,7 +27,9 @@ export default function UploadCvButton({
     parentJobId,
   );
   const buttonClass =
-    variant === "bare" ? className : `${styles.pill} ${styles.punk}`;
+    variant === "bare"
+      ? className
+      : [styles.button, className].filter(Boolean).join(" ");
   return (
     <>
       <input
@@ -43,7 +46,7 @@ export default function UploadCvButton({
         disabled={upload.isPending}
         onClick={() => input.current?.click()}
       >
-        {icon}
+        {icon ?? (variant === "bare" ? null : <CvsIcon name="up" />)}
         {upload.isPending
           ? t("app.upload.uploading")
           : (label ?? t("app.upload.label"))}
